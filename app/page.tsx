@@ -1,7 +1,7 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
-import { ArrowDown, ArrowLeft, ArrowUpRight, Check, ChevronDown, Menu, MessageCircle, ShieldCheck, Sparkles, X } from 'lucide-react'
+import { useState, type FormEvent, type KeyboardEvent } from 'react'
+import { ArrowDown, ArrowLeft, ArrowUpRight, Check, ChevronDown, Menu, MessageCircle, Moon, Search, ShieldCheck, Sparkles, Sun, X } from 'lucide-react'
 
 const logoUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG-20261113-WA0094-cI1T7SN28xna7B1I8xYzM2KAmUm1Rx.jpg'
 const groupUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A7%D9%84%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1_%D9%88%D8%A7%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1_%D8%A7%D9%84%D9%88%D8%B1%D8%AF-XcT4jNJZlPVuCGQOb2eY3g1rRhcGnZ.jpg'
@@ -22,6 +22,17 @@ const developmentCommittees = [
   'لجنة المتابعة والتقييم الميداني',
 ]
 const committees = [...serviceCommittees, ...developmentCommittees]
+const searchIndex = [
+  { title: 'الرئيسية', detail: 'قائمة التغيير والتطوير — معاً... لنادٍ أقوى', href: '#home' },
+  { title: 'الرؤية والرسالة', detail: 'نادٍ أقوى بكل أعضائه. بيئة متطورة وآمنة، تجربة تليق بالأعضاء، فرص المشاركة والإنجاز لكل الأجيال. نعمل بروح الفريق ونضع احتياجات الأعضاء في المقدمة.', href: '#vision' },
+  { title: 'البرنامج الانتخابي', detail: 'الخدمات اليومية والرياضة والحوكمة وصوت العضو والأسرة والتطوير. النظافة والصيانة والمرافق والاستجابة لملاحظات الأعضاء، الفرق والأكاديميات والناشئين، الرقابة المالية وترشيد الإنفاق، المقترحات والشكاوى، الأسرة والمرأة والطفل وكبار السن وذوي الهمم وتنمية موارد النادي.', href: '#program' },
+  { title: 'الجولة الانتخابية', detail: 'الحوار المباشر وأولويات الأعضاء وخطة التغيير والتطوير. نلتقي بكم ونسمع منكم ونتعرف على الأسئلة والاحتياجات.', href: '#tour' },
+  { title: 'مقترحات للتطوير', detail: 'شارك فكرة أو مقترحاً مع اللجان. اختر اللجنة واكتب رسالتك، أضفها إلى لوحة المراجعة أو أرسلها مباشرة عبر واتساب.', href: '#suggestions' },
+  { title: 'طلبات الأعضاء', detail: 'لوحة مراجعة المقترحات والرسائل المسجلة في الجلسة الحالية.', href: '#requests' },
+  { title: 'تواصل معي', detail: 'التواصل مع قائمة التغيير والتطوير وصوتك مهم ومشاركتك تصنع الفرق.', href: '#contact' },
+  ...committees.map((title) => ({ title, detail: 'لجان مشاركة الأعضاء', href: '#committees' })),
+]
+const normalizeSearchText = (value: string) => value.toLocaleLowerCase('ar').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').trim()
 const navItems = [
   ['الرئيسية', '#home'], ['لجان الأعضاء', '#committees'], ['الرؤية والرسالة', '#vision'],
   ['البرنامج الانتخابي', '#program'], ['الجولة الانتخابية', '#tour'], ['مقترحات للتطوير', '#suggestions'],
@@ -40,10 +51,32 @@ type Suggestion = { committee: string; message: string; date: string }
 
 export default function Page() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [darkMode, setDarkMode] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [searchOpen, setSearchOpen] = useState(false)
   const [committee, setCommittee] = useState('')
   const [message, setMessage] = useState('')
   const [suggestions, setSuggestions] = useState<Suggestion[]>([])
   const [notice, setNotice] = useState('')
+
+  const searchResults = searchQuery.trim()
+    ? searchIndex.filter((item) => normalizeSearchText(`${item.title} ${item.detail}`).includes(normalizeSearchText(searchQuery)))
+    : []
+
+  function submitSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (searchResults[0]) {
+      window.location.hash = searchResults[0].href
+      setSearchOpen(false)
+    }
+  }
+
+  function handleSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === 'Escape') {
+      setSearchQuery('')
+      setSearchOpen(false)
+    }
+  }
 
   function submitSuggestion(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -63,15 +96,25 @@ export default function Page() {
   }
 
   return (
-    <main dir="rtl" lang="ar">
+    <main dir="rtl" lang="ar" className={darkMode ? 'theme-dark' : undefined}>
       <div className="topline"><span>نادي الإعلاميين الرياضي — ٦ أكتوبر</span><span>معاً... لنادٍ أقوى</span></div>
       <header className="site-header">
         <a className="brand" href="#home" aria-label="قائمة التغيير والتطوير - الرئيسية"><img src={logoUrl} alt="شعار قائمة التغيير والتطوير ونادي الإعلاميين الرياضي" /></a>
+        <button className="theme-toggle" type="button" onClick={() => setDarkMode(!darkMode)} aria-label={darkMode ? 'تفعيل الوضع النهاري' : 'تفعيل الوضع الليلي'} title={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}>{darkMode ? <Sun size={19} /> : <Moon size={19} />}<span>{darkMode ? 'نهاري' : 'ليلي'}</span></button>
         <button className="menu-toggle" aria-label={menuOpen ? 'إغلاق القائمة' : 'فتح القائمة'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="القائمة الرئيسية">
           {navItems.map(([label, href], index) => <a key={href} className={index === 0 ? 'nav-home' : ''} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
         </nav>
       </header>
+      <div className="search-ribbon">
+        <form className="site-search" role="search" onSubmit={submitSearch}>
+          <Search className="search-icon" size={20} aria-hidden="true" />
+          <label className="sr-only" htmlFor="site-search-input">ابحث في الموقع والأقسام واللجان</label>
+          <input id="site-search-input" type="search" value={searchQuery} onChange={(event) => { setSearchQuery(event.target.value); setSearchOpen(true) }} onFocus={() => setSearchOpen(true)} onKeyDown={handleSearchKeyDown} placeholder="ابحث في الأقسام واللجان الـ ٢٣..." autoComplete="off" aria-controls="site-search-results" aria-expanded={searchOpen && searchQuery.trim().length > 0} />
+          <button type="submit" aria-label="بحث في الموقع">ابحث <Search size={17} /></button>
+          {searchOpen && searchQuery.trim() && <div className="search-results" id="site-search-results" role="listbox" aria-label="نتائج البحث">{searchResults.length ? <><p className="search-results-heading">نتائج البحث · {searchResults.length.toLocaleString('ar-EG')}</p>{searchResults.slice(0, 8).map((item) => <a href={item.href} role="option" aria-selected="false" key={item.title} onClick={() => { setSearchOpen(false); setSearchQuery('') }}><span>{item.title}</span><small>{item.detail}</small><ArrowLeft size={15} /></a>)}</> : <p className="search-no-results">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</p>}</div>}
+        </form>
+      </div>
 
       <section className="hero" id="home">
         <div className="hero-copy">
