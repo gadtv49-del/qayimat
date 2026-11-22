@@ -118,7 +118,7 @@ export function MemberFeedback({ committees, initialSubmissions }: MemberFeedbac
       </section>
 
       <section className="contact-banner" id="contact">
-        <div><span className="kicker">تواصل معي</span><h2>أهلاً بأعضاء النادي،<br /><em>صوتكم مهم ومشاركتكم تصنع الفرق.</em></h2><p>يسعد المرشح أحمد جاد الاستماع إلى آرائكم ومقترحاتكم مباشرة.</p></div>
+        <div><span className="kicker">تواصل معنا</span><h2>أهلاً بأعضاء النادي،<br /><em>صوتكم مهم ومشاركتكم تصنع الفرق.</em></h2><p>يسعد المرشح أحمد جاد الاستماع إلى آرائكم ومقترحاتكم مباشرة.</p></div>
         <div className="contact-channels" aria-label="قنوات التواصل المباشر">{channels.map((channel) => <a key={channel.phone} href={`https://wa.me/${channel.phone}`} target="_blank" rel="noreferrer"><MessageCircle size={17} /> {channel.label} <span dir="ltr">+{channel.phone}</span></a>)}</div>
       </section>
     </>
