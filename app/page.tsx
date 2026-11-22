@@ -1,7 +1,9 @@
 'use client'
 
 import { useState, type FormEvent, type KeyboardEvent } from 'react'
-import { ArrowDown, ArrowLeft, ArrowUpRight, Check, ChevronDown, Menu, MessageCircle, Moon, Search, ShieldCheck, Sparkles, Sun, X } from 'lucide-react'
+import { ArrowDown, ArrowLeft, Check, ChevronDown, Menu, MessageCircle, Moon, Search, ShieldCheck, Sparkles, Sun, X } from 'lucide-react'
+import { electionProgram } from './program-data'
+import { ProgramSection } from './program-section'
 
 const logoUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG-20261113-WA0094-cI1T7SN28xna7B1I8xYzM2KAmUm1Rx.jpg'
 const groupUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A7%D9%84%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1_%D9%88%D8%A7%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1_%D8%A7%D9%84%D9%88%D8%B1%D8%AF-XcT4jNJZlPVuCGQOb2eY3g1rRhcGnZ.jpg'
@@ -31,6 +33,7 @@ const searchIndex = [
   { title: 'طلبات الأعضاء', detail: 'لوحة مراجعة المقترحات والرسائل المسجلة في الجلسة الحالية.', href: '#requests' },
   { title: 'تواصل معي', detail: 'التواصل مع قائمة التغيير والتطوير وصوتك مهم ومشاركتك تصنع الفرق.', href: '#contact' },
   ...committees.map((title) => ({ title, detail: 'لجان مشاركة الأعضاء', href: '#committees' })),
+  ...electionProgram.map((axis) => ({ title: `${axis.number} · ${axis.title}`, detail: `${axis.summary}. ${axis.goal} ${axis.bullets.join(' ')}` , href: `#program-${axis.number}` })),
 ]
 const normalizeSearchText = (value: string) => value.toLocaleLowerCase('ar').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').trim()
 const navItems = [
@@ -38,15 +41,6 @@ const navItems = [
   ['البرنامج الانتخابي', '#program'], ['الجولة الانتخابية', '#tour'], ['مقترحات للتطوير', '#suggestions'],
   ['طلبات الأعضاء', '#requests'], ['تواصل معي', '#contact'],
 ]
-const promises = [
-  { n: '01', title: 'خدمات يومية أفضل', text: 'متابعة النظافة والصيانة والمرافق باستمرار، والاستجابة السريعة لملاحظات الأعضاء.' },
-  { n: '02', title: 'رياضة لكل الأجيال', text: 'دعم الفرق والأكاديميات والناشئين، وتوسيع فرص المشاركة في الأنشطة الرياضية.' },
-  { n: '03', title: 'إدارة واضحة ومنضبطة', text: 'تعزيز الحوكمة والرقابة المالية وترشيد الإنفاق، وإتاحة متابعة ما يتم إنجازه.' },
-  { n: '04', title: 'صوت العضو مسموع', text: 'قنوات تواصل منظمة لمقترحات الأعضاء وشكاواهم، ومتابعة الطلبات حتى إغلاقها.' },
-  { n: '05', title: 'أسرة النادي أولاً', text: 'أنشطة وفعاليات تراعي الأسرة والمرأة والطفل وكبار السن وذوي الهمم.' },
-  { n: '06', title: 'تطوير مستدام', text: 'استثمار موارد النادي وتنمية الأنشطة الداعمة بخطط قابلة للقياس والمتابعة.' },
-]
-
 type Suggestion = { committee: string; message: string; date: string }
 
 export default function Page() {
@@ -141,11 +135,7 @@ export default function Page() {
         <div className="vision-grid"><article className="vision-card vision-primary"><span className="card-index">01 / الرؤية</span><Sparkles /><h3>نادٍ أقوى بكل أعضائه</h3><p>أن يكون نادي الإعلاميين الرياضي بيئة متطورة وآمنة، تقدم تجربة تليق بأعضائها وتفتح المجال لكل الأجيال للمشاركة والإنجاز.</p></article><article className="vision-card"><span className="card-index">02 / الرسالة</span><ShieldCheck /><h3>خدمة تليق بالأعضاء...<br />وتطوير يليق بالنادي</h3><p>نعمل بروح الفريق، ونضع احتياجات الأعضاء في مقدمة الأولويات، ونحوّل الأفكار إلى مبادرات واقعية يلمس أثرها الجميع.</p></article></div>
       </section>
 
-      <section className="section program-section" id="program">
-        <div className="section-heading"><div><span className="kicker">برنامجنا الانتخابي</span><h2>وعود واضحة،<br /><em>وعمل على الأرض.</em></h2></div><p>أولويات عملية لتحقيق التوازن بين جودة الخدمة، وتطوير النشاط، وحماية موارد النادي.</p></div>
-        <div className="promise-grid">{promises.map((item) => <article className="promise-card" key={item.n}><div className="promise-top"><span>{item.n}</span><ArrowUpRight size={19} /></div><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
-        <div className="program-note"><span className="note-star">✳</span><p>نبدأ بالاستماع، نحدد الأولويات مع الأعضاء، ثم نتابع التنفيذ ونعلن ما تحقق بكل وضوح.</p><a href="#suggestions">أرسل مقترحك <ArrowLeft size={16} /></a></div>
-      </section>
+      <ProgramSection />
 
       <section className="committee-section" id="committees">
         <div className="section committee-inner">
