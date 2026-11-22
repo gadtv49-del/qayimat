@@ -25,7 +25,7 @@ const normalizeSearchText = (value: string) => value.toLocaleLowerCase('ar').rep
 const navItems = [
   ['الرئيسية', '#home'], ['لجان الأعضاء', '#committees'], ['الرؤية والرسالة', '#vision'],
   ['البرنامج الانتخابي', '#program'], ['الجولة الانتخابية', '#tour'], ['مقترحات للتطوير', '#suggestions'],
-  ['طلبات الأعضاء', '#requests'], ['تواصل معي', '#contact'], ['لوحة المرشح', '/candidate/sign-in'],
+  ['طلبات الأعضاء', '#requests'], ['تواصل معي', '#contact'], ['لوحة القائمة للمراجعة والرد', '/candidate/sign-in'],
 ]
 
 export default function SiteHome({ initialSubmissions }: { initialSubmissions: PublicSubmission[] }) {

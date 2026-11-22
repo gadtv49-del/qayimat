@@ -41,7 +41,7 @@ export function CandidateSignIn() {
       <section className="candidate-auth-card">
         <div className="candidate-auth-icon"><ShieldCheck size={26} /></div>
         <span className="candidate-eyebrow">منطقة خاصة</span>
-        <h1>لوحة المرشح</h1>
+        <h1>لوحة القائمة للمراجعة والرد</h1>
         <p>تسجيل دخول آمن لمراجعة طلبات الأعضاء ومقترحاتهم والرد عليها.</p>
         <div className="candidate-auth-tabs" role="tablist" aria-label="طريقة الدخول">
           <button type="button" role="tab" aria-selected={mode === 'sign-in'} onClick={() => { setMode('sign-in'); setError('') }}>تسجيل الدخول</button>

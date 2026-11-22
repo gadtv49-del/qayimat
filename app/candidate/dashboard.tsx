@@ -54,7 +54,7 @@ export function CandidateDashboard({ initialItems }: { initialItems: AdminSubmis
     <main className="candidate-dashboard" dir="rtl" lang="ar">
       <header className="candidate-dashboard-header">
         <a href="/" className="candidate-back-link"><ArrowRight size={16} /> الموقع الرئيسي</a>
-        <div className="candidate-dashboard-brand"><ShieldCheck size={19} /><span>مساحة المرشح الخاصة</span></div>
+        <div className="candidate-dashboard-brand"><ShieldCheck size={19} /><span>لوحة القائمة للمراجعة والرد</span></div>
         <button className="candidate-logout" type="button" onClick={signOut}><LogOut size={16} /> تسجيل الخروج</button>
       </header>
       <section className="candidate-dashboard-intro">
