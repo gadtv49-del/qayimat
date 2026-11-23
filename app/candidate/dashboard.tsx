@@ -1,11 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowRight, Check, LogOut, Save, ShieldCheck } from 'lucide-react'
-import { updateSubmission } from '@/app/actions/submissions'
+import { addCandidate, updateCandidate, updateSubmission } from '@/app/actions/submissions'
 import { authClient } from '@/lib/auth-client'
-import type { AdminSubmission, SubmissionStatus } from '@/lib/submission-types'
+import type { AdminSubmission, CandidateSummary, SubmissionStatus } from '@/lib/submission-types'
 
 const statusLabels: Record<SubmissionStatus, string> = {
   under_review: 'قيد المراجعة',
@@ -14,12 +14,39 @@ const statusLabels: Record<SubmissionStatus, string> = {
   replied: 'تم الرد',
 }
 
-export function CandidateDashboard({ initialItems }: { initialItems: AdminSubmission[] }) {
+function CandidateEditor({ candidate }: { candidate: CandidateSummary }) {
+  const [draft, setDraft] = useState({ fullName: candidate.fullName, title: candidate.title, whatsapp: candidate.whatsapp })
+  const [pending, setPending] = useState(false)
+  const [notice, setNotice] = useState('')
+
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setPending(true)
+    const result = await updateCandidate({ userId: candidate.userId, ...draft })
+    setNotice(result.message)
+    setPending(false)
+  }
+
+  return <article className="candidate-editor">
+    <div className="candidate-avatar">{candidate.imageUrl ? <img src={candidate.imageUrl} alt="" /> : candidate.fullName.slice(0, 1)}</div>
+    <form className="candidate-edit-form" onSubmit={save}>
+      <label className="sr-only">الاسم الكامل<input required minLength={2} maxLength={100} value={draft.fullName} onChange={(event) => setDraft((value) => ({ ...value, fullName: event.target.value }))} /></label>
+      <label className="sr-only">الصفة داخل القائمة<input required minLength={2} maxLength={120} value={draft.title} onChange={(event) => setDraft((value) => ({ ...value, title: event.target.value }))} /></label>
+      <label className="sr-only">واتساب دولي<input required type="tel" dir="ltr" value={draft.whatsapp} onChange={(event) => setDraft((value) => ({ ...value, whatsapp: event.target.value }))} /></label>
+      {notice && <span role="status" className="candidate-inline-notice">{notice}</span>}
+      <div className="candidate-edit-actions"><span>{candidate.userId.startsWith('pending:') ? 'بانتظار تفعيل الحساب' : 'حساب مفعّل'}</span><button type="submit" disabled={pending}>{pending ? 'جارٍ الحفظ...' : 'حفظ بيانات العضو'}</button></div>
+    </form>
+  </article>
+}
+
+export function CandidateDashboard({ initialItems, profile, candidates }: { initialItems: AdminSubmission[]; profile: { fullName: string; title: string; role: string }; candidates: CandidateSummary[] }) {
   const router = useRouter()
   const [items, setItems] = useState(initialItems)
   const [filter, setFilter] = useState<SubmissionStatus | 'all'>('all')
   const [savingId, setSavingId] = useState<number | null>(null)
   const [message, setMessage] = useState('')
+  const [candidateForm, setCandidateForm] = useState({ fullName: '', title: '', email: '', whatsapp: '' })
+  const [addingCandidate, setAddingCandidate] = useState(false)
   const [draftResponses, setDraftResponses] = useState<Record<number, string>>(
     Object.fromEntries(initialItems.map((item) => [item.id, item.response ?? ''])),
   )
@@ -37,11 +64,28 @@ export function CandidateDashboard({ initialItems }: { initialItems: AdminSubmis
     setMessage(result.message)
     if (result.success) {
       setItems((current) => current.map((row) => row.id === item.id
-        ? { ...row, response: draftResponses[item.id]?.trim() || null, respondedAt: draftResponses[item.id]?.trim() ? new Date().toISOString() : null }
+        ? {
+            ...row,
+            response: draftResponses[item.id]?.trim() || row.response,
+            status: draftResponses[item.id]?.trim() ? 'replied' : row.status,
+            responderName: profile.fullName,
+            responderTitle: profile.title,
+            respondedAt: draftResponses[item.id]?.trim() ? new Date().toISOString() : row.respondedAt,
+          }
         : row))
       router.refresh()
     }
     setSavingId(null)
+  }
+
+  async function createCandidate(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setAddingCandidate(true)
+    setMessage('')
+    const result = await addCandidate(candidateForm)
+    setMessage(result.message)
+    if (result.success) setCandidateForm({ fullName: '', title: '', email: '', whatsapp: '' })
+    setAddingCandidate(false)
   }
 
   async function signOut() {
@@ -60,12 +104,24 @@ export function CandidateDashboard({ initialItems }: { initialItems: AdminSubmis
       <section className="candidate-dashboard-intro">
         <span className="candidate-eyebrow">لوحة إدارة المشاركات</span>
         <h1>طلبات الأعضاء ومقترحاتهم</h1>
-        <p>راجع بيانات التواصل، حدّث حالة كل مشاركة، واكتب رداً يظهر في القائمة العامة بعد حفظه.</p>
+        <p>مرحباً {profile.fullName} · {profile.title}. راجع الطلبات الموجهة إليك، وأجب عنها باسمك وصفَتك.</p>
       </section>
       <section className="candidate-summary" aria-label="إحصاءات المشاركات">
         <button className={filter === 'all' ? 'is-selected' : ''} onClick={() => setFilter('all')}><strong>{items.length.toLocaleString('ar-EG')}</strong><span>كل المشاركات</span></button>
         {(['under_review', 'viewed', 'in_progress', 'replied'] as const).map((status) => <button key={status} className={filter === status ? 'is-selected' : ''} onClick={() => setFilter(status)}><strong>{countByStatus(status).toLocaleString('ar-EG')}</strong><span>{statusLabels[status]}</span></button>)}
       </section>
+      {profile.role === 'admin' && <section className="candidate-management" aria-labelledby="candidate-management-title">
+        <div className="candidate-management-heading"><div><span className="candidate-eyebrow">إدارة القائمة</span><h2 id="candidate-management-title">الأعضاء والمرشحون</h2></div><span>{candidates.length.toLocaleString('ar-EG')} أعضاء</span></div>
+        <div className="candidate-roster">{candidates.map((candidate) => <CandidateEditor key={candidate.userId} candidate={candidate} />)}</div>
+        <form className="candidate-add-form" onSubmit={createCandidate}>
+          <label>الاسم الكامل<input required minLength={2} maxLength={100} value={candidateForm.fullName} onChange={(event) => setCandidateForm((form) => ({ ...form, fullName: event.target.value }))} /></label>
+          <label>الصفة داخل القائمة<input required minLength={2} maxLength={120} value={candidateForm.title} onChange={(event) => setCandidateForm((form) => ({ ...form, title: event.target.value }))} /></label>
+          <label>البريد الإلكتروني<input required type="email" autoComplete="email" value={candidateForm.email} onChange={(event) => setCandidateForm((form) => ({ ...form, email: event.target.value }))} /></label>
+          <label>واتساب دولي<input required type="tel" dir="ltr" placeholder="2010…" value={candidateForm.whatsapp} onChange={(event) => setCandidateForm((form) => ({ ...form, whatsapp: event.target.value }))} /></label>
+          <button className="candidate-primary-button" disabled={addingCandidate}>{addingCandidate ? 'جارٍ الإضافة...' : 'إضافة عضو للقائمة'}</button>
+        </form>
+        <p className="candidate-management-note">بعد الإضافة، يسجّل العضو بريده المحدد وينشئ كلمة مروره بنفسه. لا تُرسل كلمات المرور ولا تُخزّنها لوحة الإدارة.</p>
+      </section>}
       {message && <p className="candidate-save-notice" role="status">{message}</p>}
       {visibleItems.length === 0 ? <div className="candidate-empty"><strong>لا توجد مشاركات في هذا التصنيف</strong><span>ستظهر المشاركات الجديدة هنا عند إرسالها من الموقع.</span></div> : <section className="candidate-submission-list" aria-label="قائمة المشاركات">
         {visibleItems.map((item) => <article className="candidate-submission-card" key={item.id}>
@@ -74,6 +130,7 @@ export function CandidateDashboard({ initialItems }: { initialItems: AdminSubmis
             <time>{new Date(item.createdAt).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' })}</time>
           </div>
           <p className="candidate-details">{item.details}</p>
+          {item.candidateUserId && <p className="candidate-assignment">موجّه إلى: {candidates.find((candidate) => candidate.userId === item.candidateUserId)?.fullName ?? 'عضو القائمة'}</p>}
           <div className="candidate-contact-details"><div><span>اسم العضو</span><strong>{item.name}</strong></div><div><span>بيانات التواصل</span><a href={item.contact.includes('@') ? `mailto:${item.contact}` : `tel:${item.contact}`}>{item.contact}</a></div></div>
           <div className="candidate-edit-row">
             <label>الحالة<select value={item.status} onChange={(event) => setItems((current) => current.map((row) => row.id === item.id ? { ...row, status: event.target.value as SubmissionStatus } : row))}>{Object.entries(statusLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>

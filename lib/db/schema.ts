@@ -46,6 +46,18 @@ export const verification = pgTable('verification', {
   updatedAt: timestamp('updatedAt', { withTimezone: true }).defaultNow(),
 })
 
+export const candidateProfiles = pgTable('candidate_profiles', {
+  userId: text('user_id').primaryKey(),
+  fullName: text('full_name').notNull(),
+  title: text('title').notNull(),
+  email: text('email').unique(),
+  role: text('role').notNull().default('candidate'),
+  whatsapp: text('whatsapp').notNull(),
+  imageUrl: text('image_url'),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+})
+
 export const memberSubmissions = pgTable('member_submissions', {
   id: integer('id').primaryKey().generatedByDefaultAsIdentity(),
   kind: text('kind').notNull(),
@@ -53,6 +65,10 @@ export const memberSubmissions = pgTable('member_submissions', {
   name: text('name').notNull(),
   contact: text('contact').notNull(),
   details: text('details').notNull(),
+  candidateUserId: text('candidate_user_id'),
+  responderUserId: text('responder_user_id'),
+  responderName: text('responder_name'),
+  responderTitle: text('responder_title'),
   status: text('status').notNull().default('under_review'),
   response: text('response'),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),

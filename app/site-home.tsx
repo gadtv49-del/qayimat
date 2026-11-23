@@ -6,7 +6,7 @@ import { electionProgram } from './program-data'
 import { ProgramSection } from './program-section'
 import { MemberFeedback } from './member-feedback'
 import { committees, developmentCommittees, serviceCommittees } from '@/lib/committees'
-import type { PublicSubmission } from '@/lib/submission-types'
+import type { CandidateSummary, PublicSubmission } from '@/lib/submission-types'
 
 const logoUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG-20261113-WA0094-cI1T7SN28xna7B1I8xYzM2KAmUm1Rx.jpg'
 const groupUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A7%D9%84%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1_%D9%88%D8%A7%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1_%D8%A7%D9%84%D9%88%D8%B1%D8%AF-XcT4jNJZlPVuCGQOb2eY3g1rRhcGnZ.jpg'
@@ -28,7 +28,7 @@ const navItems = [
   ['طلبات الأعضاء', '#requests'], ['تواصل معنا', '#contact'], ['لوحة القائمة للمراجعة والرد', '/candidate/sign-in'],
 ]
 
-export default function SiteHome({ initialSubmissions }: { initialSubmissions: PublicSubmission[] }) {
+export default function SiteHome({ initialSubmissions, candidates }: { initialSubmissions: PublicSubmission[]; candidates: CandidateSummary[] }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [darkMode, setDarkMode] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
@@ -114,7 +114,7 @@ export default function SiteHome({ initialSubmissions }: { initialSubmissions: P
         <div className="tour-copy"><span className="kicker">على أرض النادي</span><h2>نلتقي بكم،<br /><em>ونسمع منكم.</em></h2><p>الجولة الانتخابية فرصة للحوار المباشر، والتعرف على أولويات الأعضاء، والإجابة عن أسئلتكم حول خطة التغيير والتطوير.</p><a className="button button-light" href="#contact">تواصل معنا <ArrowLeft size={17} /></a></div>
       </section>
 
-      <MemberFeedback committees={committees} initialSubmissions={initialSubmissions} />
+      <MemberFeedback committees={committees} initialSubmissions={initialSubmissions} candidates={candidates} />
       <footer className="site-footer"><a href="#home" className="footer-brand"><img src={logoUrl} alt="شعار قائمة التغيير والتطوير" /><span>قائمة التغيير والتطوير<small>نادي الإعلاميين الرياضي · ٦ أكتوبر</small></span></a><p>خدمة تليق بالأعضاء... وتطوير يليق بالنادي</p><a href="#home" className="back-top">العودة للأعلى ↑</a></footer>
     </main>
   )

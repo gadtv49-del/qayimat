@@ -4,7 +4,7 @@ import { useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowLeft, MessageCircle, Send } from 'lucide-react'
 import { createSubmission } from './actions/submissions'
-import type { PublicSubmission, SubmissionKind } from '@/lib/submission-types'
+import type { CandidateSummary, PublicSubmission, SubmissionKind } from '@/lib/submission-types'
 
 const statusLabels = {
   under_review: 'قيد المراجعة',
@@ -22,19 +22,23 @@ const channels = [
 type MemberFeedbackProps = {
   committees: string[]
   initialSubmissions: PublicSubmission[]
+  candidates: CandidateSummary[]
 }
 
-export function MemberFeedback({ committees, initialSubmissions }: MemberFeedbackProps) {
+export function MemberFeedback({ committees, initialSubmissions, candidates }: MemberFeedbackProps) {
   const router = useRouter()
   const submissions = initialSubmissions
   const [kind, setKind] = useState<SubmissionKind>('suggestion')
   const [department, setDepartment] = useState('')
+  const [candidateUserId, setCandidateUserId] = useState('')
   const [name, setName] = useState('')
   const [contact, setContact] = useState('')
   const [details, setDetails] = useState('')
   const [website, setWebsite] = useState('')
   const [notice, setNotice] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const selectedCandidate = candidates.find((candidate) => candidate.userId === candidateUserId)
+  const whatsappTargets = selectedCandidate ? [{ label: selectedCandidate.fullName, phone: selectedCandidate.whatsapp }] : channels.slice(0, 2)
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -42,7 +46,7 @@ export function MemberFeedback({ committees, initialSubmissions }: MemberFeedbac
     setNotice('')
 
     try {
-      const result = await createSubmission({ kind, department, name, contact, details, website })
+      const result = await createSubmission({ kind, department, name, contact, details, website, candidateUserId: candidateUserId || null })
       setNotice(result.message)
       if (result.success && !website) {
         router.refresh()
@@ -88,6 +92,11 @@ export function MemberFeedback({ committees, initialSubmissions }: MemberFeedbac
               <option value="" disabled>اختر من اللجان والأقسام الـ ٢٣</option>
               {committees.map((committee) => <option key={committee} value={committee}>{committee}</option>)}
             </select>
+            <label htmlFor="candidate-select">توجيه السؤال إلى عضو محدد <span>(اختياري)</span></label>
+            <select id="candidate-select" value={candidateUserId} onChange={(event) => setCandidateUserId(event.target.value)}>
+              <option value="">إلى الفريق المختص</option>
+              {candidates.map((candidate) => <option key={candidate.userId} value={candidate.userId}>{candidate.fullName} · {candidate.title}</option>)}
+            </select>
             <label htmlFor="member-name">الاسم</label>
             <input id="member-name" value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" maxLength={100} required placeholder="الاسم الذي نستخدمه للتواصل معك" />
             <label htmlFor="member-contact">بيانات التواصل</label>
@@ -98,7 +107,7 @@ export function MemberFeedback({ committees, initialSubmissions }: MemberFeedbac
             <div className="form-meta"><span>تظهر التفاصيل والرد فقط؛ الاسم ووسيلة التواصل للمرشح</span><span>{details.length.toLocaleString('ar-EG')} / ٢٠٠٠</span></div>
             <button className="button button-dark submit-button" type="submit" disabled={submitting}><Send size={16} /> {submitting ? 'جارٍ الإرسال...' : 'إرسال للمراجعة'} <ArrowLeft size={16} /></button>
             <div className="whatsapp-actions">
-              {channels.slice(0, 2).map((channel) => <button key={channel.phone} type="button" onClick={() => sendWhatsApp(channel.phone)}><MessageCircle size={16} /> إرسال عبر {channel.label}</button>)}
+              {whatsappTargets.map((channel) => <button key={channel.phone} type="button" onClick={() => sendWhatsApp(channel.phone)}><MessageCircle size={16} /> إرسال عبر واتساب · {channel.label}</button>)}
             </div>
             <p className="privacy-note">يرجى عدم كتابة بيانات حساسة في نص المقترح؛ الاسم ورقم التواصل لا يظهران للزوار.</p>
             {notice && <p role="status" className="form-notice">{notice}</p>}
@@ -108,9 +117,10 @@ export function MemberFeedback({ committees, initialSubmissions }: MemberFeedbac
             <p className="review-intro">تظهر هنا المشاركات التي تم الاطلاع عليها أو يجري العمل عليها، مع رد القائمة عند توفره.</p>
             {submissions.length === 0 ? <div className="review-empty"><div className="empty-icon"><MessageCircle size={20} /></div><p>كل مشاركة تصلنا محل اهتمام</p><span>ستظهر حالة المشاركة هنا بعد مراجعتها.</span></div> : <div className="review-list">{submissions.map((item) => <article className="review-item" key={item.id}>
               <div className="review-item-top"><span>{item.kind === 'suggestion' ? 'مقترح تطوير' : 'طلب عضو'} · {item.department}</span><time>{new Date(item.createdAt).toLocaleDateString('ar-EG')}</time></div>
+              {item.candidateName && <span className="review-assignee">متابعة: {item.candidateName} · {item.candidateTitle}</span>}
               <p>{item.details}</p>
               <span className={`status-badge status-${item.status}`}>{statusLabels[item.status]}</span>
-              {item.response && <div className="candidate-response"><strong>رد القائمة</strong><p>{item.response}</p></div>}
+              {item.response && <div className="candidate-response"><strong>رد {item.responderName ?? 'القائمة'}{item.responderTitle ? ` · ${item.responderTitle}` : ''}</strong><p>{item.response}</p>{item.respondedAt && <time>{new Date(item.respondedAt).toLocaleDateString('ar-EG')}</time>}</div>}
             </article>)}</div>}
           </aside>
         </div>

@@ -1,6 +1,8 @@
 import { betterAuth } from 'better-auth'
 import { APIError } from 'better-auth/api'
-import { pool } from '@/lib/db'
+import { pool, db } from '@/lib/db'
+import { eq } from 'drizzle-orm'
+import { candidateProfiles, memberSubmissions } from '@/lib/db/schema'
 
 const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase()
 const authSecret = process.env.BETTER_AUTH_SECRET
@@ -28,10 +30,35 @@ export const auth = betterAuth({
     user: {
       create: {
         before: async (newUser) => {
-          if (!adminEmail || newUser.email.trim().toLowerCase() !== adminEmail) {
+          const email = newUser.email.trim().toLowerCase()
+          if (adminEmail && email === adminEmail) return { data: newUser }
+          const [invite] = await db.select({ userId: candidateProfiles.userId, fullName: candidateProfiles.fullName })
+            .from(candidateProfiles).where(eq(candidateProfiles.email, email)).limit(1)
+          if (!invite || !invite.userId.startsWith('pending:')) {
             throw new APIError('FORBIDDEN', { message: 'This account is not authorized.' })
           }
-          return { data: newUser }
+          return { data: { ...newUser, name: invite.fullName } }
+        },
+        after: async (newUser) => {
+          const email = newUser.email.trim().toLowerCase()
+          if (adminEmail && email === adminEmail) {
+            await db.insert(candidateProfiles).values({
+              userId: newUser.id,
+              fullName: newUser.name,
+              title: 'منسق القائمة',
+              email,
+              role: 'admin',
+              whatsapp: '201005111050',
+            }).onConflictDoNothing()
+            return
+          }
+          const [invite] = await db.select({ userId: candidateProfiles.userId })
+            .from(candidateProfiles).where(eq(candidateProfiles.email, email)).limit(1)
+          if (!invite) return
+          await db.update(candidateProfiles).set({ userId: newUser.id, updatedAt: new Date() })
+            .where(eq(candidateProfiles.userId, invite.userId))
+          await db.update(memberSubmissions).set({ candidateUserId: newUser.id })
+            .where(eq(memberSubmissions.candidateUserId, invite.userId))
         },
       },
     },
