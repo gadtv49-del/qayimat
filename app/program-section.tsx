@@ -43,13 +43,13 @@ export function ProgramSection() {
 
   return (
     <section className="section program-section" id="program">
-      <div className="section-heading"><div><span className="kicker">برنامج أحمد جاد الانتخابي الشامل</span><h2>خمسة عشر محوراً،<br /><em>خطة متكاملة للنادي.</em></h2></div><p>برنامج متوازن يجمع بين الثقافة والرياضة، ويرتقي بالخدمات والبنية التحتية، ويستثمر الروابط المهنية لخدمة الأعضاء وأسرهم. اختر محوراً لقراءة هدفه وتفاصيله الكاملة.</p></div>
+      <div className="section-heading"><div><span className="kicker">برنامج قائمة التغيير والتطوير الانتخابي الشامل</span><h2>خمسة عشر محوراً،<br /><em>خطة متكاملة للنادي.</em></h2></div><p>برنامج متوازن يجمع بين الثقافة والرياضة، ويرتقي بالخدمات والبنية التحتية، ويستثمر الروابط المهنية لخدمة الأعضاء وأسرهم. اختر محوراً لقراءة هدفه وتفاصيله الكاملة.</p></div>
       <div className="program-overview" aria-label="مجموعات محاور البرنامج">
         {[
-          { title: 'رياضة وبنية تحتية', range: '01 — 02', axes: 'الرياضة والبطولات، المرافق والإنشاءات' },
-          { title: 'خدمات ومجتمع', range: '03 — 05', axes: 'جودة الحياة، الخدمات الحكومية، العلاقات العامة' },
-          { title: 'إعلام وثقافة وصحة', range: '06 — 08', axes: 'الروابط المهنية، الثقافة، الرعاية الصحية' },
-          { title: 'مستقبل شامل ومستدام', range: '09 — 15', axes: 'التقنية، الشباب، الأسرة، الدمج، الحوكمة والاستدامة' },
+          { title: 'رياضة وبنية تحتية', range: 'المحاور ٠١ إلى ٠٢', axes: 'الرياضة والبطولات، المرافق والإنشاءات' },
+          { title: 'خدمات ومجتمع', range: 'المحاور ٠٣ إلى ٠٥', axes: 'جودة الحياة، الخدمات الحكومية، العلاقات العامة' },
+          { title: 'إعلام وثقافة وصحة', range: 'المحاور ٠٦ إلى ٠٨', axes: 'الروابط المهنية، الثقافة، الرعاية الصحية' },
+          { title: 'مستقبل شامل ومستدام', range: 'المحاور ٠٩ إلى ١٥', axes: 'التقنية، الشباب، الأسرة، الدمج، الحوكمة والاستدامة' },
         ].map((group) => <article className="program-overview-card" key={group.title}><span>{group.range}</span><h3>{group.title}</h3><p>{group.axes}</p></article>)}
       </div>
       <div className="program-list-heading"><div><span className="kicker">البرنامج بالتفصيل</span><h3>اختر أحد المحاور</h3></div><span className="program-total">١٥ محوراً</span></div>
