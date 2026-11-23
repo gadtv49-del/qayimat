@@ -74,7 +74,7 @@ export function MemberFeedback({ committees, initialSubmissions }: MemberFeedbac
       <section className="section suggestions-section" id="suggestions">
         <div className="section-heading">
           <div><span className="kicker">مساحة مفتوحة للأفكار</span><h2>مقترحاتكم هي<br /><em>بداية التطوير.</em></h2></div>
-          <p>مرحباً بأعضاء النادي. شاركونا مقترح تطوير أو طلب عضو، وسيتابع فريق المرشح حالته ويرد عليه. بيانات تواصلك لا تظهر في القائمة العامة.</p>
+          <p>مرحباً بأعضاء النادي. شاركونا مقترح تطوير أو طلب عضو، وستتابع القائمة حالته وترد عليه. بيانات تواصلك لا تظهر في القائمة العامة.</p>
         </div>
         <div className="suggestion-layout">
           <form className="suggestion-form" onSubmit={submit}>
@@ -105,12 +105,12 @@ export function MemberFeedback({ committees, initialSubmissions }: MemberFeedbac
           </form>
           <aside className="review-panel" id="requests" aria-live="polite">
             <div className="review-head"><div><span className="kicker">طلبات الأعضاء</span><h3>متابعة المقترحات والردود</h3></div><span className="review-count">{submissions.length.toLocaleString('ar-EG')}</span></div>
-            <p className="review-intro">تظهر هنا المشاركات التي تم الاطلاع عليها أو يجري العمل عليها، مع رد المرشح عند توفره.</p>
+            <p className="review-intro">تظهر هنا المشاركات التي تم الاطلاع عليها أو يجري العمل عليها، مع رد القائمة عند توفره.</p>
             {submissions.length === 0 ? <div className="review-empty"><div className="empty-icon"><MessageCircle size={20} /></div><p>كل مشاركة تصلنا محل اهتمام</p><span>ستظهر حالة المشاركة هنا بعد مراجعتها.</span></div> : <div className="review-list">{submissions.map((item) => <article className="review-item" key={item.id}>
               <div className="review-item-top"><span>{item.kind === 'suggestion' ? 'مقترح تطوير' : 'طلب عضو'} · {item.department}</span><time>{new Date(item.createdAt).toLocaleDateString('ar-EG')}</time></div>
               <p>{item.details}</p>
               <span className={`status-badge status-${item.status}`}>{statusLabels[item.status]}</span>
-              {item.response && <div className="candidate-response"><strong>رد المرشح</strong><p>{item.response}</p></div>}
+              {item.response && <div className="candidate-response"><strong>رد القائمة</strong><p>{item.response}</p></div>}
             </article>)}</div>}
           </aside>
         </div>
