@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
-import { ArrowRight, Check, LogOut, Save, ShieldCheck } from 'lucide-react'
+import { ArrowRight, Check, KeyRound, LogOut, Save, ShieldCheck } from 'lucide-react'
 import { addCandidate, updateCandidate, updateSubmission } from '@/app/actions/submissions'
 import { authClient } from '@/lib/auth-client'
 import type { AdminSubmission, CandidateSummary, SubmissionStatus } from '@/lib/submission-types'
@@ -47,6 +47,11 @@ export function CandidateDashboard({ initialItems, profile, candidates }: { init
   const [message, setMessage] = useState('')
   const [candidateForm, setCandidateForm] = useState({ fullName: '', title: '', email: '', whatsapp: '' })
   const [addingCandidate, setAddingCandidate] = useState(false)
+  const [currentPassword, setCurrentPassword] = useState('')
+  const [newPassword, setNewPassword] = useState('')
+  const [passwordConfirmation, setPasswordConfirmation] = useState('')
+  const [passwordNotice, setPasswordNotice] = useState('')
+  const [changingPassword, setChangingPassword] = useState(false)
   const [draftResponses, setDraftResponses] = useState<Record<number, string>>(
     Object.fromEntries(initialItems.map((item) => [item.id, item.response ?? ''])),
   )
@@ -88,6 +93,24 @@ export function CandidateDashboard({ initialItems, profile, candidates }: { init
     setAddingCandidate(false)
   }
 
+  async function changePassword(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setPasswordNotice('')
+    if (newPassword !== passwordConfirmation) {
+      setPasswordNotice('تأكيد كلمة المرور الجديدة غير مطابق.')
+      return
+    }
+    setChangingPassword(true)
+    const result = await authClient.changePassword({ currentPassword, newPassword, revokeOtherSessions: true })
+    setPasswordNotice(result.error ? 'تعذر تغيير كلمة المرور. تحقق من كلمة المرور الحالية وحاول مجدداً.' : 'تم تغيير كلمة المرور بنجاح.')
+    if (!result.error) {
+      setCurrentPassword('')
+      setNewPassword('')
+      setPasswordConfirmation('')
+    }
+    setChangingPassword(false)
+  }
+
   async function signOut() {
     await authClient.signOut()
     router.replace('/candidate/sign-in')
@@ -106,6 +129,14 @@ export function CandidateDashboard({ initialItems, profile, candidates }: { init
         <h1>طلبات الأعضاء ومقترحاتهم</h1>
         <p>مرحباً {profile.fullName} · {profile.title}. راجع الطلبات الموجهة إليك، وأجب عنها باسمك وصفَتك.</p>
       </section>
+      <form className="candidate-password-form" onSubmit={changePassword}>
+        <div><KeyRound size={18} /><div><strong>تغيير كلمة المرور</strong><span>اختر كلمة مرور جديدة لا تقل عن ١٢ حرفاً.</span></div></div>
+        <label>كلمة المرور الحالية<input type="password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} autoComplete="current-password" required /></label>
+        <label>كلمة المرور الجديدة<input type="password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} autoComplete="new-password" minLength={12} required /></label>
+        <label>تأكيد كلمة المرور<input type="password" value={passwordConfirmation} onChange={(event) => setPasswordConfirmation(event.target.value)} autoComplete="new-password" minLength={12} required /></label>
+        <button className="candidate-primary-button" type="submit" disabled={changingPassword}>{changingPassword ? 'جارٍ التغيير...' : 'حفظ كلمة المرور'}</button>
+        {passwordNotice && <p className="candidate-password-notice" role="status">{passwordNotice}</p>}
+      </form>
       <section className="candidate-summary" aria-label="إحصاءات المشاركات">
         <button className={filter === 'all' ? 'is-selected' : ''} onClick={() => setFilter('all')}><strong>{items.length.toLocaleString('ar-EG')}</strong><span>كل المشاركات</span></button>
         {(['under_review', 'viewed', 'in_progress', 'replied'] as const).map((status) => <button key={status} className={filter === status ? 'is-selected' : ''} onClick={() => setFilter(status)}><strong>{countByStatus(status).toLocaleString('ar-EG')}</strong><span>{statusLabels[status]}</span></button>)}

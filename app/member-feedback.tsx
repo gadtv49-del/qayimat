@@ -19,6 +19,18 @@ const channels = [
   { label: 'واتساب ٣', phone: '201175060640' },
 ]
 
+const candidateRoster = [
+  { fullName: 'محمد الهوبي', title: 'رئيس مجلس الإدارة' },
+  { fullName: 'أحمد هيبة', title: 'نائب رئيس مجلس الإدارة' },
+  { fullName: 'سيد دياب', title: 'أمين الصندوق' },
+  { fullName: 'محمد طارق', title: 'عضو' },
+  { fullName: 'حسام سمير', title: 'عضو' },
+  { fullName: 'ياسين الفقي', title: 'عضو' },
+  { fullName: 'أحمد جاد', title: 'عضو' },
+  { fullName: 'حسن بهي', title: 'عضو' },
+  { fullName: 'محمد فاروق', title: 'عضو' },
+]
+
 type MemberFeedbackProps = {
   committees: string[]
   initialSubmissions: PublicSubmission[]
@@ -38,6 +50,10 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
   const [notice, setNotice] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const selectedCandidate = candidates.find((candidate) => candidate.userId === candidateUserId)
+  const rosterCandidates = candidateRoster.map((member) => ({
+    ...member,
+    account: candidates.find((candidate) => candidate.fullName === member.fullName),
+  }))
   const whatsappTargets = selectedCandidate ? [{ label: selectedCandidate.fullName, phone: selectedCandidate.whatsapp }] : channels.slice(0, 2)
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -76,6 +92,23 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
   return (
     <>
       <section className="section suggestions-section" id="suggestions">
+        <div className="candidate-contact-block" id="candidate-contact">
+          <div className="candidate-contact-heading">
+            <div><span className="kicker">أعضاء قائمة التغيير والتطوير</span><h2>تواصل مع مرشحك</h2></div>
+            <p>اختر عضواً لتوجيه سؤالك أو مقترحك إليه مباشرة، أو أرسل رسالة عامة للقائمة. تُعرض الإجابات باسم صاحب الحساب وصفته.</p>
+          </div>
+          <ol className="candidate-contact-roster">
+            {rosterCandidates.map((member, index) => (
+              <li key={member.fullName}>
+                <span className="candidate-contact-number">{String(index + 1).padStart(2, '0')}</span>
+                <div className="candidate-contact-details-copy"><strong>{member.fullName}</strong><span>{member.title}</span></div>
+                {member.account ? <button type="button" className={candidateUserId === member.account.userId ? 'candidate-select-button is-selected' : 'candidate-select-button'} aria-pressed={candidateUserId === member.account.userId} onClick={() => { setCandidateUserId(member.account!.userId); document.getElementById('member-details')?.focus() }}>{candidateUserId === member.account.userId ? 'تم الاختيار' : 'اختر المرشح'}</button> : <span className="candidate-account-status">يُفعّل بعد ربط الحساب</span>}
+              </li>
+            ))}
+          </ol>
+          <button type="button" className={candidateUserId ? 'candidate-general-choice' : 'candidate-general-choice is-selected'} aria-pressed={!candidateUserId} onClick={() => setCandidateUserId('')}>عام للقائمة</button>
+          {candidates.length === 0 && <p className="candidate-roster-note">يجري تفعيل حسابات المرشحين من لوحة منسق القائمة. بعد إضافة البريد والصفة وواتساب لكل عضو وتفعيل حسابه، سيظهر خيار توجيه الرسالة إليه هنا.</p>}
+        </div>
         <div className="section-heading">
           <div><span className="kicker">مساحة مفتوحة للأفكار</span><h2>مقترحاتكم هي<br /><em>بداية التطوير.</em></h2></div>
           <p>مرحباً بأعضاء النادي. شاركونا مقترح تطوير أو طلب عضو، وستتابع القائمة حالته وترد عليه. بيانات تواصلك لا تظهر في القائمة العامة.</p>
@@ -94,7 +127,7 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
             </select>
             <label htmlFor="candidate-select">توجيه السؤال إلى عضو محدد <span>(اختياري)</span></label>
             <select id="candidate-select" value={candidateUserId} onChange={(event) => setCandidateUserId(event.target.value)}>
-              <option value="">إلى الفريق المختص</option>
+              <option value="">عام للقائمة</option>
               {candidates.map((candidate) => <option key={candidate.userId} value={candidate.userId}>{candidate.fullName} · {candidate.title}</option>)}
             </select>
             <label htmlFor="member-name">الاسم</label>
