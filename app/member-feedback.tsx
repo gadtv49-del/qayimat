@@ -36,6 +36,17 @@ type MemberFeedbackProps = {
   initialSubmissions: PublicSubmission[]
   candidates: CandidateSummary[]
 }
+const candidateImages: Record<string, string> = {
+  'محمد الهوبي': '/mohamed-elhoby.jpg',
+  'أحمد هيبة': '/ahmed-heba.jpg',
+  'سيد دياب': '/sayed-diab.jpg',
+  'محمد طارق': '/mohamed-tarek.jpg',
+  'حسام سمير': '/hossam-samir.jpg',
+  'ياسين الفقي': '/yassin-elfeky.jpg',
+  'أحمد جاد': '/ahmed-gad.jpg',
+  'حسن بهي': '/hassan-bahy.jpg',
+  'محمد فاروق': '/mohamed-farouk.jpg',
+}
 
 export function MemberFeedback({ committees, initialSubmissions, candidates }: MemberFeedbackProps) {
   const router = useRouter()
@@ -100,6 +111,13 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
           <ol className="candidate-contact-roster">
             {rosterCandidates.map((member, index) => (
               <li key={member.fullName}>
+                <img
+  src={candidateImages[member.fullName] ?? '/ahmed-gad.jpg'}
+  alt={member.fullName}
+  style={{ width: 56, height: 56, borderRadius: '50%', objectFit: 'cover' }} />
+
+
+
                 <span className="candidate-contact-number">{String(index + 1).padStart(2, '0')}</span>
                 <div className="candidate-contact-details-copy"><strong>{member.fullName}</strong><span>{member.title}</span></div>
                 {member.account ? <button type="button" className={candidateUserId === member.account.userId ? 'candidate-select-button is-selected' : 'candidate-select-button'} aria-pressed={candidateUserId === member.account.userId} onClick={() => { setCandidateUserId(member.account!.userId); document.getElementById('member-details')?.focus() }}>{candidateUserId === member.account.userId ? 'تم الاختيار' : 'اختر المرشح'}</button> : <span className="candidate-account-status">يُفعّل بعد ربط الحساب</span>}
