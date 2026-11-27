@@ -164,9 +164,8 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
 
                 <span className="candidate-contact-number">{String(index + 1).padStart(2, '0')}</span>
                 <div className="candidate-contact-details-copy"><strong>{member.fullName}</strong><span>{member.title}</span></div>
-                {member.account ? <button type="button" className={candidateUserId === member.account.userId ? 'candidate-select-button is-selected' : 'candidate-select-button'} aria-pressed={candidateUserId === member.account.userId} onClick={() => { setCandidateUserId(member.account!.userId); document.getElementById('member-details')?.focus() }}>{candidateUserId === member.account.userId ? 'تم الاختيار' : 'اختر المرشح'}</button> : <span className="candidate-account-status">يُفعّل بعد ربط الحساب</span>}
-             {candidateContacts[member.fullName] && (
-  <div className="candidate-contact-actions">
+                {candidateContacts[member.fullName] && (
+  <div className="mt-3 flex flex-col gap-2 w-full">
     {(candidateContacts[member.fullName].phones ?? []).map((rawPhone, idx) => {
       const cleanPhone = rawPhone.replace(/\s+/g, "");
       const waNumber = toWhatsappNumber(cleanPhone);
@@ -175,8 +174,14 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
       const labelSuffix = hasMultiplePhones ? ` ${idx + 1}` : "";
 
       return (
-        <div key={`${cleanPhone}-${idx}`} className="candidate-phone-row">
-          <a href={`tel:${cleanPhone}`}>
+        <div
+          key={`${cleanPhone}-${idx}`}
+          className="flex flex-wrap items-center gap-2"
+        >
+          <a
+            href={`tel:${cleanPhone}`}
+            className="inline-flex items-center justify-center rounded-lg bg-[#1e3a8a] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 whitespace-nowrap"
+          >
             اتصال{labelSuffix} ({cleanPhone})
           </a>
           {waNumber && (
@@ -184,6 +189,7 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
               href={`https://wa.me/${waNumber}`}
               target="_blank"
               rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 whitespace-nowrap"
             >
               واتساب{labelSuffix}
             </a>
@@ -193,7 +199,10 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
     })}
 
     {candidateContacts[member.fullName].email && (
-      <a href={`mailto:${candidateContacts[member.fullName].email}`}>
+      <a
+        href={`mailto:${candidateContacts[member.fullName].email}`}
+        className="inline-flex w-fit items-center justify-center rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-100 break-all"
+      >
         بريد إلكتروني ({candidateContacts[member.fullName].email})
       </a>
     )}
