@@ -47,6 +47,50 @@ const candidateImages: Record<string, string> = {
   'حسن بهي': '/hassan-bahy.jpg',
   'محمد فاروق': '/mohamed-farouk.jpg',
 }
+type CandidateContact = {
+  phones?: string[];
+  email?: string;
+};
+
+const toWhatsappNumber = (rawPhone: string): string => {
+  const digits = rawPhone.replace(/\D/g, "");
+  if (!digits) return "";
+  if (digits.startsWith("20")) return digits;
+  if (digits.startsWith("0")) return `20${digits.slice(1)}`;
+  return `20${digits}`;
+};
+
+const candidateContacts: Record<string, CandidateContact> = {
+  "ياسين الفقي": {
+    phones: ["01006044199"],
+    email: "yasso.elfeky@gmail.com",
+  },
+  "أحمد جاد": {
+    phones: ["01005111050", "01029955635", "01157060640"],
+    email: "gadtv49@gmail.com",
+  },
+  "محمد الهوبي": {
+    phones: ["01013943473", "01222911783"],
+  },
+  "أحمد هيبة": {
+    phones: ["01118881744"],
+  },
+  "سيد دياب": {
+    phones: ["01002719978"],
+  },
+  "حسام سمير": {
+    phones: ["01002453592"],
+  },
+  "محمد فاروق": {
+    phones: ["01007818579"],
+  },
+  "حسن بهي": {
+    phones: [],
+  },
+  "محمد طارق": {
+    phones: ["01050755572", "01205745684"],
+  },
+};
 
 export function MemberFeedback({ committees, initialSubmissions, candidates }: MemberFeedbackProps) {
   const router = useRouter()
