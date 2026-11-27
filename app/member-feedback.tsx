@@ -165,6 +165,41 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
                 <span className="candidate-contact-number">{String(index + 1).padStart(2, '0')}</span>
                 <div className="candidate-contact-details-copy"><strong>{member.fullName}</strong><span>{member.title}</span></div>
                 {member.account ? <button type="button" className={candidateUserId === member.account.userId ? 'candidate-select-button is-selected' : 'candidate-select-button'} aria-pressed={candidateUserId === member.account.userId} onClick={() => { setCandidateUserId(member.account!.userId); document.getElementById('member-details')?.focus() }}>{candidateUserId === member.account.userId ? 'تم الاختيار' : 'اختر المرشح'}</button> : <span className="candidate-account-status">يُفعّل بعد ربط الحساب</span>}
+             {candidateContacts[member.fullName] && (
+  <div className="candidate-contact-actions">
+    {(candidateContacts[member.fullName].phones ?? []).map((rawPhone, idx) => {
+      const cleanPhone = rawPhone.replace(/\s+/g, "");
+      const waNumber = toWhatsappNumber(cleanPhone);
+      const hasMultiplePhones =
+        (candidateContacts[member.fullName].phones?.length ?? 0) > 1;
+      const labelSuffix = hasMultiplePhones ? ` ${idx + 1}` : "";
+
+      return (
+        <div key={`${cleanPhone}-${idx}`} className="candidate-phone-row">
+          <a href={`tel:${cleanPhone}`}>
+            اتصال{labelSuffix} ({cleanPhone})
+          </a>
+          {waNumber && (
+            <a
+              href={`https://wa.me/${waNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              واتساب{labelSuffix}
+            </a>
+          )}
+        </div>
+      );
+    })}
+
+    {candidateContacts[member.fullName].email && (
+      <a href={`mailto:${candidateContacts[member.fullName].email}`}>
+        بريد إلكتروني ({candidateContacts[member.fullName].email})
+      </a>
+    )}
+  </div>
+)}
+
               </li>
             ))}
           </ol>
