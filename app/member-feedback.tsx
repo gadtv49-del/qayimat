@@ -195,20 +195,6 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
             </a>
           )}
         </div>
-      );
-    })}
-
-    {candidateContacts[member.fullName].email && (
-      <a
-        href={`mailto:${candidateContacts[member.fullName].email}`}
-        className="inline-flex w-fit items-center justify-center rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-100 break-all"
-      >
-        بريد إلكتروني ({candidateContacts[member.fullName].email})
-      </a>
-    )}
-  </div>
-)}
-
               </li>
             ))}
           </ol>
