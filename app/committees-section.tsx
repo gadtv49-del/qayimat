@@ -46,7 +46,7 @@ function CommitteeGroup({
   onToggle,
 }: {
   title: string
-  subtitle: string
+  subtitle?: string
   items: CommitteeItem[]
   openId: string | null
   onToggle: (id: string) => void
@@ -56,7 +56,7 @@ function CommitteeGroup({
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
         <div>
           <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700 }}>{title}</h3>
-          <p style={{ margin: '4px 0 0', fontSize: '0.85rem', opacity: 0.8 }}>{subtitle}</p>
+          {subtitle && <p style={{ margin: '4px 0 0', fontSize: '0.85rem', opacity: 0.8 }}>{subtitle}</p>}
         </div>
         <span style={{ fontSize: '0.85rem', fontWeight: 700 }}>{items.length.toLocaleString('ar-EG')} لجان</span>
       </div>
@@ -74,97 +74,3 @@ function CommitteeGroup({
                 aria-expanded={isOpen}
                 style={{
                   width: '100%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: 12,
-                  padding: '12px 14px',
-                  background: 'transparent',
-                  color: 'inherit',
-                  textAlign: 'right',
-                  cursor: 'pointer',
-                  border: 'none',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-                  <span style={{ fontWeight: 700, opacity: 0.75 }}>{String(idx + 1).padStart(2, '0')}</span>
-                  <span style={{ fontWeight: 700, fontSize: '0.95rem', lineHeight: 1.4 }}>{committee.name}</span>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
-                  <span style={{ fontSize: '0.8rem', fontWeight: 600, opacity: 0.85 }}>{committee.memberCount.toLocaleString('ar-EG')} أفراد</span>
-                  <ChevronDown size={18} style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s ease' }} />
-                </div>
-              </button>
-
-              {isOpen && (
-                <div style={{ padding: '12px 14px 14px', borderTop: '1px solid rgba(148, 163, 184, 0.25)', display: 'flex', flexDirection: 'column', gap: 10, fontSize: '0.88rem' }}>
-                  <div style={{ fontWeight: 700 }}>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                      <Users size={16} />
-                      عدد أفراد اللجنة: {committee.memberCount.toLocaleString('ar-EG')} أفراد
-                    </span>
-                  </div>
-
-                  <p style={{ margin: 0, opacity: 0.85, lineHeight: 1.5 }}>{committee.summary}</p>
-
-                  <ol style={{ margin: 0, paddingRight: 20, display: 'flex', flexDirection: 'column', gap: 6 }}>
-                    <li style={{ fontWeight: 700 }}>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                        <ShieldCheck size={15} />
-                        ١ — على رأس اللجنة (عضو مجلس الإدارة): {committee.boardLiaison}
-                      </span>
-                    </li>
-                    <li>٢ — رئيس اللجنة</li>
-                    <li>٣ — مقرر اللجنة</li>
-                    {regularMembersCount > 0 && (
-                      <li>
-                        من ٤ إلى {committee.memberCount.toLocaleString('ar-EG')} — أعضاء اللجنة ({regularMembersCount.toLocaleString('ar-EG')} مقاعد)
-                      </li>
-                    )}
-                  </ol>
-                </div>
-              )}
-            </div>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
-
-export function CommitteesSection() {
-  const [openId, setOpenId] = useState<string | null>(null)
-
-  function handleToggle(id: string) {
-    setOpenId((prev) => (prev === id ? null : id))
-  }
-
-  return (
-    <section className="section" id="committees" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-      <div>
-        <span className="kicker">لجان مشاركة الأعضاء</span>
-        <h2 style={{ margin: '4px 0 6px' }}>تشكيل اللجان وآلية العمل</h2>
-        <p style={{ margin: 0, opacity: 0.85 }}>
-          اضغط على اسم أي لجنة للاطلاع على عدد أفرادها وترتيب هيكلها بدءاً من عضو مجلس الإدارة على رأسها.
-        </p>
-      </div>
-
-      <CommitteeGroup
-        title="خدمة تليق بالأعضاء"
-        subtitle="لجان الخدمات اليومية والرعاية والتواصل المباشر مع الأعضاء"
-        items={serviceCommittees}
-        openId={openId}
-        onToggle={handleToggle}
-      />
-
-      <CommitteeGroup
-        title="وتطوير يليق بالنادي"
-        subtitle="لجان الرياضة والمنشآت والتحول الرقمي والحوكمة والتطوير"
-        items={developmentCommittees}
-        openId={openId}
-        onToggle={handleToggle}
-      />
-    </section>
-  )
-}
