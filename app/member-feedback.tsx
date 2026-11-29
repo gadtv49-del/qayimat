@@ -154,51 +154,111 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
           </div>
           <ol className="candidate-contact-roster">
             {rosterCandidates.map((member, index) => (
-              <li key={member.fullName}>
-                <img
-  src={candidateImages[member.fullName] ?? '/ahmed-gad.jpg'}
-  alt={member.fullName}
-  style={{ width: 56, height: 56, borderRadius: '50%', objectFit: 'cover' }} />
+              <li
+                key={member.fullName}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'stretch',
+                  gap: 12,
+                }}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 12,
+                    width: '100%',
+                  }}
+                >
+                  <img
+                    src={candidateImages[member.fullName] ?? '/ahmed-gad.jpg'}
+                    alt={member.fullName}
+                    style={{
+                      width: 56,
+                      height: 56,
+                      minWidth: 56,
+                      borderRadius: '50%',
+                      objectFit: 'cover',
+                    }}
+                  />
+                  <span className="candidate-contact-number">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div
+                    className="candidate-contact-details-copy"
+                    style={{
+                      flex: 1,
+                      minWidth: 0,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 4,
+                    }}
+                  >
+                    <strong
+                      style={{
+                        display: 'block',
+                        fontSize: '1rem',
+                        fontWeight: 700,
+                        wordBreak: 'normal',
+                        overflowWrap: 'normal',
+                        whiteSpace: 'normal',
+                        lineHeight: 1.4,
+                      }}
+                    >
+                      {member.fullName}
+                    </strong>
+                    <span
+                      style={{
+                        display: 'block',
+                        fontSize: '0.85rem',
+                        opacity: 0.85,
+                        wordBreak: 'normal',
+                        overflowWrap: 'normal',
+                        whiteSpace: 'normal',
+                        lineHeight: 1.35,
+                      }}
+                    >
+                      {member.title}
+                    </span>
+                  </div>
+                </div>
 
-
-
-                <span className="candidate-contact-number">{String(index + 1).padStart(2, '0')}</span>
-                <div className="candidate-contact-details-copy w-full min-w-0 flex flex-col gap-0.5" style={{ width: '100%', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}><strong className="block text-base font-bold text-white whitespace-normal break-words leading-snug">{member.fullName}</strong><span className="block text-xs text-slate-300 whitespace-normal break-words leading-snug">{member.title}</span></div>
                 {candidateContacts[member.fullName] && (
-  <div className="mt-3 flex flex-col gap-2 w-full">
-    {(candidateContacts[member.fullName].phones ?? []).map((rawPhone, idx) => {
-      const cleanPhone = rawPhone.replace(/\s+/g, "");
-      const waNumber = toWhatsappNumber(cleanPhone);
-      const hasMultiplePhones =
-        (candidateContacts[member.fullName].phones?.length ?? 0) > 1;
-      const labelSuffix = hasMultiplePhones ? ` ${idx + 1}` : "";
+                  <div className="mt-1 flex flex-col gap-2 w-full">
+                    {(candidateContacts[member.fullName].phones ?? []).map((rawPhone, idx) => {
+                      const cleanPhone = rawPhone.replace(/\s+/g, "");
+                      const waNumber = toWhatsappNumber(cleanPhone);
+                      const hasMultiplePhones =
+                        (candidateContacts[member.fullName].phones?.length ?? 0) > 1;
+                      const labelSuffix = hasMultiplePhones ? ` ${idx + 1}` : "";
 
-      return (
-        <div
-          key={`${cleanPhone}-${idx}`}
-          className="flex flex-wrap items-center gap-2"
-        >
-          <a
-            href={`tel:${cleanPhone}`}
-            className="inline-flex items-center justify-center rounded-lg bg-[#1e3a8a] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 whitespace-nowrap"
-          >
-            اتصال{labelSuffix} ({cleanPhone})
-          </a>
-          {waNumber && (
-            <a
-              href={`https://wa.me/${waNumber}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 whitespace-nowrap"
-            >
-              واتساب{labelSuffix}
-            </a>
-          )}
-        </div>
-      );
-    })}
-  </div>
-)}
+                      return (
+                        <div
+                          key={`${cleanPhone}-${idx}`}
+                          className="flex flex-wrap items-center gap-2"
+                        >
+                          <a
+                            href={`tel:${cleanPhone}`}
+                            className="inline-flex items-center justify-center rounded-lg bg-[#1e3a8a] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 whitespace-nowrap"
+                          >
+                            اتصال{labelSuffix} ({cleanPhone})
+                          </a>
+                          {waNumber && (
+                            <a
+                              href={`https://wa.me/${waNumber}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 whitespace-nowrap"
+                            >
+                              واتساب{labelSuffix}
+                            </a>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </li>
             ))}
           </ol>
