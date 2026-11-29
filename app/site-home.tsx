@@ -77,6 +77,8 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
         </form>
       </div>
 
+      <ElectionCountdown />
+
       <section className="hero" id="home">
         <div className="hero-copy">
           <div className="eyebrow"><span className="eyebrow-line" /> قائمة التغيير والتطوير <span className="eyebrow-line" /></div>
@@ -96,8 +98,6 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
       </section>
 
       <section className="quick-band" aria-label="قيم القائمة"><div><span>١</span> العضو شريك في القرار</div><div><span>٢</span> تطوير بخطة قابلة للقياس</div><div><span>٣</span> خدمة تليق بأسرة النادي</div></section>
-
-      <ElectionCountdown />
 
       <section className="section vision-section" id="vision">
         <div className="section-heading"><div><span className="kicker">ما نؤمن به</span><h2>رؤية تبدأ منكم،<br /><em>وتكبر معاً.</em></h2></div><p>النادي ليس مكاناً للرياضة فقط؛ إنه مجتمع يجمعنا. نعمل على أن تكون خدماته أقرب، وقراراته أوضح، وفرص المشاركة فيه أوسع.</p></div>
