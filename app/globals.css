@@ -39,3 +39,104 @@ html,body{width:100%;max-width:100%;overflow-x:clip}main{width:100%;max-width:10
 .candidate-contact-block{margin:0 0 68px;padding:clamp(22px,4vw,38px);background:#f4f1eb;border:1px solid var(--line);scroll-margin-top:125px}.candidate-contact-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}.candidate-contact-heading h2{margin:7px 0 0;color:var(--blue);font-size:clamp(25px,3.5vw,38px)}.candidate-contact-heading>p{max-width:440px;margin:0;color:#70747b;font-size:12px;line-height:1.9}.candidate-contact-roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0;padding:0;list-style:none}.candidate-contact-roster li{min-width:0;min-height:78px;display:flex;align-items:center;gap:10px;padding:11px;background:#fff;border:1px solid #e8e1d6}.candidate-contact-number{width:30px;height:30px;flex:none;display:grid;place-items:center;background:var(--blue);color:var(--gold-light);font-size:10px;font-weight:700}.candidate-contact-details-copy{display:flex;min-width:0;flex:1;flex-direction:column;gap:3px}.candidate-contact-details-copy strong{color:var(--blue);font-size:12px}.candidate-contact-details-copy span{color:#757b83;font-size:10px;line-height:1.6}.candidate-select-button{flex:none;padding:7px 8px;border:1px solid #d8c8a5;background:#fff;color:var(--wine);font:inherit;font-size:9px;font-weight:700;cursor:pointer}.candidate-select-button:hover,.candidate-select-button.is-selected{background:var(--wine);border-color:var(--wine);color:#fff}.candidate-account-status{max-width:98px;color:#85888c;font-size:9px;line-height:1.5;text-align:center}.candidate-general-choice{margin-top:14px;padding:9px 14px;border:1px solid var(--blue);background:transparent;color:var(--blue);font:inherit;font-size:11px;font-weight:700;cursor:pointer}.candidate-general-choice.is-selected,.candidate-general-choice:hover{background:var(--blue);color:#fff}.candidate-roster-note{margin:13px 0 0;color:#727983;font-size:10px;line-height:1.8}.theme-dark .candidate-contact-block{background:#142236;border-color:#344257}.theme-dark .candidate-contact-heading h2,.theme-dark .candidate-contact-details-copy strong{color:#f3f0e8}.theme-dark .candidate-contact-heading>p,.theme-dark .candidate-contact-details-copy span,.theme-dark .candidate-roster-note{color:#bdc5ce}.theme-dark .candidate-contact-roster li{background:#1c2b3e;border-color:#344257}.theme-dark .candidate-general-choice{border-color:#d8c8a5;color:#f3f0e8}.theme-dark .candidate-general-choice.is-selected,.theme-dark .candidate-general-choice:hover{background:var(--gold);color:#101b2a}.candidate-password-form{max-width:1100px;display:grid;grid-template-columns:1.2fr repeat(3,minmax(0,1fr)) auto;align-items:end;gap:12px;margin:0 auto 24px;padding:17px;border:1px solid #e5dfd4;background:#fff}.candidate-password-form>div{display:flex;align-items:center;gap:10px;align-self:center;color:var(--wine)}.candidate-password-form>div div{display:grid;gap:3px}.candidate-password-form>div strong{color:var(--blue);font-size:11px}.candidate-password-form>div span{color:#7a8087;font-size:9px;line-height:1.6}.candidate-password-form label{display:grid;gap:5px;color:var(--blue);font-size:10px;font-weight:700}.candidate-password-form input{width:100%;min-width:0;min-height:40px;padding:8px 10px;border:1px solid #dedbd4;background:#fdfcf9;color:#27364c;font:inherit;font-size:11px}.candidate-password-form .candidate-primary-button{min-height:40px;white-space:nowrap}.candidate-password-notice{grid-column:1/-1;margin:0;color:#28603d;font-size:10px}.theme-dark .candidate-password-form{background:#172538;border-color:#344257}.theme-dark .candidate-password-form>div strong,.theme-dark .candidate-password-form label{color:#f3f0e8}.theme-dark .candidate-password-form>div span{color:#bdc5ce}.theme-dark .candidate-password-form input{background:#1c2b3e;border-color:#44546a;color:#f3f0e8}
 @media(max-width:900px){.candidate-contact-roster{grid-template-columns:repeat(2,minmax(0,1fr))}.candidate-password-form{grid-template-columns:repeat(2,minmax(0,1fr))}.candidate-password-form>div{grid-column:1/-1}.candidate-password-form>.candidate-primary-button{align-self:end}}
 @media(max-width:760px){.candidate-contact-block{margin-bottom:48px;padding:21px}.candidate-contact-heading{display:block}.candidate-contact-heading>p{margin-top:12px}.candidate-contact-roster{grid-template-columns:1fr}.candidate-password-form{grid-template-columns:1fr}.candidate-password-form>div{grid-column:auto}.candidate-password-form .candidate-primary-button{width:100%}}
+/* ضبط وضوح وسماكة النصوص مع الحفاظ على الألوان الملونة وحجم الخط الأصلي */
+:root :is(
+  button,
+  a[class*="btn"],
+  a[class*="button"],
+  [class*="badge"],
+  [class*="tag"],
+  [class*="chip"],
+  [class*="pill"],
+  [class*="alert"],
+  [class*="banner"]
+) :is(span, p, small, strong, label, i, svg) {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+:root :is(
+  button,
+  a[class*="btn"],
+  a[class*="button"],
+  [class*="badge"],
+  [class*="tag"],
+  [class*="chip"],
+  [class*="pill"]
+) {
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+:root :is(
+  .text-muted,
+  .muted,
+  [class*="muted"],
+  [class*="subtitle"],
+  [class*="caption"],
+  [class*="helper"],
+  [class*="hint"],
+  [class*="description"],
+  [class*="secondary"]
+) {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+/* الوضع الغامق (.dark) */
+:is(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *) :is(
+  button,
+  a[class*="btn"],
+  a[class*="button"],
+  [class*="badge"],
+  [class*="tag"],
+  [class*="chip"],
+  [class*="pill"],
+  [class*="alert"],
+  [class*="banner"]
+) :is(span, p, small, strong, label, i, svg) {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+:is(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *) :is(
+  button,
+  a[class*="btn"],
+  a[class*="button"],
+  [class*="badge"],
+  [class*="tag"],
+  [class*="chip"],
+  [class*="pill"],
+  .text-muted,
+  .muted,
+  [class*="muted"],
+  [class*="subtitle"],
+  [class*="caption"],
+  [class*="helper"],
+  [class*="hint"],
+  [class*="description"],
+  [class*="secondary"]
+) {
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+:is(.dark, [data-theme="dark"]) :is(
+  .text-muted,
+  .muted,
+  [class*="muted"],
+  [class*="subtitle"],
+  [class*="caption"],
+  [class*="helper"],
+  [class*="hint"],
+  [class*="description"],
+  [class*="secondary"]
+) {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
