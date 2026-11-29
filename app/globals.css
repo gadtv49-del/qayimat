@@ -184,5 +184,76 @@ html,body{width:100%;max-width:100%;overflow-x:clip}main{width:100%;max-width:10
   font-weight: 700 !important;
   opacity: 1 !important;
 }
+/* إعادة الألوان الأصلية للنصوص والعناصر كما في التصميم الأساسي */
+:root :is(
+  button,
+  a[class*="btn"],
+  a[class*="button"],
+  [class*="badge"],
+  [class*="tag"],
+  [class*="chip"],
+  [class*="pill"],
+  [class*="alert"],
+  [class*="banner"],
+  .text-muted,
+  .muted,
+  [class*="muted"],
+  [class*="subtitle"],
+  [class*="caption"],
+  [class*="helper"],
+  [class*="hint"],
+  [class*="description"],
+  [class*="secondary"],
+  .contact-channels a,
+  .art-caption,
+  .hero h1,
+  .hero h1 span
+) {
+  color: revert !important;
+  opacity: revert !important;
+}
+
+:root :is(
+  button,
+  a[class*="btn"],
+  a[class*="button"],
+  [class*="badge"],
+  [class*="tag"],
+  [class*="chip"],
+  [class*="pill"],
+  [class*="alert"],
+  [class*="banner"]
+) :is(span, p, small, strong, label, i, svg, b) {
+  color: revert !important;
+  opacity: revert !important;
+}
+
+:is(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *, .theme-dark, .theme-dark *) :is(
+  button,
+  a[class*="btn"],
+  a[class*="button"],
+  [class*="badge"],
+  [class*="tag"],
+  [class*="chip"],
+  [class*="pill"],
+  [class*="alert"],
+  [class*="banner"],
+  .text-muted,
+  .muted,
+  [class*="muted"],
+  [class*="subtitle"],
+  [class*="caption"],
+  [class*="helper"],
+  [class*="hint"],
+  [class*="description"],
+  [class*="secondary"],
+  .contact-channels a,
+  .art-caption,
+  .hero h1,
+  .hero h1 span
+) {
+  color: revert !important;
+  opacity: revert !important;
+}
 
 
