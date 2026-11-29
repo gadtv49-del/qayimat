@@ -5,7 +5,8 @@ import { ArrowDown, ArrowLeft, Menu, Moon, Search, ShieldCheck, Sparkles, Sun, X
 import { electionProgram } from './program-data'
 import { ProgramSection } from './program-section'
 import { MemberFeedback } from './member-feedback'
-import { committees, developmentCommittees, serviceCommittees } from '@/lib/committees'
+import { CommitteesSection } from './committees-section'
+import { committees } from '@/lib/committees'
 import type { CandidateSummary, PublicSubmission } from '@/lib/submission-types'
 
 const logoUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG-20261113-WA0094-cI1T7SN28xna7B1I8xYzM2KAmUm1Rx.jpg'
@@ -69,7 +70,7 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
         <form className="site-search" role="search" onSubmit={submitSearch}>
           <Search className="search-icon" size={20} aria-hidden="true" />
           <label className="sr-only" htmlFor="site-search-input">ابحث في الموقع والأقسام واللجان</label>
-          <input id="site-search-input" type="search" value={searchQuery} onChange={(event) => { setSearchQuery(event.target.value); setSearchOpen(true) }} onFocus={() => setSearchOpen(true)} onKeyDown={handleSearchKeyDown} placeholder="ابحث في الأقسام واللجان الـ ٢٣..." autoComplete="off" aria-controls="site-search-results" aria-expanded={searchOpen && searchQuery.trim().length > 0} />
+          <input id="site-search-input" type="search" value={searchQuery} onChange={(event) => { setSearchQuery(event.target.value); setSearchOpen(true) }} onFocus={() => setSearchOpen(true)} onKeyDown={handleSearchKeyDown} placeholder="ابحث في الأقسام واللجان الـ ١٩..." autoComplete="off" aria-controls="site-search-results" aria-expanded={searchOpen && searchQuery.trim().length > 0} />
           <button type="submit" aria-label="بحث في الموقع">ابحث <Search size={17} /></button>
           {searchOpen && searchQuery.trim() && <div className="search-results" id="site-search-results" role="listbox" aria-label="نتائج البحث">{searchResults.length ? <><p className="search-results-heading">نتائج البحث · {searchResults.length.toLocaleString('ar-EG')}</p>{searchResults.slice(0, 8).map((item) => <a href={item.href} role="option" aria-selected="false" key={item.title} onClick={() => { setSearchOpen(false); setSearchQuery('') }}><span>{item.title}</span><small>{item.detail}</small><ArrowLeft size={15} /></a>)}</> : <p className="search-no-results">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</p>}</div>}
         </form>
@@ -83,7 +84,7 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           <p className="hero-slogan">خدمة تليق بالأعضاء...<br />وتطوير يليق بالنادي</p>
           <p className="hero-desc">نؤمن أن النادي القوي يبدأ بعضوٍ شريك، وإدارةٍ تسمع، وخطةٍ تعمل من أجل الجميع.</p>
           <div className="hero-actions"><a href="#program" className="button button-gold">اكتشف البرنامج <ArrowLeft size={18} /></a><a href="#suggestions" className="text-link">شاركنا فكرتك <ArrowDown size={16} /></a></div>
-          <div className="hero-stats"><div><strong>٢٣</strong><span>لجنة لمشاركة الأعضاء</span></div><i /><div><strong>صوتك</strong><span>يصنع فرقاً</span></div></div>
+          <div className="hero-stats"><div><strong>١٩</strong><span>لجنة لمشاركة الأعضاء</span></div><i /><div><strong>صوتك</strong><span>يصنع فرقاً</span></div></div>
         </div>
         <div className="hero-art">
           <div className="gold-orbit orbit-one" /><div className="gold-orbit orbit-two" />
@@ -102,13 +103,7 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
 
       <ProgramSection />
 
-      <section className="committee-section" id="committees">
-        <div className="section committee-inner">
-          <div className="section-heading committee-heading"><div><span className="kicker">مشاركة تصنع الأثر</span><h2>لجان مشاركة<br /><em>الأعضاء</em></h2></div><p>مشاركة الأعضاء وفق الضوابط المنظمة واللائحة المعتمدة.</p></div>
-          <div className="committee-columns"><article className="committee-group"><div className="committee-group-head"><span className="group-count">١١ لجنة</span><h3>خدمة تليق بالأعضاء</h3><span className="group-rule" /></div><ol>{serviceCommittees.map((name, index) => <li key={name}><span>{String(index + 1).padStart(2, '0')}</span>{name}</li>)}</ol></article><article className="committee-group development-group"><div className="committee-group-head"><span className="group-count">١٢ لجنة</span><h3>وتطوير يليق بالنادي</h3><span className="group-rule" /></div><ol>{developmentCommittees.map((name, index) => <li key={name}><span>{String(index + 1).padStart(2, '0')}</span>{name}</li>)}</ol></article></div>
-          <p className="committee-footnote">آلية المشاركة وتشكيل اللجان وفق الضوابط المنظمة واللائحة المعتمدة بالنادي.</p>
-        </div>
-      </section>
+      <CommitteesSection />
 
       <section className="tour-section" id="tour">
         <div className="tour-image"><img src={groupUrl} alt="الصورة الكاملة لقائمة التغيير والتطوير وشعارها وأعضاء القائمة" /></div>
