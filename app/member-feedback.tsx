@@ -240,6 +240,7 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
                         >
                           <a
                             href={`tel:${cleanPhone}`}
+                            style={{ color: '#ffffff' }}
                             className="inline-flex items-center justify-center rounded-lg bg-[#1e3a8a] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 whitespace-nowrap"
                           >
                             اتصال{labelSuffix} ({cleanPhone})
@@ -249,6 +250,7 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
                               href={`https://wa.me/${waNumber}`}
                               target="_blank"
                               rel="noopener noreferrer"
+                              style={{ color: '#ffffff' }}
                               className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 whitespace-nowrap"
                             >
                               واتساب{labelSuffix}
