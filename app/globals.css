@@ -139,4 +139,17 @@ html,body{width:100%;max-width:100%;overflow-x:clip}main{width:100%;max-width:10
   font-weight: 700 !important;
   opacity: 1 !important;
 }
+/* توضيح أرقام ونصوص روابط التواصل فوق الخلفية الداكنة مع الحفاظ على الألوان وحجم الخط */
+.contact-channels a,
+.contact-channels a :is(span, p, small, strong, label, i, svg) {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+.contact-channels a span {
+  color: #e4c577 !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
 
