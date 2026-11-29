@@ -195,6 +195,10 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
             </a>
           )}
         </div>
+      );
+    })}
+  </div>
+)}
               </li>
             ))}
           </ol>
