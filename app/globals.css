@@ -184,3 +184,93 @@ html,body{width:100%;max-width:100%;overflow-x:clip}main{width:100%;max-width:10
   font-weight: 700 !important;
   opacity: 1 !important;
 }
+/* عداد موعد الانتخابات 29-12-2026 */
+.election-countdown-bar {
+  background: linear-gradient(115deg, var(--blue, #142d4b), #1b3a60);
+  color: #ffffff;
+  padding: 22px 10%;
+  border-bottom: 3px solid var(--gold, #bd9140);
+}
+
+.election-countdown-inner {
+  max-width: 1152px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.election-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-light, #e4c577);
+  margin-bottom: 5px;
+}
+
+.election-countdown-info h3 {
+  margin: 0;
+  font-size: clamp(16px, 2.2vw, 22px);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.5;
+}
+
+.election-boxes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.election-box {
+  min-width: 68px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(228, 197, 119, 0.45);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.election-box.is-days {
+  background: var(--wine, #860f1b);
+  border-color: var(--gold, #bd9140);
+}
+
+.election-box strong {
+  font-size: clamp(20px, 2.6vw, 28px);
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.election-box span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-light, #e4c577);
+}
+
+.theme-dark .election-countdown-bar {
+  background: linear-gradient(115deg, #0d1a2b, #162a42);
+}
+
+@media (max-width: 760px) {
+  .election-countdown-bar {
+    padding: 18px 5%;
+  }
+
+  .election-boxes {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .election-box {
+    min-width: 0;
+    padding: 9px 6px;
+  }
+}
