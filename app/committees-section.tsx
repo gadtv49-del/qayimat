@@ -1,6 +1,6 @@
-'use client'
+''use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ChevronDown, ShieldCheck, Users } from 'lucide-react'
 
 type CommitteeItem = {
@@ -33,7 +33,8 @@ const developmentCommittees: CommitteeItem[] = [
   { id: 'dev-5', name: 'لجنة الإعلام والتوثيق والتطوير والتحول الرقمي والمنصات', memberCount: 7, boardLiaison: LIAISON_LABEL, summary: 'إدارة المحتوى الإعلامي والتوثيق وتطوير المنصات والخدمات الرقمية للنادي.' },
   { id: 'dev-6', name: 'لجنة الثقافة والندوات والفكر', memberCount: 5, boardLiaison: LIAISON_LABEL, summary: 'تنظيم الندوات الثقافية والفكرية والأنشطة المعرفية لأعضاء النادي.' },
   { id: 'dev-7', name: 'لجنة الرعاية والموارد والأنشطة الداعمة', memberCount: 5, boardLiaison: LIAISON_LABEL, summary: 'بحث فرص الرعاية وتنمية الموارد والأنشطة الداعمة لميزانية النادي.' },
-  { id: 'dev-8', name: 'لجنة الموازنة والرقابة المالية والترشيد', memberCount: 5, boardLiaison: LIAISON_LABEL, summary: 'مراجعة بنود الموازنة، دعم كفاءة الإنفاق والترشيد، والرقابة المالية.' },
+  { id: 'dev-8', name: 'لجنة الم
+
   { id: 'dev-9', name: 'لجنة الشؤون القانونية والحوكمة واللوائح', memberCount: 5, boardLiaison: LIAISON_LABEL, summary: 'ضبط العمل وفق اللائحة المعتمدة ودعم مبادئ الحوكمة والالتزام المؤسسي.' },
   { id: 'dev-10', name: 'لجنة المتابعة والتقييم الميداني', memberCount: 5, boardLiaison: LIAISON_LABEL, summary: 'متابعة تنفيذ الخطط والقرارات على أرض الواقع وتقييم الأداء بشكل دوري.' },
 ]
