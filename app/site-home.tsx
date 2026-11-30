@@ -62,57 +62,66 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
         className="topline"
         style={{
           display: 'flex',
+          flexDirection: 'column',
           alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '10px 18px',
-          padding: '10px 18px',
+          justifyContent: 'center',
+          gap: 6,
+          padding: '10px 14px',
+          textAlign: 'center',
           color: '#ffffff',
           opacity: 1,
         }}
       >
         <span
           style={{
-            fontSize: '0.98rem',
-            fontWeight: 700,
-            color: '#ffffff',
-            opacity: 1,
-            lineHeight: 1.4,
-          }}
-        >
-          نادي الإعلاميين الرياضي — ٦ أكتوبر
-        </span>
-
-        <span
-          style={{
-            fontSize: '1.18rem',
+            fontSize: '1.16rem',
             fontWeight: 800,
             color: '#f3d078',
             backgroundColor: 'rgba(243, 208, 120, 0.14)',
             border: '1px solid rgba(243, 208, 120, 0.45)',
             borderRadius: '999px',
-            padding: '4px 16px',
-            letterSpacing: '0.2px',
-            textAlign: 'center',
-            opacity: 1,
+            padding: '4px 18px',
             lineHeight: 1.4,
-            boxShadow: '0 2px 10px rgba(0, 0, 0, 0.18)',
+            opacity: 1,
           }}
         >
           قائمة التغيير والتطوير
         </span>
 
-        <span
+        <div
           style={{
-            fontSize: '0.98rem',
-            fontWeight: 700,
-            color: '#f3d078',
-            opacity: 1,
-            lineHeight: 1.4,
+            width: '100%',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '4px 12px',
           }}
         >
-          معاً... لنادٍ أقوى
-        </span>
+          <span
+            style={{
+              fontSize: '0.95rem',
+              fontWeight: 700,
+              color: '#ffffff',
+              lineHeight: 1.4,
+              opacity: 1,
+            }}
+          >
+            نادي الإعلاميين الرياضي — ٦ أكتوبر
+          </span>
+
+          <span
+            style={{
+              fontSize: '0.95rem',
+              fontWeight: 700,
+              color: '#f3d078',
+              lineHeight: 1.4,
+              opacity: 1,
+            }}
+          >
+            معاً... لنادٍ أقوى
+          </span>
+        </div>
       </div>
       <header className="site-header">
         <a className="brand" href="#home" aria-label="قائمة التغيير والتطوير - الرئيسية"><img src={logoUrl} alt="شعار قائمة التغيير والتطوير ونادي الإعلاميين الرياضي" /></a>
