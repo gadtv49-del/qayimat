@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
-export function VisitorTracker() {
+function TrackerInner() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const lastTrackedRef = useRef<string>("");
@@ -35,4 +35,12 @@ export function VisitorTracker() {
   }, [pathname, searchParams]);
 
   return null;
+}
+
+export function VisitorTracker() {
+  return (
+    <Suspense fallback={null}>
+      <TrackerInner />
+    </Suspense>
+  );
 }
