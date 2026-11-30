@@ -93,7 +93,7 @@ const candidateContacts: Record<string, CandidateContact> = {
     phones: ["01007818579"],
   },
   "حسن بهي": {
-    phones: [],
+    phones: ["01091112368"],
   },
   "محمد طارق": {
     phones: ["01050755572", "01205745684"],
