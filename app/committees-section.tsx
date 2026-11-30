@@ -127,10 +127,10 @@ function CommitteeGroup({
   isDark: boolean
 }) {
   const cardBg = isDark ? '#1e293b' : '#ffffff'
-  const cardBorder = isDark ? '1px solid rgba(255, 255, 255, 0.32)' : '1px solid rgba(148, 163, 184, 0.35)'
+  const cardBorder = isDark ? '1px solid rgba(255, 255, 255, 0.35)' : '1px solid rgba(15, 23, 42, 0.16)'
   const primaryText = isDark ? '#ffffff' : '#0f172a'
-  const secondaryText = isDark ? '#f8fafc' : '#475569'
-  const badgeBg = isDark ? 'rgba(255, 255, 255, 0.16)' : 'rgba(15, 23, 42, 0.06)'
+  const secondaryText = isDark ? '#f8fafc' : '#1e293b'
+  const badgeBg = isDark ? 'rgba(255, 255, 255, 0.16)' : 'rgba(15, 23, 42, 0.08)'
   const bodyBg = isDark ? '#0f172a' : '#f8fafc'
 
   return (
@@ -150,12 +150,12 @@ function CommitteeGroup({
         <div>
           <h3 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 700, color: accentColor }}>{title}</h3>
           {subtitle && (
-            <p style={{ margin: '4px 0 0', fontSize: '0.92rem', color: secondaryText, opacity: 1 }}>
+            <p style={{ margin: '4px 0 0', fontSize: '0.94rem', color: secondaryText, opacity: 1 }}>
               {subtitle}
             </p>
           )}
         </div>
-        <span style={{ fontSize: '0.92rem', fontWeight: 700, color: accentColor }}>
+        <span style={{ fontSize: '0.94rem', fontWeight: 700, color: accentColor }}>
           {items.length.toLocaleString('ar-EG')} لجان
         </span>
       </div>
@@ -188,6 +188,7 @@ function CommitteeGroup({
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
+                  flexWrap: 'wrap',
                   gap: 10,
                   padding: '13px 14px',
                   backgroundColor: cardBg,
@@ -198,16 +199,16 @@ function CommitteeGroup({
                   opacity: 1,
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flex: 1 }}>
+                <div className="committee-card-header-main">
                   <span
                     className="committee-card-num"
                     style={{
-                      fontWeight: 700,
+                      fontWeight: 800,
                       color: isDark ? '#ffffff' : accentColor,
                       backgroundColor: badgeBg,
                       padding: '4px 9px',
                       borderRadius: 6,
-                      fontSize: '0.88rem',
+                      fontSize: '0.9rem',
                       flexShrink: 0,
                       opacity: 1,
                     }}
@@ -218,8 +219,8 @@ function CommitteeGroup({
                     className="committee-card-title"
                     style={{
                       fontWeight: 700,
-                      fontSize: '1rem',
-                      lineHeight: 1.45,
+                      fontSize: '1.02rem',
+                      lineHeight: 1.5,
                       color: primaryText,
                       wordBreak: 'normal',
                       overflowWrap: 'break-word',
@@ -235,7 +236,7 @@ function CommitteeGroup({
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    gap: 6,
+                    gap: 8,
                     flexShrink: 0,
                     color: secondaryText,
                     opacity: 1,
@@ -243,7 +244,7 @@ function CommitteeGroup({
                 >
                   <span
                     style={{
-                      fontSize: '0.88rem',
+                      fontSize: '0.9rem',
                       fontWeight: 700,
                       color: secondaryText,
                       whiteSpace: 'nowrap',
@@ -270,13 +271,13 @@ function CommitteeGroup({
                   className="committee-card-body"
                   style={{
                     padding: '12px 14px 14px',
-                    borderTop: isDark ? '1px solid rgba(255, 255, 255, 0.2)' : '1px solid rgba(148, 163, 184, 0.25)',
+                    borderTop: isDark ? '1px solid rgba(255, 255, 255, 0.2)' : '1px solid rgba(15, 23, 42, 0.14)',
                     backgroundColor: bodyBg,
                     color: primaryText,
                     display: 'flex',
                     flexDirection: 'column',
                     gap: 10,
-                    fontSize: '0.92rem',
+                    fontSize: '0.94rem',
                     opacity: 1,
                   }}
                 >
@@ -287,7 +288,7 @@ function CommitteeGroup({
                     </span>
                   </div>
 
-                  <p style={{ margin: 0, color: secondaryText, lineHeight: 1.55, opacity: 1 }}>{committee.summary}</p>
+                  <p style={{ margin: 0, color: secondaryText, lineHeight: 1.6, opacity: 1 }}>{committee.summary}</p>
 
                   <ol style={{ margin: 0, paddingRight: 20, display: 'flex', flexDirection: 'column', gap: 6, color: primaryText }}>
                     <li style={{ fontWeight: 700 }}>
@@ -322,8 +323,8 @@ export function CommitteesSection() {
     setOpenId((prev) => (prev === id ? null : id))
   }
 
-  const serviceAccent = isDark ? '#fbbf24' : '#b45309'
-  const developmentAccent = isDark ? '#fca5a5' : '#8b1e24'
+  const serviceAccent = isDark ? '#fbbf24' : '#92400e'
+  const developmentAccent = isDark ? '#fca5a5' : '#7f1d1d'
 
   return (
     <section
@@ -337,12 +338,35 @@ export function CommitteesSection() {
       }}
     >
       <style>{`
+        #committees .committee-card-header-main {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          min-width: 0;
+          flex: 1 1 auto;
+        }
+        @media (max-width: 640px) {
+          #committees .committee-card-btn {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+          }
+          #committees .committee-card-header-main {
+            width: 100%;
+          }
+          #committees .committee-card-meta {
+            width: 100%;
+            justify-content: space-between;
+            padding-top: 6px;
+            border-top: 1px dashed rgba(148, 163, 184, 0.35);
+          }
+        }
         .theme-dark #committees .committee-card,
         .dark #committees .committee-card,
         [data-theme="dark"] #committees .committee-card {
           background-color: #1e293b !important;
           color: #ffffff !important;
-          border-color: rgba(255, 255, 255, 0.32) !important;
+          border-color: rgba(255, 255, 255, 0.35) !important;
           opacity: 1 !important;
         }
         .theme-dark #committees .committee-card-btn,
