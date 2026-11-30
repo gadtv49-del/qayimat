@@ -9,20 +9,26 @@ export function VisitorTracker() {
   const lastTrackedRef = useRef<string>("");
 
   useEffect(() => {
+    const currentPath = pathname || "/";
     const query = searchParams?.toString();
-    const fullPath = query ? `${pathname}?${query}` : pathname || "/";
+    const fullPath = query ? `${currentPath}?${query}` : currentPath;
 
     if (lastTrackedRef.current === fullPath) {
       return;
     }
     lastTrackedRef.current = fullPath;
 
+    const referrer =
+      typeof document !== "undefined" && document.referrer
+        ? document.referrer
+        : "مباشر";
+
     fetch("/api/track", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         path: fullPath,
-        referrer: document.referrer || "مباشر",
+        referrer,
       }),
       keepalive: true,
     }).catch(() => {});
