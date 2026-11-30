@@ -126,16 +126,17 @@ function CommitteeGroup({
   accentColor: string
   isDark: boolean
 }) {
-  const cardBg = isDark ? '#1e293b' : '#ffffff'
-  const cardBorder = isDark ? '1px solid rgba(255, 255, 255, 0.35)' : '1px solid rgba(15, 23, 42, 0.16)'
-  const primaryText = isDark ? '#ffffff' : '#0f172a'
+  const cardBg = '#1e293b'
+  const cardBorder = isDark ? '1px solid rgba(255, 255, 255, 0.35)' : '1px solid rgba(15, 23, 42, 0.25)'
+  const primaryText = '#ffffff'
   const secondaryText = isDark ? '#f8fafc' : '#1e293b'
-  const badgeBg = isDark ? 'rgba(255, 255, 255, 0.16)' : 'rgba(15, 23, 42, 0.08)'
-  const bodyBg = isDark ? '#0f172a' : '#f8fafc'
+  const badgeBg = 'rgba(255, 255, 255, 0.16)'
+  const bodyBg = '#0f172a'
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
       <div
+        className="committee-group-header"
         style={{
           display: 'flex',
           justifyContent: 'space-between',
@@ -148,14 +149,16 @@ function CommitteeGroup({
         }}
       >
         <div>
-          <h3 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 700, color: accentColor }}>{title}</h3>
+          <h3 className="committee-group-title" style={{ margin: 0, fontSize: '1.18rem', fontWeight: 700, color: accentColor }}>
+            {title}
+          </h3>
           {subtitle && (
             <p style={{ margin: '4px 0 0', fontSize: '0.94rem', color: secondaryText, opacity: 1 }}>
               {subtitle}
             </p>
           )}
         </div>
-        <span style={{ fontSize: '0.94rem', fontWeight: 700, color: accentColor }}>
+        <span className="committee-group-count" style={{ fontSize: '0.94rem', fontWeight: 700, color: accentColor }}>
           {items.length.toLocaleString('ar-EG')} لجان
         </span>
       </div>
@@ -204,7 +207,7 @@ function CommitteeGroup({
                     className="committee-card-num"
                     style={{
                       fontWeight: 800,
-                      color: isDark ? '#ffffff' : accentColor,
+                      color: '#ffffff',
                       backgroundColor: badgeBg,
                       padding: '4px 9px',
                       borderRadius: 6,
@@ -221,7 +224,7 @@ function CommitteeGroup({
                       fontWeight: 700,
                       fontSize: '1.02rem',
                       lineHeight: 1.5,
-                      color: primaryText,
+                      color: '#ffffff',
                       wordBreak: 'normal',
                       overflowWrap: 'break-word',
                       opacity: 1,
@@ -238,7 +241,7 @@ function CommitteeGroup({
                     alignItems: 'center',
                     gap: 8,
                     flexShrink: 0,
-                    color: secondaryText,
+                    color: '#f8fafc',
                     opacity: 1,
                   }}
                 >
@@ -246,7 +249,7 @@ function CommitteeGroup({
                     style={{
                       fontSize: '0.9rem',
                       fontWeight: 700,
-                      color: secondaryText,
+                      color: '#f8fafc',
                       whiteSpace: 'nowrap',
                       opacity: 1,
                     }}
@@ -256,7 +259,7 @@ function CommitteeGroup({
                   <ChevronDown
                     size={19}
                     style={{
-                      color: primaryText,
+                      color: '#ffffff',
                       flexShrink: 0,
                       opacity: 1,
                       transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
@@ -271,7 +274,7 @@ function CommitteeGroup({
                   className="committee-card-body"
                   style={{
                     padding: '12px 14px 14px',
-                    borderTop: isDark ? '1px solid rgba(255, 255, 255, 0.2)' : '1px solid rgba(15, 23, 42, 0.14)',
+                    borderTop: '1px solid rgba(255, 255, 255, 0.2)',
                     backgroundColor: bodyBg,
                     color: primaryText,
                     display: 'flex',
@@ -288,7 +291,7 @@ function CommitteeGroup({
                     </span>
                   </div>
 
-                  <p style={{ margin: 0, color: secondaryText, lineHeight: 1.6, opacity: 1 }}>{committee.summary}</p>
+                  <p style={{ margin: 0, color: '#e2e8f0', lineHeight: 1.6, opacity: 1 }}>{committee.summary}</p>
 
                   <ol style={{ margin: 0, paddingRight: 20, display: 'flex', flexDirection: 'column', gap: 6, color: primaryText }}>
                     <li style={{ fontWeight: 700 }}>
@@ -323,7 +326,7 @@ export function CommitteesSection() {
     setOpenId((prev) => (prev === id ? null : id))
   }
 
-  const serviceAccent = isDark ? '#fbbf24' : '#92400e'
+  const serviceAccent = isDark ? '#60a5fa' : '#1d4ed8'
   const developmentAccent = isDark ? '#fca5a5' : '#7f1d1d'
 
   return (
@@ -334,72 +337,114 @@ export function CommitteesSection() {
         display: 'flex',
         flexDirection: 'column',
         gap: 24,
-        color: isDark ? '#ffffff' : 'inherit',
+        color: isDark ? '#ffffff' : '#0f172a',
       }}
     >
       <style>{`
+        #committees .committees-kicker {
+          color: #1d4ed8 !important;
+          opacity: 1 !important;
+          font-weight: 700 !important;
+        }
+        .theme-dark #committees .committees-kicker,
+        .dark #committees .committees-kicker,
+        [data-theme="dark"] #committees .committees-kicker {
+          color: #60a5fa !important;
+        }
+        #committees .committees-main-heading {
+          margin: 4px 0 0 !important;
+          color: #0f172a !important;
+          opacity: 1 !important;
+          font-weight: 800 !important;
+        }
+        .theme-dark #committees .committees-main-heading,
+        .dark #committees .committees-main-heading,
+        [data-theme="dark"] #committees .committees-main-heading {
+          color: #ffffff !important;
+        }
+        #committees .committee-group-header {
+          border-bottom-color: #1d4ed8 !important;
+        }
+        #committees .committee-group-title,
+        #committees .committee-group-count {
+          color: #1d4ed8 !important;
+          opacity: 1 !important;
+        }
+        .theme-dark #committees .committee-group-header,
+        .dark #committees .committee-group-header,
+        [data-theme="dark"] #committees .committee-group-header {
+          border-bottom-color: #60a5fa !important;
+        }
+        .theme-dark #committees .committee-group-title,
+        .theme-dark #committees .committee-group-count,
+        .dark #committees .committee-group-title,
+        .dark #committees .committee-group-count,
+        [data-theme="dark"] #committees .committee-group-title,
+        [data-theme="dark"] #committees .committee-group-count {
+          color: #60a5fa !important;
+        }
+        #committees .committee-card {
+          background-color: #1e293b !important;
+          color: #ffffff !important;
+          border: 1px solid rgba(255, 255, 255, 0.25) !important;
+          border-radius: 12px !important;
+          opacity: 1 !important;
+        }
+        #committees .committee-card-btn {
+          display: flex !important;
+          align-items: center !important;
+          justify-content: space-between !important;
+          gap: 10px !important;
+          width: 100% !important;
+          padding: 13px 14px !important;
+          background-color: #1e293b !important;
+          color: #ffffff !important;
+          text-align: right !important;
+          opacity: 1 !important;
+        }
         #committees .committee-card-header-main {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          min-width: 0;
-          flex: 1 1 auto;
+          display: flex !important;
+          align-items: center !important;
+          gap: 10px !important;
+          min-width: 0 !important;
+          flex: 1 1 auto !important;
         }
-        @media (max-width: 640px) {
-          #committees .committee-card-btn {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 8px;
-          }
-          #committees .committee-card-header-main {
-            width: 100%;
-          }
-          #committees .committee-card-meta {
-            width: 100%;
-            justify-content: space-between;
-            padding-top: 6px;
-            border-top: 1px dashed rgba(148, 163, 184, 0.35);
-          }
-        }
-        .theme-dark #committees .committee-card,
-        .dark #committees .committee-card,
-        [data-theme="dark"] #committees .committee-card {
-          background-color: #1e293b !important;
-          color: #ffffff !important;
-          border-color: rgba(255, 255, 255, 0.35) !important;
-          opacity: 1 !important;
-        }
-        .theme-dark #committees .committee-card-btn,
-        .dark #committees .committee-card-btn,
-        [data-theme="dark"] #committees .committee-card-btn {
-          background-color: #1e293b !important;
+        #committees .committee-card-title {
           color: #ffffff !important;
           opacity: 1 !important;
+          font-size: 1rem !important;
+          font-weight: 700 !important;
+          line-height: 1.5 !important;
         }
-        .theme-dark #committees .committee-card-num,
-        .dark #committees .committee-card-num,
-        [data-theme="dark"] #committees .committee-card-num {
-          color: #ffffff !important;
+        #committees .committee-card-meta {
+          display: flex !important;
+          align-items: center !important;
+          gap: 8px !important;
+          color: #f8fafc !important;
           opacity: 1 !important;
+          flex-shrink: 0 !important;
         }
-        .theme-dark #committees .committee-card-title,
-        .dark #committees .committee-card-title,
-        [data-theme="dark"] #committees .committee-card-title {
-          color: #ffffff !important;
-          opacity: 1 !important;
-        }
-        .theme-dark #committees .committee-card-meta,
-        .theme-dark #committees .committee-card-meta span,
-        .dark #committees .committee-card-meta,
-        .dark #committees .committee-card-meta span,
-        [data-theme="dark"] #committees .committee-card-meta,
-        [data-theme="dark"] #committees .committee-card-meta span {
+        #committees .committee-card-meta span {
           color: #f8fafc !important;
           opacity: 1 !important;
         }
-        .theme-dark #committees .committee-card-body,
-        .dark #committees .committee-card-body,
-        [data-theme="dark"] #committees .committee-card-body {
+        @media (max-width: 640px) {
+          #committees .committee-card-btn {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 8px !important;
+          }
+          #committees .committee-card-header-main {
+            width: 100% !important;
+          }
+          #committees .committee-card-meta {
+            width: 100% !important;
+            justify-content: space-between !important;
+            padding-top: 6px !important;
+            border-top: 1px dashed rgba(255, 255, 255, 0.25) !important;
+          }
+        }
+        #committees .committee-card-body {
           background-color: #0f172a !important;
           color: #ffffff !important;
           opacity: 1 !important;
@@ -407,10 +452,10 @@ export function CommitteesSection() {
       `}</style>
 
       <div>
-        <span className="kicker" style={{ color: isDark ? '#f3d078' : undefined, opacity: 1 }}>
+        <span className="kicker committees-kicker">
           لجان مشاركة الأعضاء
         </span>
-        <h2 style={{ margin: '4px 0 0', color: isDark ? '#ffffff' : 'inherit', opacity: 1 }}>
+        <h2 className="committees-main-heading">
           تشكيل اللجان وآلية العمل
         </h2>
       </div>
