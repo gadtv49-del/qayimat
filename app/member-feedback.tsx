@@ -488,7 +488,7 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
             </fieldset>
             <label htmlFor="committee-select">المحور أو اللجنة / القسم المرتبط</label>
             <select id="committee-select" value={department} onChange={(event) => setDepartment(event.target.value)} required>
-              <option value="" disabled>اختر من اللجان والأقسام الـ ٢٣</option>
+              <option value="" disabled>اختر من اللجان الـ ١٩</option>
               {committees.map((committee) => <option key={committee} value={committee}>{committee}</option>)}
             </select>
             <label htmlFor="candidate-select">توجيه السؤال إلى عضو محدد <span>(اختياري)</span></label>
