@@ -211,28 +211,39 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
             color: #e2e8f0;
             opacity: 1;
           }
+          #contact,
           .theme-dark #contact,
           .dark #contact,
           [data-theme="dark"] #contact {
-            color: #ffffff;
+            color: #ffffff !important;
           }
+          #contact .kicker,
+          .theme-dark #contact .kicker,
+          .dark #contact .kicker,
+          [data-theme="dark"] #contact .kicker {
+            color: #ffffff !important;
+            opacity: 1 !important;
+            font-size: 1.12rem !important;
+            font-weight: 800 !important;
+          }
+          #contact p,
           .theme-dark #contact p,
           .dark #contact p,
           [data-theme="dark"] #contact p {
-            color: #f8fafc !important;
-            opacity: 1 !important;
-            font-size: 1rem;
-            line-height: 1.65;
-          }
-          .theme-dark #contact .contact-channels a,
-          .dark #contact .contact-channels a,
-          [data-theme="dark"] #contact .contact-channels a {
             color: #ffffff !important;
             opacity: 1 !important;
+            font-size: 1.02rem;
+            line-height: 1.65;
           }
+          #contact .contact-channels a,
+          #contact .contact-channels a span,
+          .theme-dark #contact .contact-channels a,
           .theme-dark #contact .contact-channels a span,
+          .dark #contact .contact-channels a,
           .dark #contact .contact-channels a span,
+          [data-theme="dark"] #contact .contact-channels a,
           [data-theme="dark"] #contact .contact-channels a span {
+            color: #ffffff !important;
             opacity: 1 !important;
           }
         `}</style>
@@ -547,9 +558,9 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
           <span
             className="kicker"
             style={{
-              color: '#f3d078',
-              fontSize: '0.96rem',
-              fontWeight: 700,
+              color: '#ffffff',
+              fontSize: '1.12rem',
+              fontWeight: 800,
               opacity: 1,
             }}
           >
@@ -561,7 +572,7 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
           </h2>
           <p
             style={{
-              color: '#f8fafc',
+              color: '#ffffff',
               opacity: 1,
               fontSize: '1.02rem',
               lineHeight: 1.65,
@@ -580,9 +591,9 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
               style={{
                 color: '#ffffff',
                 backgroundColor: 'rgba(255, 255, 255, 0.14)',
-                border: '1px solid rgba(255, 255, 255, 0.42)',
+                border: '1px solid rgba(255, 255, 255, 0.45)',
                 fontWeight: 700,
-                fontSize: '1rem',
+                fontSize: '1.02rem',
                 padding: '12px 16px',
                 borderRadius: 12,
                 opacity: 1,
@@ -590,7 +601,7 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
             >
               <MessageCircle size={19} style={{ color: '#4ade80', flexShrink: 0 }} />
               <span style={{ color: '#ffffff', fontWeight: 700, opacity: 1 }}>{channel.label}</span>
-              <span dir="ltr" style={{ color: '#f3d078', fontWeight: 700, opacity: 1, fontSize: '0.96rem' }}>
+              <span dir="ltr" style={{ color: '#ffffff', fontWeight: 700, opacity: 1, fontSize: '1.02rem' }}>
                 +{channel.phone}
               </span>
             </a>
