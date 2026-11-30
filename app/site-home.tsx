@@ -58,69 +58,67 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
 
   return (
     <main dir="rtl" lang="ar" className={darkMode ? 'theme-dark' : undefined}>
-      <div
-        className="topline"
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 6,
-          padding: '10px 14px',
-          textAlign: 'center',
-          color: '#ffffff',
-          opacity: 1,
-        }}
-      >
-        <span
-          style={{
-            fontSize: '1.16rem',
-            fontWeight: 800,
-            color: '#f3d078',
-            backgroundColor: 'rgba(243, 208, 120, 0.14)',
-            border: '1px solid rgba(243, 208, 120, 0.45)',
-            borderRadius: '999px',
-            padding: '4px 18px',
-            lineHeight: 1.4,
-            opacity: 1,
-          }}
-        >
-          قائمة التغيير والتطوير
-        </span>
-
-        <div
-          style={{
-            width: '100%',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '4px 12px',
-          }}
-        >
-          <span
-            style={{
-              fontSize: '0.95rem',
-              fontWeight: 700,
-              color: '#ffffff',
-              lineHeight: 1.4,
-              opacity: 1,
-            }}
-          >
-            نادي الإعلاميين الرياضي — ٦ أكتوبر
-          </span>
-
-          <span
-            style={{
-              fontSize: '0.95rem',
-              fontWeight: 700,
-              color: '#f3d078',
-              lineHeight: 1.4,
-              opacity: 1,
-            }}
-          >
-            معاً... لنادٍ أقوى
-          </span>
+      <style>{`
+        .topline,
+        .theme-dark .topline {
+          height: auto !important;
+          min-height: 76px !important;
+          max-height: none !important;
+          overflow: visible !important;
+          display: flex !important;
+          flex-direction: column !important;
+          align-items: center !important;
+          justify-content: center !important;
+          gap: 8px !important;
+          padding: 12px 16px !important;
+          background-color: #0f233c !important;
+          color: #ffffff !important;
+          opacity: 1 !important;
+          position: relative !important;
+          z-index: 20 !important;
+        }
+        .topline-center {
+          font-size: 1.24rem !important;
+          font-weight: 800 !important;
+          color: #f3d078 !important;
+          background-color: rgba(243, 208, 120, 0.16) !important;
+          border: 1.5px solid rgba(243, 208, 120, 0.55) !important;
+          border-radius: 999px !important;
+          padding: 5px 20px !important;
+          line-height: 1.45 !important;
+          text-align: center !important;
+          opacity: 1 !important;
+        }
+        .topline-sub {
+          width: 100% !important;
+          max-width: 1120px !important;
+          display: flex !important;
+          align-items: center !important;
+          justify-content: space-between !important;
+          flex-wrap: wrap !important;
+          gap: 6px 14px !important;
+          opacity: 1 !important;
+        }
+        .topline-club {
+          font-size: 1rem !important;
+          font-weight: 700 !important;
+          color: #ffffff !important;
+          line-height: 1.4 !important;
+          opacity: 1 !important;
+        }
+        .topline-slogan {
+          font-size: 1rem !important;
+          font-weight: 700 !important;
+          color: #f3d078 !important;
+          line-height: 1.4 !important;
+          opacity: 1 !important;
+        }
+      `}</style>
+      <div className="topline">
+        <span className="topline-center">قائمة التغيير والتطوير</span>
+        <div className="topline-sub">
+          <span className="topline-club">نادي الإعلاميين الرياضي — ٦ أكتوبر</span>
+          <span className="topline-slogan">معاً... لنادٍ أقوى</span>
         </div>
       </div>
       <header className="site-header">
