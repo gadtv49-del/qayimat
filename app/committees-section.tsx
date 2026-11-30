@@ -44,21 +44,40 @@ function CommitteeGroup({
   items,
   openId,
   onToggle,
+  accentColor,
 }: {
   title: string
   subtitle?: string
   items: CommitteeItem[]
   openId: string | null
   onToggle: (id: string) => void
+  accentColor?: string
 }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'baseline',
+          gap: 8,
+          flexWrap: 'wrap',
+          ...(accentColor
+            ? {
+                paddingBottom: 8,
+                borderBottom: `2px solid ${accentColor}`,
+                color: accentColor,
+              }
+            : {}),
+        }}
+      >
         <div>
-          <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700 }}>{title}</h3>
+          <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: accentColor ?? 'inherit' }}>{title}</h3>
           {subtitle && <p style={{ margin: '4px 0 0', fontSize: '0.85rem', opacity: 0.8 }}>{subtitle}</p>}
         </div>
-        <span style={{ fontSize: '0.85rem', fontWeight: 700 }}>{items.length.toLocaleString('ar-EG')} لجان</span>
+        <span style={{ fontSize: '0.85rem', fontWeight: 700, color: accentColor ?? 'inherit' }}>
+          {items.length.toLocaleString('ar-EG')} لجان
+        </span>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -160,6 +179,7 @@ export function CommitteesSection() {
         items={developmentCommittees}
         openId={openId}
         onToggle={handleToggle}
+        accentColor="#8b1e24"
       />
     </section>
   )
