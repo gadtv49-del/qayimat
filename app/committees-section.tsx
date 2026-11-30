@@ -1,4 +1,4 @@
-''use client'
+'use client'
 
 import { useEffect, useState } from 'react'
 import { ChevronDown, ShieldCheck, Users } from 'lucide-react'
@@ -32,12 +32,40 @@ const developmentCommittees: CommitteeItem[] = [
   { id: 'dev-4', name: 'لجنة الألعاب الفردية ورواد الرياضة (الأساتذة / الماسترز)', memberCount: 7, boardLiaison: LIAISON_LABEL, summary: 'دعم الألعاب الفردية وبطولات وفئات الأساتذة والماسترز ورواد الممارسة الرياضية.' },
   { id: 'dev-5', name: 'لجنة الإعلام والتوثيق والتطوير والتحول الرقمي والمنصات', memberCount: 7, boardLiaison: LIAISON_LABEL, summary: 'إدارة المحتوى الإعلامي والتوثيق وتطوير المنصات والخدمات الرقمية للنادي.' },
   { id: 'dev-6', name: 'لجنة الثقافة والندوات والفكر', memberCount: 5, boardLiaison: LIAISON_LABEL, summary: 'تنظيم الندوات الثقافية والفكرية والأنشطة المعرفية لأعضاء النادي.' },
-  { id: 'dev-7', name: 'لجنة الرعاية والموارد والأنشطة الداعمة', memberCount: 5, boardLiaison: LIAISON_LABEL, summary: 'بحث فرص الرعاية وتنمية الموارد والأنشطة الداعمة لميزانية النادي.' },
-  { id: 'dev-8', name: 'لجنة الم
-
-  { id: 'dev-9', name: 'لجنة الشؤون القانونية والحوكمة واللوائح', memberCount: 5, boardLiaison: LIAISON_LABEL, summary: 'ضبط العمل وفق اللائحة المعتمدة ودعم مبادئ الحوكمة والالتزام المؤسسي.' },
-  { id: 'dev-10', name: 'لجنة المتابعة والتقييم الميداني', memberCount: 5, boardLiaison: LIAISON_LABEL, summary: 'متابعة تنفيذ الخطط والقرارات على أرض الواقع وتقييم الأداء بشكل دوري.' },
+  { id: 'dev-7', name: 'لجنة تنمية موارد النادي', memberCount: 5, boardLiaison: LIAISON_LABEL, summary: 'تنمية موارد النادي وبحث فرص الرعاية وتنفيذ الأنشطة الداعمة لميزانية النادي.' },
+  { id: 'dev-8', name: 'اللجنة التخطيطية والمالية', memberCount: 5, boardLiaison: LIAISON_LABEL, summary: 'التخطيط المالي ومراجعة بنود الموازنة، والرقابة المالية وترشيد الإنفاق.' },
+  { id: 'dev-9', name: 'اللجنة القانونية', memberCount: 5, boardLiaison: LIAISON_LABEL, summary: 'متابعة الشؤون القانونية وضبط العمل وفق اللائحة المعتمدة ودعم الحوكمة واللوائح.' },
+  { id: 'dev-10', name: 'لجنة تقييم الأداء ومراقبة الجودة', memberCount: 5, boardLiaison: LIAISON_LABEL, summary: 'تقييم الأداء ومراقبة الجودة، والمتابعة الميدانية لتنفيذ الخطط والقرارات.' },
 ]
+
+function useIsDarkMode() {
+  const [isDark, setIsDark] = useState(false)
+
+  useEffect(() => {
+    const checkTheme = () => {
+      const hasDarkClass =
+        Boolean(document.querySelector('main.theme-dark')) ||
+        document.documentElement.classList.contains('dark') ||
+        document.body.classList.contains('dark')
+      setIsDark(hasDarkClass)
+    }
+
+    checkTheme()
+
+    const observer = new MutationObserver(checkTheme)
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+    observer.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-theme'] })
+
+    const mainEl = document.querySelector('main')
+    if (mainEl) {
+      observer.observe(mainEl, { attributes: true, attributeFilter: ['class'] })
+    }
+
+    return () => observer.disconnect()
+  }, [])
+
+  return isDark
+}
 
 function CommitteeGroup({
   title,
@@ -46,14 +74,22 @@ function CommitteeGroup({
   openId,
   onToggle,
   accentColor,
+  isDark,
 }: {
   title: string
   subtitle?: string
   items: CommitteeItem[]
   openId: string | null
   onToggle: (id: string) => void
-  accentColor?: string
+  accentColor: string
+  isDark: boolean
 }) {
+  const cardBg = isDark ? 'rgba(30, 41, 59, 0.92)' : '#ffffff'
+  const cardBorder = isDark ? '1px solid rgba(226, 232, 240, 0.22)' : '1px solid rgba(148, 163, 184, 0.35)'
+  const primaryText = isDark ? '#f8fafc' : '#0f172a'
+  const secondaryText = isDark ? '#cbd5e1' : '#475569'
+  const badgeBg = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.05)'
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
       <div
@@ -63,20 +99,20 @@ function CommitteeGroup({
           alignItems: 'baseline',
           gap: 8,
           flexWrap: 'wrap',
-          ...(accentColor
-            ? {
-                paddingBottom: 8,
-                borderBottom: `2px solid ${accentColor}`,
-                color: accentColor,
-              }
-            : {}),
+          paddingBottom: 8,
+          borderBottom: `2px solid ${accentColor}`,
+          color: accentColor,
         }}
       >
         <div>
-          <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: accentColor ?? 'inherit' }}>{title}</h3>
-          {subtitle && <p style={{ margin: '4px 0 0', fontSize: '0.85rem', opacity: 0.8 }}>{subtitle}</p>}
+          <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: accentColor }}>{title}</h3>
+          {subtitle && (
+            <p style={{ margin: '4px 0 0', fontSize: '0.85rem', color: secondaryText, opacity: 1 }}>
+              {subtitle}
+            </p>
+          )}
         </div>
-        <span style={{ fontSize: '0.85rem', fontWeight: 700, color: accentColor ?? 'inherit' }}>
+        <span style={{ fontSize: '0.85rem', fontWeight: 700, color: accentColor }}>
           {items.length.toLocaleString('ar-EG')} لجان
         </span>
       </div>
@@ -87,7 +123,16 @@ function CommitteeGroup({
           const regularMembersCount = Math.max(committee.memberCount - 1, 0)
 
           return (
-            <div key={committee.id} style={{ border: '1px solid rgba(148, 163, 184, 0.3)', borderRadius: 12, overflow: 'hidden' }}>
+            <div
+              key={committee.id}
+              style={{
+                backgroundColor: cardBg,
+                color: primaryText,
+                border: cardBorder,
+                borderRadius: 12,
+                overflow: 'hidden',
+              }}
+            >
               <button
                 type="button"
                 onClick={() => onToggle(committee.id)}
@@ -99,36 +144,70 @@ function CommitteeGroup({
                   justifyContent: 'space-between',
                   gap: 12,
                   padding: '12px 14px',
-                  background: 'transparent',
-                  color: 'inherit',
+                  backgroundColor: 'transparent',
+                  color: primaryText,
                   textAlign: 'right',
                   cursor: 'pointer',
                   border: 'none',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-                  <span style={{ fontWeight: 700, opacity: 0.75 }}>{String(idx + 1).padStart(2, '0')}</span>
-                  <span style={{ fontWeight: 700, fontSize: '0.95rem', lineHeight: 1.4 }}>{committee.name}</span>
+                  <span
+                    style={{
+                      fontWeight: 700,
+                      color: accentColor,
+                      backgroundColor: badgeBg,
+                      padding: '2px 7px',
+                      borderRadius: 6,
+                      fontSize: '0.82rem',
+                      flexShrink: 0,
+                    }}
+                  >
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span style={{ fontWeight: 700, fontSize: '0.95rem', lineHeight: 1.4, color: primaryText }}>
+                    {committee.name}
+                  </span>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
-                  <span style={{ fontSize: '0.8rem', fontWeight: 600, opacity: 0.85 }}>{committee.memberCount.toLocaleString('ar-EG')} أفراد</span>
-                  <ChevronDown size={18} style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s ease' }} />
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0, color: secondaryText }}>
+                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: secondaryText }}>
+                    {committee.memberCount.toLocaleString('ar-EG')} أفراد
+                  </span>
+                  <ChevronDown
+                    size={18}
+                    style={{
+                      color: primaryText,
+                      transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                      transition: 'transform 0.2s ease',
+                    }}
+                  />
                 </div>
               </button>
 
               {isOpen && (
-                <div style={{ padding: '12px 14px 14px', borderTop: '1px solid rgba(148, 163, 184, 0.25)', display: 'flex', flexDirection: 'column', gap: 10, fontSize: '0.88rem' }}>
-                  <div style={{ fontWeight: 700 }}>
+                <div
+                  style={{
+                    padding: '12px 14px 14px',
+                    borderTop: isDark ? '1px solid rgba(226, 232, 240, 0.16)' : '1px solid rgba(148, 163, 184, 0.25)',
+                    backgroundColor: isDark ? 'rgba(15, 23, 42, 0.55)' : 'rgba(248, 250, 252, 0.9)',
+                    color: primaryText,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 10,
+                    fontSize: '0.88rem',
+                  }}
+                >
+                  <div style={{ fontWeight: 700, color: primaryText }}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                       <Users size={16} />
                       عدد أفراد اللجنة: {committee.memberCount.toLocaleString('ar-EG')} أفراد
                     </span>
                   </div>
 
-                  <p style={{ margin: 0, opacity: 0.85, lineHeight: 1.5 }}>{committee.summary}</p>
+                  <p style={{ margin: 0, color: secondaryText, lineHeight: 1.5 }}>{committee.summary}</p>
 
-                  <ol style={{ margin: 0, paddingRight: 20, display: 'flex', flexDirection: 'column', gap: 6 }}>
+                  <ol style={{ margin: 0, paddingRight: 20, display: 'flex', flexDirection: 'column', gap: 6, color: primaryText }}>
                     <li style={{ fontWeight: 700 }}>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                         <ShieldCheck size={15} />
@@ -155,16 +234,33 @@ function CommitteeGroup({
 
 export function CommitteesSection() {
   const [openId, setOpenId] = useState<string | null>(null)
+  const isDark = useIsDarkMode()
 
   function handleToggle(id: string) {
     setOpenId((prev) => (prev === id ? null : id))
   }
 
+  const serviceAccent = isDark ? '#fbbf24' : '#b45309'
+  const developmentAccent = isDark ? '#f87171' : '#8b1e24'
+
   return (
-    <section className="section" id="committees" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+    <section
+      className="section"
+      id="committees"
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 24,
+        color: isDark ? '#f8fafc' : 'inherit',
+      }}
+    >
       <div>
-        <span className="kicker">لجان مشاركة الأعضاء</span>
-        <h2 style={{ margin: '4px 0 0' }}>تشكيل اللجان وآلية العمل</h2>
+        <span className="kicker" style={{ color: isDark ? '#f3d078' : undefined }}>
+          لجان مشاركة الأعضاء
+        </span>
+        <h2 style={{ margin: '4px 0 0', color: isDark ? '#ffffff' : 'inherit' }}>
+          تشكيل اللجان وآلية العمل
+        </h2>
       </div>
 
       <CommitteeGroup
@@ -173,6 +269,8 @@ export function CommitteesSection() {
         items={serviceCommittees}
         openId={openId}
         onToggle={handleToggle}
+        accentColor={serviceAccent}
+        isDark={isDark}
       />
 
       <CommitteeGroup
@@ -180,7 +278,8 @@ export function CommitteesSection() {
         items={developmentCommittees}
         openId={openId}
         onToggle={handleToggle}
-        accentColor="#8b1e24"
+        accentColor={developmentAccent}
+        isDark={isDark}
       />
     </section>
   )
