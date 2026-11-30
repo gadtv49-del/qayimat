@@ -58,7 +58,62 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
 
   return (
     <main dir="rtl" lang="ar" className={darkMode ? 'theme-dark' : undefined}>
-      <div className="topline"><span>نادي الإعلاميين الرياضي — ٦ أكتوبر</span><span>معاً... لنادٍ أقوى</span></div>
+      <div
+        className="topline"
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '10px 18px',
+          padding: '10px 18px',
+          color: '#ffffff',
+          opacity: 1,
+        }}
+      >
+        <span
+          style={{
+            fontSize: '0.98rem',
+            fontWeight: 700,
+            color: '#ffffff',
+            opacity: 1,
+            lineHeight: 1.4,
+          }}
+        >
+          نادي الإعلاميين الرياضي — ٦ أكتوبر
+        </span>
+
+        <span
+          style={{
+            fontSize: '1.18rem',
+            fontWeight: 800,
+            color: '#f3d078',
+            backgroundColor: 'rgba(243, 208, 120, 0.14)',
+            border: '1px solid rgba(243, 208, 120, 0.45)',
+            borderRadius: '999px',
+            padding: '4px 16px',
+            letterSpacing: '0.2px',
+            textAlign: 'center',
+            opacity: 1,
+            lineHeight: 1.4,
+            boxShadow: '0 2px 10px rgba(0, 0, 0, 0.18)',
+          }}
+        >
+          قائمة التغيير والتطوير
+        </span>
+
+        <span
+          style={{
+            fontSize: '0.98rem',
+            fontWeight: 700,
+            color: '#f3d078',
+            opacity: 1,
+            lineHeight: 1.4,
+          }}
+        >
+          معاً... لنادٍ أقوى
+        </span>
+      </div>
       <header className="site-header">
         <a className="brand" href="#home" aria-label="قائمة التغيير والتطوير - الرئيسية"><img src={logoUrl} alt="شعار قائمة التغيير والتطوير ونادي الإعلاميين الرياضي" /></a>
         <button className="theme-toggle" type="button" onClick={() => setDarkMode(!darkMode)} aria-label={darkMode ? 'تفعيل الوضع النهاري' : 'تفعيل الوضع الليلي'} title={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}>{darkMode ? <Sun size={19} /> : <Moon size={19} />}<span>{darkMode ? 'نهاري' : 'ليلي'}</span></button>
