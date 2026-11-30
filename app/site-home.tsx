@@ -11,7 +11,7 @@ import { committees } from '@/lib/committees'
 import type { CandidateSummary, PublicSubmission } from '@/lib/submission-types'
 
 const logoUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG-20261113-WA0094-cI1T7SN28xna7B1I8xYzM2KAmUm1Rx.jpg'
-const groupUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A7%D9%84%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1_%D9%88%D8%A7%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1_%D8%A7%D9%84%D9%88%D8%B1%D8%AF-XcT4jNJZlPVuCGQOb2eY3g1rRhcGnZ.jpg'
+const groupUrl = '/group-new.jpg'
 const searchIndex = [
   { title: 'الرئيسية', detail: 'قائمة التغيير والتطوير — معاً... لنادٍ أقوى', href: '#home' },
   { title: 'الرؤية والرسالة', detail: 'نادٍ أقوى بكل أعضائه. بيئة متطورة وآمنة، تجربة تليق بالأعضاء، فرص المشاركة والإنجاز لكل الأجيال. نعمل بروح الفريق ونضع احتياجات الأعضاء في المقدمة.', href: '#vision' },
