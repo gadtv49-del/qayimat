@@ -1,25 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const FALLBACK_BOT_TOKEN = "YOUR_TELEGRAM_BOT_TOKEN_HERE";
-const FALLBACK_CHAT_ID = "8565175339";
+const BOT_TOKEN =
+  process.env.TELEGRAM_BOT_TOKEN ||
+  "9261434783:AAFgxQnkAYOE38AzyPftFZsb5IzqkC2NFbI";
+const CHAT_ID = process.env.TELEGRAM_CHAT_ID || "8565175339";
 
 export async function POST(req: NextRequest) {
   try {
-    const token =
-      process.env.TELEGRAM_BOT_TOKEN?.trim() ||
-      (FALLBACK_BOT_TOKEN !== "YOUR_TELEGRAM_BOT_TOKEN_HERE"
-        ? FALLBACK_BOT_TOKEN.trim()
-        : "");
-    const chatId =
-      process.env.TELEGRAM_CHAT_ID?.trim() || FALLBACK_CHAT_ID;
-
-    if (!token || !chatId) {
-      return NextResponse.json(
-        { ok: false, error: "Missing Telegram bot token or chat ID" },
-        { status: 500 }
-      );
-    }
-
     const body = await req.json().catch(() => ({}));
     const path = typeof body.path === "string" && body.path ? body.path : "/";
     const referrer =
@@ -49,12 +36,12 @@ export async function POST(req: NextRequest) {
     ].join("\n");
 
     const tgRes = await fetch(
-      `https://api.telegram.org/bot${token}/sendMessage`,
+      `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          chat_id: chatId,
+          chat_id: CHAT_ID,
           text,
         }),
       }
