@@ -95,22 +95,28 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           display: flex !important;
           align-items: center !important;
           justify-content: space-between !important;
-          flex-wrap: wrap !important;
-          gap: 6px 14px !important;
+          flex-wrap: nowrap !important;
+          gap: 8px 12px !important;
           opacity: 1 !important;
         }
         .topline-club {
-          font-size: 1rem !important;
+          font-size: 0.9rem !important;
           font-weight: 700 !important;
           color: #ffffff !important;
-          line-height: 1.4 !important;
+          line-height: 1.35 !important;
+          letter-spacing: -0.02em !important;
+          white-space: nowrap !important;
+          flex-shrink: 1 !important;
+          min-width: 0 !important;
           opacity: 1 !important;
         }
         .topline-slogan {
-          font-size: 1rem !important;
+          font-size: 0.96rem !important;
           font-weight: 700 !important;
           color: #f3d078 !important;
-          line-height: 1.4 !important;
+          line-height: 1.35 !important;
+          white-space: nowrap !important;
+          flex-shrink: 0 !important;
           opacity: 1 !important;
         }
       `}</style>
