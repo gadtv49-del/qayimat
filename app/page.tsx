@@ -1,4 +1,5 @@
-import VisitorTracker from '@/components/visitor-tracker'
+import { Suspense } from 'react'
+import { VisitorTracker } from '@/components/visitor-tracker'
 import SiteHome from './site-home'
 import { getPublicCandidates, getPublicSubmissions } from '@/lib/submissions'
 
@@ -8,7 +9,9 @@ export default async function Page() {
   const [submissions, candidates] = await Promise.all([getPublicSubmissions(), getPublicCandidates()])
   return (
     <>
-      <VisitorTracker />
+      <Suspense fallback={null}>
+        <VisitorTracker />
+      </Suspense>
       <SiteHome initialSubmissions={submissions} candidates={candidates} />
     </>
   )
