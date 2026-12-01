@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { VisitorTracker } from '@/components/visitor-tracker'
+import WhatsAppButton from '@/components/WhatsAppButton'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -50,9 +51,9 @@ export default function RootLayout({
       <body className="antialiased">
         <VisitorTracker />
         {children}
+        <WhatsAppButton />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )
 }
-
