@@ -6,12 +6,21 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'قائمة التغيير والتطوير — معاً... لنادٍ أقوى',
-  description: 'قائمة التغيير والتطوير لنادي الإعلاميين الرياضي بـ٦ أكتوبر. تواصل مع مرشحك، وشارك مقترحك أو طلبك وتابع الرد مباشرة.',
-  keywords: ['نادي الإعلاميين الرياضي', 'قائمة التغيير والتطوير', '٦ أكتوبر', 'لجان الأعضاء', 'تواصل مع مرشحك'],
+  description:
+    'قائمة التغيير والتطوير لنادي الإعلاميين الرياضي بـ٦ أكتوبر. تواصل مع مرشحك، وشارك مقترحك أو طلبك وتابع الرد مباشرة.',
+  keywords: [
+    'نادي الإعلاميين الرياضي',
+    'قائمة التغيير والتطوير',
+    '٦ أكتوبر',
+    'لجان الأعضاء',
+    'تواصل مع مرشحك',
+  ],
   openGraph: {
     title: 'قائمة التغيير والتطوير — معاً... لنادٍ أقوى',
     description: 'خدمة تليق بالأعضاء... وتطوير يليق بالنادي.',
-    images: ['https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG-20261113-WA0094-cI1T7SN28xna7B1I8xYzM2KAmUm1Rx.jpg'],
+    images: [
+      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG-20261113-WA0094-cI1T7SN28xna7B1I8xYzM2KAmUm1Rx.jpg',
+    ],
   },
   generator: 'v0.app',
   icons: {
