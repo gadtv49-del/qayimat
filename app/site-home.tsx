@@ -22,3 +22,174 @@ const searchIndex = [
   { title: 'تواصل مع مرشحك', detail: 'تعرّف على أعضاء القائمة التسعة ووجّه سؤالك أو مقترحك إلى مرشح بعينه أو إلى القائمة عموماً.', href: '#candidate-contact' },
   { title: 'تواصل معنا', detail: 'التواصل مع قائمة التغيير والتطوير وصوتك مهم ومشاركتك تصنع الفرق.', href: '#contact' },
   ...committees.map((title) => ({ title, detail: 'لجان مشاركة الأعضاء', href: '#committees' })),
+  ...electionProgram.map((axis) => ({ title: `${axis.number} · ${axis.title}`, detail: `${axis.summary}. ${axis.goal} ${axis.bullets.join(' ')}` , href: `#program-${axis.number}` })),
+]
+const normalizeSearchText = (value: string) => value.toLocaleLowerCase('ar').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').trim()
+const navItems = [
+  ['الرئيسية', '#home'],
+  ['الرؤية والرسالة', '#vision'],
+  ['البرنامج الانتخابي', '#program'],
+  ['الجولات الانتخابية', '#tour'],
+  ['مقترحات الأعضاء لتطوير النادي', '#suggestions'],
+  ['طلبات الأعضاء', '#requests'],
+  ['لجان الأعضاء', '#committees'],
+  ['لوحة القائمة للمراجعة والرد', '/candidate/sign-in'],
+  ['تواصل مع مرشحك', '#candidate-contact'],
+  ['تواصل معنا', '#contact'],
+]
+
+export default function SiteHome({ initialSubmissions, candidates }: { initialSubmissions: PublicSubmission[]; candidates: CandidateSummary[] }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [darkMode, setDarkMode] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [searchOpen, setSearchOpen] = useState(false)
+
+  const searchResults = searchQuery.trim()
+    ? searchIndex.filter((item) => normalizeSearchText(`${item.title} ${item.detail}`).includes(normalizeSearchText(searchQuery)))
+    : []
+
+  function submitSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (searchResults[0]) {
+      window.location.hash = searchResults[0].href
+      setSearchOpen(false)
+    }
+  }
+
+  function handleSearchKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === 'Escape') {
+      setSearchQuery('')
+      setSearchOpen(false)
+    }
+  }
+
+  return (
+    <main dir="rtl" lang="ar" className={darkMode ? 'theme-dark' : undefined}>
+      <style>{`
+        .topline,
+        .theme-dark .topline {
+          height: auto !important;
+          min-height: 76px !important;
+          max-height: none !important;
+          overflow: visible !important;
+          display: flex !important;
+          flex-direction: column !important;
+          align-items: center !important;
+          justify-content: center !important;
+          gap: 8px !important;
+          padding: 12px 16px !important;
+          background-color: #0f233c !important;
+          color: #ffffff !important;
+          opacity: 1 !important;
+          position: relative !important;
+          z-index: 20 !important;
+        }
+        .topline-center {
+          font-size: 1.24rem !important;
+          font-weight: 800 !important;
+          color: #f3d078 !important;
+          background-color: rgba(243, 208, 120, 0.16) !important;
+          border: 1.5px solid rgba(243, 208, 120, 0.55) !important;
+          border-radius: 999px !important;
+          padding: 5px 20px !important;
+          line-height: 1.45 !important;
+          text-align: center !important;
+          opacity: 1 !important;
+        }
+        .topline-sub {
+          width: 100% !important;
+          max-width: 1120px !important;
+          display: flex !important;
+          align-items: center !important;
+          justify-content: space-between !important;
+          flex-wrap: nowrap !important;
+          gap: 8px 12px !important;
+          opacity: 1 !important;
+        }
+        .topline-club {
+          font-size: 0.9rem !important;
+          font-weight: 700 !important;
+          color: #ffffff !important;
+          line-height: 1.35 !important;
+          letter-spacing: -0.02em !important;
+          white-space: nowrap !important;
+          flex-shrink: 1 !important;
+          min-width: 0 !important;
+          opacity: 1 !important;
+        }
+        .topline-slogan {
+          font-size: 0.96rem !important;
+          font-weight: 700 !important;
+          color: #f3d078 !important;
+          line-height: 1.35 !important;
+          white-space: nowrap !important;
+          flex-shrink: 0 !important;
+          opacity: 1 !important;
+        }
+      `}</style>
+      <div className="topline">
+        <span className="topline-center">قائمة التغيير والتطوير</span>
+        <div className="topline-sub">
+          <span className="topline-club">نادي الإعلاميين الرياضي — ٦ أكتوبر</span>
+          <span className="topline-slogan">معاً... لنادٍ أقوى</span>
+        </div>
+      </div>
+      <header className="site-header">
+        <a className="brand" href="#home" aria-label="قائمة التغيير والتطوير - الرئيسية"><img src={logoUrl} alt="شعار قائمة التغيير والتطوير ونادي الإعلاميين الرياضي" /></a>
+        <button className="theme-toggle" type="button" onClick={() => setDarkMode(!darkMode)} aria-label={darkMode ? 'تفعيل الوضع النهاري' : 'تفعيل الوضع الليلي'} title={darkMode ? 'الوضع النهاري' : 'الوضع الليلي'}>{darkMode ? <Sun size={19} /> : <Moon size={19} />}<span>{darkMode ? 'نهاري' : 'ليلي'}</span></button>
+        <button className="menu-toggle" aria-label={menuOpen ? 'إغلاق القائمة' : 'فتح القائمة'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+        <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="القائمة الرئيسية">
+          {navItems.map(([label, href], index) => <a key={href} className={index === 0 ? 'nav-home' : ''} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
+        </nav>
+      </header>
+      <div className="search-ribbon">
+        <form className="site-search" role="search" onSubmit={submitSearch}>
+          <Search className="search-icon" size={20} aria-hidden="true" />
+          <label className="sr-only" htmlFor="site-search-input">ابحث في الموقع والأقسام واللجان</label>
+          <input id="site-search-input" type="search" value={searchQuery} onChange={(event) => { setSearchQuery(event.target.value); setSearchOpen(true) }} onFocus={() => setSearchOpen(true)} onKeyDown={handleSearchKeyDown} placeholder="ابحث في الأقسام واللجان الـ ١٩..." autoComplete="off" aria-controls="site-search-results" aria-expanded={searchOpen && searchQuery.trim().length > 0} />
+          <button type="submit" aria-label="بحث في الموقع">ابحث <Search size={17} /></button>
+          {searchOpen && searchQuery.trim() && <div className="search-results" id="site-search-results" role="listbox" aria-label="نتائج البحث">{searchResults.length ? <><p className="search-results-heading">نتائج البحث · {searchResults.length.toLocaleString('ar-EG')}</p>{searchResults.slice(0, 8).map((item) => <a href={item.href} role="option" aria-selected="false" key={item.title} onClick={() => { setSearchOpen(false); setSearchQuery('') }}><span>{item.title}</span><small>{item.detail}</small><ArrowLeft size={15} /></a>)}</> : <p className="search-no-results">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</p>}</div>}
+        </form>
+      </div>
+
+      <ElectionCountdown />
+
+      <section className="hero" id="home">
+        <div className="hero-copy">
+          <div className="eyebrow"><span className="eyebrow-line" /> قائمة التغيير والتطوير <span className="eyebrow-line" /></div>
+          <p className="hero-intro">نادي الإعلاميين الرياضي · ٦ أكتوبر</p>
+          <h1>معاً...<br /><span>لنادٍ أقوى</span></h1>
+          <p className="hero-slogan">خدمة تليق بالأعضاء...<br />وتطوير يليق بالنادي</p>
+          <p className="hero-desc">نؤمن أن النادي القوي يبدأ بعضوٍ شريك، وإدارةٍ تسمع، وخطةٍ تعمل من أجل الجميع.</p>
+          <div className="hero-actions"><a href="#program" className="button button-gold">اكتشف البرنامج <ArrowLeft size={18} /></a><a href="#suggestions" className="text-link">شاركنا فكرتك <ArrowDown size={16} /></a></div>
+          <div className="hero-stats"><div><strong>١٩</strong><span>لجنة لمشاركة الأعضاء</span></div><i /><div><strong>صوتك</strong><span>يصنع فرقاً</span></div></div>
+        </div>
+        <div className="hero-art">
+          <div className="gold-orbit orbit-one" /><div className="gold-orbit orbit-two" />
+          <div className="logo-frame"><img src={logoUrl} alt="شعار نادي الإعلاميين الرياضي كاملاً" /></div>
+          <div className="art-caption"><span>معاً</span><b>نحو مستقبل أقوى</b></div>
+        </div>
+        <a className="scroll-cue" href="#vision"><span>اكتشف رؤيتنا</span><ArrowDown size={15} /></a>
+      </section>
+
+      <section className="quick-band" aria-label="قيم القائمة"><div><span>١</span> العضو شريك في القرار</div><div><span>٢</span> تطوير بخطة قابلة للقياس</div><div><span>٣</span> خدمة تليق بأسرة النادي</div></section>
+
+      <section className="section vision-section" id="vision">
+        <div className="section-heading"><div><span className="kicker">ما نؤمن به</span><h2>رؤية تبدأ منكم،<br /><em>وتكبر معاً.</em></h2></div><p>النادي ليس مكاناً للرياضة فقط؛ إنه مجتمع يجمعنا. نعمل على أن تكون خدماته أقرب، وقراراته أوضح، وفرص المشاركة فيه أوسع.</p></div>
+        <div className="vision-grid"><article className="vision-card vision-primary"><span className="card-index">01 / الرؤية</span><Sparkles /><h3>نادٍ أقوى بكل أعضائه</h3><p>أن يكون نادي الإعلاميين الرياضي بيئة متطورة وآمنة، تقدم تجربة تليق بأعضائها وتفتح المجال لكل الأجيال للمشاركة والإنجاز.</p></article><article className="vision-card"><span className="card-index">02 / الرسالة</span><ShieldCheck /><h3>خدمة تليق بالأعضاء...<br />وتطوير يليق بالنادي</h3><p>نعمل بروح الفريق، ونضع احتياجات الأعضاء في مقدمة الأولويات، ونحوّل الأفكار إلى مبادرات واقعية يلمس أثرها الجميع.</p></article></div>
+      </section>
+
+      <ProgramSection />
+
+      <CommitteesSection />
+
+      <section className="tour-section" id="tour">
+        <div className="tour-image"><img src={groupUrl} alt="الصورة الكاملة لقائمة التغيير والتطوير وشعارها وأعضاء القائمة" /></div>
+        <div className="tour-copy"><span className="kicker">على أرض النادي</span><h2>نلتقي بكم،<br /><em>ونسمع منكم.</em></h2><p>الجولة الانتخابية فرصة للحوار المباشر، والتعرف على أولويات الأعضاء، والإجابة عن أسئلتكم حول خطة التغيير والتطوير.</p><a className="button button-light" href="#contact">تواصل معنا <ArrowLeft size={17} /></a></div>
+      </section>
+
+      <MemberFeedback committees={committees} initialSubmissions={initialSubmissions} candidates={candidates} />
+      <footer className="site-footer"><a href="#home" className="footer-brand"><img src={logoUrl} alt="شعار قائمة التغيير والتطوير" /><span>قائمة التغيير والتطوير<small>نادي الإعلاميين الرياضي · ٦ أكتوبر</small></span></a><p>خدمة تليق بالأعضاء... وتطوير يليق بالنادي</p><a href="#home" className="back-top">العودة للأعلى ↑</a></footer>
+    </main>
+  )
+}
