@@ -47,6 +47,17 @@ const INITIAL_MEMBERS: MemberRecord[] = [
     photo: '/ahmed-gad.jpg',
     notes: '',
   },
+  {
+    serial: '2',
+    name: 'ياسين مصطفى يسن محمد الفقى',
+    nickname: 'ياسين الفقي',
+    membershipStatus: 'عضو عامل',
+    membershipNumber: '2670',
+    sector: 'الشركة المصرية لمدينة الإنتاج الإعلامى EMPC',
+    mobiles: ['01006044199', '01111191066'],
+    photo: '/yassin-elfeky.jpg',
+    notes: '',
+  },
 ]
 
 function normalizeArabic(text: string): string {
