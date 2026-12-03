@@ -385,7 +385,7 @@ html,body{width:100%;max-width:100%;overflow-x:clip}main{width:100%;max-width:10
   }
 }
 
-/* الخطوة 1: صقل البطاقات، الحواف، الظلال، وتناسق الألوان في الوضعين النهاري والليلي */
+/* صقل البطاقات، الحواف، الظلال، وتناسق الألوان في الوضعين النهاري والليلي */
 :is(
   .vision-card,
   .promise-card,
@@ -531,7 +531,7 @@ button[title*="تعديل"] :is(span, p, small, strong, label, i, svg) {
   fill: currentColor !important;
 }
 
-/* الخطوة 2: إبراز العناوين، الفواصل الذهبية، وشريط عداد الانتخابات والروابط التفاعلية */
+/* إبراز العناوين، الفواصل الذهبية، وشريط عداد الانتخابات والروابط التفاعلية */
 .section-heading h2,
 .tour-copy h2,
 .contact-banner h2 {
@@ -595,6 +595,7 @@ button[title*="تعديل"] :is(span, p, small, strong, label, i, svg) {
 :is(.theme-dark, .dark) .section-heading h2::after {
   background: linear-gradient(90deg, var(--gold-light, #e4c577), var(--gold, #bd9140)) !important;
 }
+
 /* احتواء البريد الإلكتروني والنصوص والأجزاء الجانبية داخل بطاقات الأعضاء على الموبايل */
 :is(
   .candidate-contact-block,
@@ -684,4 +685,23 @@ button[title*="تعديل"] :is(span, p, small, strong, label, i, svg) {
     font-size: 11px !important;
     line-height: 1.5 !important;
   }
+}
+
+/* وضوح زر تسجيل الخروج في الوضع النهاري بدون التأثير على الوضع الليلي */
+:root:not(.theme-dark):not(.dark):not([data-theme="dark"]) .candidate-logout,
+:root:not(.theme-dark):not(.dark):not([data-theme="dark"]) .candidate-logout :is(span, p, small, strong, label, i, svg) {
+  color: #142d4b !important;
+  -webkit-text-fill-color: #142d4b !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  opacity: 1 !important;
+}
+
+:is(.theme-dark, .dark, [data-theme="dark"]) .candidate-logout,
+:is(.theme-dark, .dark, [data-theme="dark"]) .candidate-logout :is(span, p, small, strong, label, i, svg) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  opacity: 1 !important;
 }
