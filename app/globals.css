@@ -595,3 +595,93 @@ button[title*="تعديل"] :is(span, p, small, strong, label, i, svg) {
 :is(.theme-dark, .dark) .section-heading h2::after {
   background: linear-gradient(90deg, var(--gold-light, #e4c577), var(--gold, #bd9140)) !important;
 }
+/* احتواء البريد الإلكتروني والنصوص والأجزاء الجانبية داخل بطاقات الأعضاء على الموبايل */
+:is(
+  .candidate-contact-block,
+  .candidate-contact-roster,
+  .candidate-contact-roster li,
+  .candidate-contact-details-copy,
+  .candidate-management,
+  .candidate-roster,
+  .candidate-roster article
+) {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+.candidate-contact-roster li {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  width: 100% !important;
+  padding-inline: 12px !important;
+}
+
+.candidate-contact-details-copy {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.candidate-contact-details-copy :is(a, span, p, strong, small, div) {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+
+.candidate-contact-details-copy a[href^="mailto:"],
+.candidate-contact-details-copy span[dir="ltr"],
+.candidate-contact-details-copy p:has(> a[href^="mailto:"]) {
+  display: block !important;
+  max-width: 100% !important;
+  font-size: 11px !important;
+  line-height: 1.45 !important;
+  direction: ltr !important;
+  text-align: right !important;
+  unicode-bidi: plaintext !important;
+}
+
+.candidate-contact-roster li :is(a, button) {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+:is(
+  [class*="candidate"] button,
+  .candidate-contact-roster li button,
+  button[aria-label*="تعديل"],
+  button[title*="تعديل"]
+),
+:is(
+  [class*="candidate"] button,
+  .candidate-contact-roster li button,
+  button[aria-label*="تعديل"],
+  button[title*="تعديل"]
+) :is(span, p, small, strong, label, i, svg) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+@media (max-width: 760px) {
+  .candidate-contact-roster li {
+    gap: 8px !important;
+    padding: 12px 10px !important;
+  }
+
+  .candidate-contact-details-copy strong {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+
+  .candidate-contact-details-copy span {
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+  }
+}
