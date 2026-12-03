@@ -8,6 +8,7 @@ import { MemberFeedback } from './member-feedback'
 import { CommitteesSection } from './committees-section'
 import ElectionCountdown from './ElectionCountdown'
 import MembersDatabaseSection from './members-database'
+import MyBookingsSection from './my-bookings-section'
 import { committees } from '@/lib/committees'
 import type { CandidateSummary, PublicSubmission } from '@/lib/submission-types'
 
@@ -18,6 +19,7 @@ const searchIndex = [
   { title: 'الرؤية والرسالة', detail: 'نادٍ أقوى بكل أعضائه. بيئة متطورة وآمنة، تجربة تليق بالأعضاء، فرص المشاركة والإنجاز لكل الأجيال. نعمل بروح الفريق ونضع احتياجات الأعضاء في المقدمة.', href: '#vision' },
   { title: 'بطاقة العضوية الرقمية', detail: 'مقترح بالبرنامج الانتخابي: تحويل كارنيه النادي البلاستيكي إلى كارنيه رقمي موثق على الموبايل يظهر به صورة العضو ورقم عضويته وحالة الاشتراك (سارية / عضو عامل) بشكل بارز لتسهيل الدخول وتلقي الخدمات ومواكبة التحول الرقمي.', href: '#program' },
   { title: 'البرنامج الانتخابي', detail: 'الخدمات اليومية والرياضة والحوكمة وصوت العضو والأسرة والتطوير. النظافة والصيانة والمرافق والاستجابة لملاحظات الأعضاء، الفرق والأكاديميات والناشئين، الرقابة المالية وترشيد الإنفاق، المقترحات والشكاوى، الأسرة والمرأة والطفل وكبار السن وذوي الهمم وتنمية موارد النادي وبطاقة العضوية الرقمية.', href: '#program' },
+  { title: 'حجوزاتي', detail: 'المحور 03 — التطوير الخدمي والأنشطة المتكاملة — جودة الحياة للأعضاء: تنظيم مواعيد الألعاب الرياضية وحمامات السباحة والكافتيريات مع إثبات العضوية بالبريد الإلكتروني وصورة كارنيه العضوية.', href: '#my-bookings' },
   { title: 'الجولة الانتخابية', detail: 'الحوار المباشر وأولويات الأعضاء وخطة التغيير والتطوير. نلتقي بكم ونسمع منكم ونتعرف على الأسئلة والاحتياجات.', href: '#tour' },
   { title: 'مقترحات للتطوير', detail: 'شارك فكرة أو طلباً مع إحدى اللجان، وتابع الحالة ورد القائمة عبر الموقع أو واتساب.', href: '#suggestions' },
   { title: 'طلبات الأعضاء', detail: 'متابعة حالة الطلبات وردود القائمة بعد مراجعتها.', href: '#requests' },
@@ -32,6 +34,7 @@ const navItems = [
   ['الرئيسية', '#home'],
   ['الرؤية والرسالة', '#vision'],
   ['البرنامج الانتخابي', '#program'],
+  ['حجوزاتي', '#my-bookings'],
   ['الجولات الانتخابية', '#tour'],
   ['مقترحات الأعضاء لتطوير النادي', '#suggestions'],
   ['طلبات الأعضاء', '#requests'],
@@ -184,6 +187,8 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
       </section>
 
       <ProgramSection />
+
+      <MyBookingsSection />
 
       <CommitteesSection />
 
