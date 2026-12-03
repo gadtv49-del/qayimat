@@ -1,49 +1,53 @@
 'use client'
 
-import { useMemo, useState } from 'react'
-import { Database, Phone } from 'lucide-react'
+import { useMemo, useRef, useState } from 'react'
+import { Database, Phone, User } from 'lucide-react'
 
 export type MemberRecord = {
   serial: string
   name: string
   nickname?: string
+  membershipStatus?: string
+  membershipNumber?: string
   sector: string
   committee?: string
   mobiles?: string[]
+  photo?: string
   notes?: string
 }
 
 const SECTORS = [
   'قطاع التليفزيون',
   'قطاع الإذاعة',
-  'قطاع الهندسة الإذاعية',
   'قطاع الإنتاج',
-  'مجلة الإذاعة والتليفزيون',
-  'قطاع الأخبار',
-  'صوت القاهرة',
-  'المعاشات',
   'قطاع الأمن',
-  'القطاع الاقتصادي',
-  'المجلس الأعلى',
-  'القنوات المتخصصة',
-  'القنوات الإقليمية',
-  'رئاسة الاتحاد',
-  'الأمانة العامة',
-  'الشركة المصرية لمدينة الإنتاج الإعلامي',
-  'الهيئة العامة للاستعلامات',
-  'الشركة المصرية لمدينة الإنتاج الإعلامي EMBC',
+  'القطاع الإقتصادى',
+  'قطاع الأمانة العامة',
+  'قطاع الهندسة الإذاعية',
+  'قطاع القنوات الاقليمية',
+  'قطاع القنوات المتخصصة',
+  'قطاع الأخبار',
+  'رئاسة الإتحاد',
+  'صوت القاهرة للصوتيات والمرئيات',
+  'مجلة الاذاعة والتليفزيون',
+  'الشركة المصرية لمدينة الإنتاج الإعلامى EMPC',
+  'الشركة المصرية للقنوات الفضائية CNE',
   'الشركة المصرية للأقمار الصناعية (نايل سات)',
 ] as const
 
 // أضف بيانات الأعضاء هنا في كل قطاع (sector)
+// يمكنك وضع رابط أو مسار الصورة الشخصية في حقل photo مثل: '/members/ahmed-gad.jpg'
 const INITIAL_MEMBERS: MemberRecord[] = [
   {
     serial: '1',
     name: 'احمد محمد جاد احمد',
     nickname: 'احمد جاد',
+    membershipStatus: 'عضو عامل',
+    membershipNumber: '١٧٧٤٤',
     sector: 'قطاع التليفزيون',
     mobiles: ['01005111050', '01029955635', '01157060640'],
-    notes: 'عضوية رقم ١٧١١٤',
+    photo: '',
+    notes: '',
   },
 ]
 
@@ -57,9 +61,57 @@ function normalizeArabic(text: string): string {
     .trim()
 }
 
+function MemberAvatar({ photo, name }: { photo?: string; name: string }) {
+  if (photo && photo.trim()) {
+    return (
+      <img
+        src={photo}
+        alt={name}
+        style={{
+          width: '62px',
+          height: '62px',
+          borderRadius: '14px',
+          objectFit: 'cover',
+          flexShrink: 0,
+          border: '1.5px solid rgba(15, 35, 60, 0.16)',
+        }}
+      />
+    )
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        width: '62px',
+        height: '62px',
+        borderRadius: '14px',
+        flexShrink: 0,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: 'rgba(15, 35, 60, 0.08)',
+        color: '#0f233c',
+        border: '1.5px dashed rgba(15, 35, 60, 0.25)',
+      }}
+    >
+      <User size={26} />
+    </div>
+  )
+}
+
 export default function MembersDatabaseSection() {
   const [activeTab, setActiveTab] = useState<string>(SECTORS[0])
   const [query, setQuery] = useState('')
+  const sectorContentRef = useRef<HTMLDivElement | null>(null)
+
+  function handleSelectSector(sector: string) {
+    setActiveTab(sector)
+    setQuery('')
+    requestAnimationFrame(() => {
+      sectorContentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }
 
   const filteredMembers = useMemo(() => {
     const normalizedQuery = normalizeArabic(query)
@@ -75,6 +127,8 @@ export default function MembersDatabaseSection() {
           member.serial,
           member.name,
           member.nickname ?? '',
+          member.membershipStatus ?? '',
+          member.membershipNumber ?? '',
           member.sector,
           member.committee ?? '',
           ...(member.mobiles ?? []),
@@ -99,7 +153,7 @@ export default function MembersDatabaseSection() {
           </h2>
         </div>
         <p>
-          اختر القطاع لعرض الأعضاء التابعين له والبحث السريع بالاسم أو المسلسل أو رقم الهاتف.
+          اختر القطاع لعرض الأعضاء التابعين له والبحث السريع بالاسم أو رقم الهاتف.
         </p>
       </div>
 
@@ -113,7 +167,7 @@ export default function MembersDatabaseSection() {
               role="tab"
               aria-selected={isActive}
               className={isActive ? 'members-db-tab is-active' : 'members-db-tab'}
-              onClick={() => setActiveTab(sector)}
+              onClick={() => handleSelectSector(sector)}
             >
               {sector}
             </button>
@@ -121,116 +175,142 @@ export default function MembersDatabaseSection() {
         })}
       </div>
 
-      <div className="members-db-toolbar">
-        <div style={{ position: 'relative', flex: 1, minWidth: '240px' }}>
-          <input
-            type="search"
-            className="members-db-search"
-            style={{ width: '100%' }}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={`ابحث في ${activeTab} بالاسم أو المسلسل أو رقم الهاتف...`}
-            aria-label="ابحث في قاعدة بيانات الأعضاء"
-          />
+      <div ref={sectorContentRef} id="sector-view" style={{ scrollMarginTop: '24px' }}>
+        <div className="members-db-toolbar">
+          <div style={{ position: 'relative', flex: 1, minWidth: '240px' }}>
+            <input
+              type="search"
+              className="members-db-search"
+              style={{ width: '100%' }}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={`ابحث في ${activeTab} بالاسم أو رقم الهاتف...`}
+              aria-label="ابحث في قاعدة بيانات الأعضاء"
+            />
+          </div>
+          <div className="members-db-count" aria-live="polite">
+            {activeTab}: <strong>{filteredMembers.length.toLocaleString('ar-EG')}</strong>
+          </div>
         </div>
-        <div className="members-db-count" aria-live="polite">
-          {activeTab}: <strong>{filteredMembers.length.toLocaleString('ar-EG')}</strong>
-        </div>
-      </div>
 
-      {filteredMembers.length === 0 ? (
-        <div className="members-db-empty">
-          <p>لا توجد سجلات مطابقة في «{activeTab}» حالياً.</p>
-          <span>جرّب تعديل كلمة البحث، أو أضف سجلات الأعضاء في قائمة البيانات.</span>
-        </div>
-      ) : (
-        <>
-          <div className="members-db-table-wrap">
-            <table className="members-db-table">
-              <thead>
-                <tr>
-                  <th>م</th>
-                  <th>الاسم</th>
-                  <th>الصفة / اللقب</th>
-                  <th>القطاع</th>
-                  <th>اللجنة / الجهة</th>
-                  <th>أرقام التواصل</th>
-                  <th>ملاحظات</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredMembers.map((member, idx) => (
-                  <tr key={`${member.serial}-${member.name}-${idx}`}>
-                    <td>{member.serial}</td>
-                    <td>
-                      <strong>{member.name}</strong>
-                    </td>
-                    <td>{member.nickname || '—'}</td>
-                    <td>{member.sector}</td>
-                    <td>{member.committee || '—'}</td>
-                    <td>
-                      {member.mobiles && member.mobiles.length > 0 ? (
-                        <div className="members-db-mobiles">
-                          {member.mobiles.map((mobile) => (
-                            <a key={mobile} href={`tel:${mobile}`}>
-                              <Phone size={12} style={{ display: 'inline', verticalAlign: 'middle', marginLeft: '4px' }} />
-                              {mobile}
-                            </a>
-                          ))}
-                        </div>
-                      ) : (
-                        '—'
-                      )}
-                    </td>
-                    <td>{member.notes || '—'}</td>
+        {filteredMembers.length === 0 ? (
+          <div className="members-db-empty">
+            <p>لا توجد سجلات مطابقة في «{activeTab}» حالياً.</p>
+            <span>جرّب تعديل كلمة البحث، أو أضف سجلات الأعضاء في قائمة البيانات.</span>
+          </div>
+        ) : (
+          <>
+            <div className="members-db-table-wrap">
+              <table className="members-db-table">
+                <thead>
+                  <tr>
+                    <th>م</th>
+                    <th>الصورة</th>
+                    <th>الاسم</th>
+                    <th>اسم الشهرة</th>
+                    <th>الصفة</th>
+                    <th>القطاع</th>
+                    <th>رقم العضوية</th>
+                    <th>الهاتف</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {filteredMembers.map((member, idx) => (
+                    <tr key={`${member.serial}-${member.name}-${idx}`}>
+                      <td>{member.serial}</td>
+                      <td>
+                        <MemberAvatar photo={member.photo} name={member.name} />
+                      </td>
+                      <td>
+                        <strong>{member.name}</strong>
+                      </td>
+                      <td>{member.nickname || '—'}</td>
+                      <td>{member.membershipStatus || '—'}</td>
+                      <td>{member.sector}</td>
+                      <td>{member.membershipNumber || '—'}</td>
+                      <td>
+                        {member.mobiles && member.mobiles.length > 0 ? (
+                          <div className="members-db-mobiles">
+                            {member.mobiles.map((mobile) => (
+                              <a key={mobile} href={`tel:${mobile}`}>
+                                <Phone size={12} style={{ display: 'inline', verticalAlign: 'middle', marginLeft: '4px' }} />
+                                {mobile}
+                              </a>
+                            ))}
+                          </div>
+                        ) : (
+                          '—'
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
 
-          <div className="members-db-cards">
-            {filteredMembers.map((member, idx) => (
-              <article className="members-db-card" key={`card-${member.serial}-${member.name}-${idx}`}>
-                <div className="members-db-card-top">
-                  <span className="members-db-serial">#{member.serial}</span>
-                  <span className="members-db-sector-badge">{member.sector}</span>
-                </div>
-                <h3>{member.name}</h3>
-                {member.nickname && <p className="members-db-nickname">{member.nickname}</p>}
-                <dl className="members-db-meta">
-                  {member.committee && (
-                    <div>
-                      <dt>اللجنة / الجهة</dt>
-                      <dd>{member.committee}</dd>
-                    </div>
-                  )}
-                  {member.mobiles && member.mobiles.length > 0 && (
-                    <div>
-                      <dt>الهاتف</dt>
-                      <dd>
-                        <div className="members-db-mobiles">
-                          {member.mobiles.map((mobile) => (
-                            <a key={mobile} href={`tel:${mobile}`}>
-                              {mobile}
-                            </a>
-                          ))}
+            <div className="members-db-cards">
+              {filteredMembers.map((member, idx) => (
+                <article className="members-db-card" key={`card-${member.serial}-${member.name}-${idx}`}>
+                  <div className="members-db-card-top">
+                    <span className="members-db-sector-badge">• {member.sector}</span>
+                    <span className="members-db-serial">#{member.serial}</span>
+                  </div>
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '10px' }}>
+                    <MemberAvatar photo={member.photo} name={member.name} />
+                    <div style={{ minWidth: 0 }}>
+                      {member.membershipStatus && (
+                        <div style={{ fontSize: '0.88rem', fontWeight: 700, opacity: 0.85, marginBottom: '2px' }}>
+                          {member.membershipStatus}
                         </div>
-                      </dd>
+                      )}
+                      <h3 style={{ margin: 0 }}>{member.name}</h3>
+                      {member.nickname && (
+                        <p className="members-db-nickname" style={{ marginTop: '4px', marginBottom: 0 }}>
+                          اسم الشهرة : {member.nickname}
+                        </p>
+                      )}
                     </div>
-                  )}
-                  {member.notes && (
-                    <div>
-                      <dt>ملاحظات</dt>
-                      <dd>{member.notes}</dd>
-                    </div>
-                  )}
-                </dl>
-              </article>
-            ))}
-          </div>
-        </>
-      )}
+                  </div>
+
+                  <dl className="members-db-meta" style={{ marginTop: '14px' }}>
+                    {member.membershipNumber && (
+                      <div>
+                        <dt>رقم العضوية</dt>
+                        <dd>
+                          <strong>{member.membershipNumber}</strong>
+                        </dd>
+                      </div>
+                    )}
+
+                    {member.mobiles && member.mobiles.length > 0 && (
+                      <div>
+                        <dt>الهاتف</dt>
+                        <dd>
+                          <div className="members-db-mobiles">
+                            {member.mobiles.map((mobile) => (
+                              <a key={mobile} href={`tel:${mobile}`}>
+                                • {mobile}
+                              </a>
+                            ))}
+                          </div>
+                        </dd>
+                      </div>
+                    )}
+
+                    {member.notes && (
+                      <div>
+                        <dt>ملاحظات</dt>
+                        <dd>{member.notes}</dd>
+                      </div>
+                    )}
+                  </dl>
+                </article>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
     </section>
   )
 }
