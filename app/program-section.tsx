@@ -3,11 +3,18 @@
 import { useEffect, useState } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, List, RotateCcw } from 'lucide-react'
 import { electionProgram } from './program-data'
+import MyBookingsSection from './my-bookings-section'
 
 function axisFromHash() {
   if (typeof window === 'undefined') return null
-  const match = window.location.hash.match(/^#program-(\d{2})$/)
+  const match = window.location.hash.match(/^#program-(.+)$/)
   return match ? match[1] : null
+}
+
+function isAxisThree(number?: string) {
+  if (!number) return false
+  const normalized = number.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632))
+  return normalized === '03' || normalized === '3'
 }
 
 export function ProgramSection() {
@@ -66,6 +73,7 @@ export function ProgramSection() {
         <div className="program-goal"><span>الهدف</span><p>{selectedAxis.goal}</p></div>
         <div className="program-explanation"><span className="program-explanation-label"><ChevronDown size={17} /> الشرح التفصيلي</span><p>نحوّل هذا المحور إلى خدمة عملية ملموسة ترفع جودة الحياة داخل النادي، وتدعم الأعضاء وأسرهم، وتضمن تطويراً مستداماً وشفافاً.</p><ul>{selectedAxis.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul></div>
         <div className="program-tags" aria-label="كلمات مرتبطة بهذا المحور">{selectedAxis.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+        {isAxisThree(selectedAxis.number) && <MyBookingsSection />}
         <nav className="program-detail-nav" aria-label="التنقل بين محاور البرنامج">
           <button type="button" onClick={() => moveToAxis(electionProgram[(selectedIndex + electionProgram.length - 1) % electionProgram.length].number)}><ArrowRight size={17} /><span>المحور السابق</span></button>
           <button type="button" onClick={returnToList}><RotateCcw size={16} /><span>كل المحاور</span></button>
