@@ -35,8 +35,6 @@ const SECTORS = [
   'الشركة المصرية للأقمار الصناعية (نايل سات)',
 ] as const
 
-// أضف بيانات الأعضاء هنا في كل قطاع (sector)
-// يمكنك وضع رابط أو مسار الصورة الشخصية في حقل photo مثل: '/members/ahmed-gad.jpg'
 const INITIAL_MEMBERS: MemberRecord[] = [
   {
     serial: '1',
@@ -46,7 +44,7 @@ const INITIAL_MEMBERS: MemberRecord[] = [
     membershipNumber: '١٧٧٤٤',
     sector: 'قطاع التليفزيون',
     mobiles: ['01005111050', '01029955635', '01157060640'],
-    photo: '',
+    photo: '/ahmed-gad.jpg',
     notes: '',
   },
 ]
@@ -258,7 +256,7 @@ export default function MembersDatabaseSection() {
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '10px' }}>
                     <MemberAvatar photo={member.photo} name={member.name} />
-                    <div style={{ minWidth: 0 }}>
+                    <div style={{ minWidth: '0' }}>
                       {member.membershipStatus && (
                         <div style={{ fontSize: '0.88rem', fontWeight: 700, opacity: 0.85, marginBottom: '2px' }}>
                           {member.membershipStatus}
