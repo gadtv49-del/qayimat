@@ -705,3 +705,27 @@ button[title*="تعديل"] :is(span, p, small, strong, label, i, svg) {
   stroke: currentColor !important;
   opacity: 1 !important;
 }
+
+/* ضمان وضوح أرقام ونصوص بطاقات الملخص والفلترة في لوحة العضو */
+.candidate-summary button,
+.candidate-summary button strong,
+.candidate-summary button span {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.candidate-summary button strong {
+  color: #142d4b !important;
+  -webkit-text-fill-color: #142d4b !important;
+}
+
+.candidate-summary button span {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+:is(.theme-dark, .dark, [data-theme="dark"]) .candidate-summary button strong,
+:is(.theme-dark, .dark, [data-theme="dark"]) .candidate-summary button span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
