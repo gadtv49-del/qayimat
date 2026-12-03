@@ -48,7 +48,7 @@ const INITIAL_MEMBERS: MemberRecord[] = [
     notes: '',
   },
   {
-    serial: '2',
+    serial: '1',
     name: 'ياسين مصطفى يسن محمد الفقى',
     nickname: 'ياسين الفقي',
     membershipStatus: 'عضو عامل',
@@ -125,12 +125,20 @@ export default function MembersDatabaseSection() {
   const filteredMembers = useMemo(() => {
     const normalizedQuery = normalizeArabic(query)
 
-    return INITIAL_MEMBERS.filter((member) => {
-      const matchesTab = member.sector === activeTab
+    const sectorMembers = INITIAL_MEMBERS.filter((member) => member.sector === activeTab)
 
-      if (!matchesTab) return false
-      if (!normalizedQuery) return true
+    const sortedSectorMembers = [...sectorMembers].sort((a, b) =>
+      normalizeArabic(a.name).localeCompare(normalizeArabic(b.name), 'ar')
+    )
 
+    const numberedSectorMembers = sortedSectorMembers.map((member, index) => ({
+      ...member,
+      serial: String(index + 1),
+    }))
+
+    if (!normalizedQuery) return numberedSectorMembers
+
+    return numberedSectorMembers.filter((member) => {
       const searchableText = normalizeArabic(
         [
           member.serial,
