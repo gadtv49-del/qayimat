@@ -1,8 +1,8 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
-import { ArrowLeft, MessageCircle, Send } from 'lucide-react'
+import { ArrowLeft, Check, MessageCircle, Pencil, Phone, Send, X } from 'lucide-react'
 import { createSubmission } from './actions/submissions'
 import type { CandidateSummary, PublicSubmission, SubmissionKind } from '@/lib/submission-types'
 
@@ -53,6 +53,16 @@ type CandidateContact = {
   phones?: string[];
   email?: string;
 };
+
+type CustomMemberProfile = {
+  fullName: string;
+  title: string;
+  avatarUrl: string;
+  email: string;
+  phones: string[];
+};
+
+const MEMBER_OVERRIDES_KEY = 'qayimat_member_profiles_v1';
 
 const toWhatsappNumber = (rawPhone: string): string => {
   const digits = rawPhone.replace(/\D/g, "");
@@ -114,18 +124,97 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
   const [notice, setNotice] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
+  const [memberOverrides, setMemberOverrides] = useState<Record<string, CustomMemberProfile>>({})
+  const [editingOriginalName, setEditingOriginalName] = useState<string | null>(null)
+  const [editForm, setEditForm] = useState({
+    fullName: '',
+    title: '',
+    avatarUrl: '',
+    email: '',
+    phone: '',
+  })
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(MEMBER_OVERRIDES_KEY)
+      if (saved) {
+        const parsed = JSON.parse(saved)
+        if (parsed && typeof parsed === 'object') {
+          setMemberOverrides(parsed)
+        }
+      }
+    } catch {
+      // تجاهل أخطاء التخزين المحلي
+    }
+  }, [])
+
+  function startEditingMember(originalName: string, currentProfile: CustomMemberProfile) {
+    setEditingOriginalName(originalName)
+    setEditForm({
+      fullName: currentProfile.fullName,
+      title: currentProfile.title,
+      avatarUrl: currentProfile.avatarUrl,
+      email: currentProfile.email,
+      phone: currentProfile.phones.join(', '),
+    })
+  }
+
+  function saveMemberEdit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (!editingOriginalName) return
+    const phonesList = editForm.phone
+      .split(/[,،\n]+/)
+      .map((p) => p.trim())
+      .filter(Boolean)
+
+    const nextOverrides: Record<string, CustomMemberProfile> = {
+      ...memberOverrides,
+      [editingOriginalName]: {
+        fullName: editForm.fullName.trim() || editingOriginalName,
+        title: editForm.title.trim() || 'عضو',
+        avatarUrl: editForm.avatarUrl.trim() || candidateImages[editingOriginalName] || '/ahmed-gad.jpg',
+        email: editForm.email.trim(),
+        phones: phonesList.length > 0 ? phonesList : candidateContacts[editingOriginalName]?.phones ?? [],
+      },
+    }
+    setMemberOverrides(nextOverrides)
+    try {
+      localStorage.setItem(MEMBER_OVERRIDES_KEY, JSON.stringify(nextOverrides))
+    } catch {
+      // تجاهل أخطاء التخزين المحلي
+    }
+    setEditingOriginalName(null)
+  }
+
   const selectedCandidate = candidates.find((candidate) => candidate.userId === candidateUserId)
 
   const rosterCandidates = candidateRoster.map((member) => {
-    const normalizedMemberName = normalizeArabicName(member.fullName)
+    const override = memberOverrides[member.fullName]
+    const displayName = override?.fullName || member.fullName
+    const displayTitle = override?.title || member.title
+    const displayAvatar = override?.avatarUrl || candidateImages[member.fullName] || '/ahmed-gad.jpg'
+    const displayEmail = override?.email ?? candidateContacts[member.fullName]?.email ?? ''
+    const displayPhones = override?.phones ?? candidateContacts[member.fullName]?.phones ?? []
+
+    const normalizedMemberName = normalizeArabicName(displayName)
+    const normalizedOriginalName = normalizeArabicName(member.fullName)
     const account = candidates.find(
-      (candidate) => normalizeArabicName(candidate.fullName) === normalizedMemberName
+      (candidate) =>
+        normalizeArabicName(candidate.fullName) === normalizedMemberName ||
+        normalizeArabicName(candidate.fullName) === normalizedOriginalName
     )
     const memberSubmissions = submissions.filter(
-      (item) => normalizeArabicName(item.candidateName) === normalizedMemberName
+      (item) =>
+        normalizeArabicName(item.candidateName) === normalizedMemberName ||
+        normalizeArabicName(item.candidateName) === normalizedOriginalName
     )
     return {
-      ...member,
+      originalName: member.fullName,
+      fullName: displayName,
+      title: displayTitle,
+      avatarUrl: displayAvatar,
+      email: displayEmail,
+      phones: displayPhones,
       account,
       memberSubmissions,
     }
@@ -253,15 +342,124 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
             <div><span className="kicker">أعضاء قائمة التغيير والتطوير</span><h2>تواصل مع مرشحك</h2></div>
             <p style={{ fontSize: '0.95rem', lineHeight: 1.6 }}>اختر عضواً لتوجيه سؤالك أو مقترحك إليه مباشرة، أو أرسل رسالة عامة للقائمة. تُعرض الإجابات باسم صاحب الحساب وصفته.</p>
           </div>
+
+          {editingOriginalName && (
+            <form
+              onSubmit={saveMemberEdit}
+              style={{
+                padding: 14,
+                borderRadius: 12,
+                border: '1px solid rgba(148, 163, 184, 0.4)',
+                backgroundColor: 'rgba(15, 23, 42, 0.85)',
+                color: '#ffffff',
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                gap: 10,
+                marginBottom: 14,
+              }}
+            >
+              <div style={{ gridColumn: '1 / -1', fontWeight: 800, fontSize: '0.95rem', color: '#f3d078' }}>
+                تعديل بيانات العضو: {editingOriginalName}
+              </div>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: '0.84rem' }}>
+                <span>الاسم</span>
+                <input
+                  type="text"
+                  required
+                  value={editForm.fullName}
+                  onChange={(e) => setEditForm({ ...editForm, fullName: e.target.value })}
+                  style={{ padding: '7px 10px', borderRadius: 6, border: '1px solid #475569', backgroundColor: '#1e293b', color: '#fff' }}
+                />
+              </label>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: '0.84rem' }}>
+                <span>الصفة</span>
+                <input
+                  type="text"
+                  required
+                  value={editForm.title}
+                  onChange={(e) => setEditForm({ ...editForm, title: e.target.value })}
+                  style={{ padding: '7px 10px', borderRadius: 6, border: '1px solid #475569', backgroundColor: '#1e293b', color: '#fff' }}
+                />
+              </label>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: '0.84rem' }}>
+                <span>رابط الصورة الشخصية</span>
+                <input
+                  type="text"
+                  value={editForm.avatarUrl}
+                  onChange={(e) => setEditForm({ ...editForm, avatarUrl: e.target.value })}
+                  style={{ padding: '7px 10px', borderRadius: 6, border: '1px solid #475569', backgroundColor: '#1e293b', color: '#fff' }}
+                />
+              </label>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: '0.84rem' }}>
+                <span>البريد الإلكتروني</span>
+                <input
+                  type="email"
+                  value={editForm.email}
+                  onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
+                  style={{ padding: '7px 10px', borderRadius: 6, border: '1px solid #475569', backgroundColor: '#1e293b', color: '#fff' }}
+                />
+              </label>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: '0.84rem', gridColumn: '1 / -1' }}>
+                <span>أرقام الهاتف / الواتساب (افصل بين أكثر من رقم بفاصلة)</span>
+                <input
+                  type="text"
+                  value={editForm.phone}
+                  onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
+                  style={{ padding: '7px 10px', borderRadius: 6, border: '1px solid #475569', backgroundColor: '#1e293b', color: '#fff' }}
+                />
+              </label>
+              <div style={{ gridColumn: '1 / -1', display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+                <button
+                  type="button"
+                  onClick={() => setEditingOriginalName(null)}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 5,
+                    padding: '7px 12px',
+                    borderRadius: 6,
+                    border: '1px solid #64748b',
+                    backgroundColor: 'transparent',
+                    color: '#e2e8f0',
+                    cursor: 'pointer',
+                    fontWeight: 600,
+                  }}
+                >
+                  <X size={15} />
+                  <span>إلغاء</span>
+                </button>
+                <button
+                  type="submit"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 5,
+                    padding: '7px 14px',
+                    borderRadius: 6,
+                    border: 'none',
+                    backgroundColor: '#16a34a',
+                    color: '#ffffff',
+                    cursor: 'pointer',
+                    fontWeight: 700,
+                  }}
+                >
+                  <Check size={15} />
+                  <span>حفظ التعديل</span>
+                </button>
+              </div>
+            </form>
+          )}
+
           <ol className="candidate-contact-roster">
             {rosterCandidates.map((member, index) => {
               const isSelected =
                 normalizeArabicName(selectedRosterName) === normalizeArabicName(member.fullName) ||
+                normalizeArabicName(selectedRosterName) === normalizeArabicName(member.originalName) ||
                 (Boolean(member.account?.userId) && candidateUserId === member.account?.userId)
 
               return (
                 <li
-                  key={member.fullName}
+                  key={member.originalName}
                   style={{
                     display: 'flex',
                     flexDirection: 'column',
@@ -278,7 +476,7 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
                     }}
                   >
                     <img
-                      src={candidateImages[member.fullName] ?? '/ahmed-gad.jpg'}
+                      src={member.avatarUrl}
                       alt={member.fullName}
                       style={{
                         width: 56,
@@ -327,16 +525,57 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
                       >
                         {member.title}
                       </span>
+                      {member.email && (
+                        <span
+                          style={{
+                            display: 'block',
+                            fontSize: '0.82rem',
+                            opacity: 0.85,
+                            wordBreak: 'break-word',
+                          }}
+                        >
+                          {member.email}
+                        </span>
+                      )}
                     </div>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        startEditingMember(member.originalName, {
+                          fullName: member.fullName,
+                          title: member.title,
+                          avatarUrl: member.avatarUrl,
+                          email: member.email,
+                          phones: member.phones,
+                        })
+                      }
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 4,
+                        padding: '6px 10px',
+                        borderRadius: 8,
+                        border: '1px solid rgba(148, 163, 184, 0.45)',
+                        backgroundColor: 'rgba(30, 41, 59, 0.85)',
+                        color: '#ffffff',
+                        fontSize: '0.78rem',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <Pencil size={13} />
+                      <span>تعديل</span>
+                    </button>
                   </div>
 
-                  {candidateContacts[member.fullName] && (
+                  {member.phones.length > 0 && (
                     <div className="mt-1 flex flex-col gap-2 w-full">
-                      {(candidateContacts[member.fullName].phones ?? []).map((rawPhone, idx) => {
+                      {member.phones.map((rawPhone, idx) => {
                         const cleanPhone = rawPhone.replace(/\s+/g, "");
                         const waNumber = toWhatsappNumber(cleanPhone);
-                        const hasMultiplePhones =
-                          (candidateContacts[member.fullName].phones?.length ?? 0) > 1;
+                        const hasMultiplePhones = member.phones.length > 1;
                         const labelSuffix = hasMultiplePhones ? ` ${idx + 1}` : "";
 
                         return (
@@ -346,20 +585,24 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
                           >
                             <a
                               href={`tel:${cleanPhone}`}
+                              dir="ltr"
                               style={{ color: '#ffffff' }}
-                              className="inline-flex items-center justify-center rounded-lg bg-[#1e3a8a] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 whitespace-nowrap"
+                              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#1e3a8a] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 whitespace-nowrap"
                             >
-                              اتصال{labelSuffix} ({cleanPhone})
+                              <Phone size={13} />
+                              <span>اتصال{labelSuffix}: {cleanPhone}</span>
                             </a>
                             {waNumber && (
                               <a
                                 href={`https://wa.me/${waNumber}`}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                dir="ltr"
                                 style={{ color: '#ffffff' }}
-                                className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 whitespace-nowrap"
+                                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90 whitespace-nowrap"
                               >
-                                واتساب{labelSuffix}
+                                <MessageCircle size={13} />
+                                <span>واتساب{labelSuffix}: +{waNumber}</span>
                               </a>
                             )}
                           </div>
