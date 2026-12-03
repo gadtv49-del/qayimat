@@ -520,11 +520,78 @@ html,body{width:100%;max-width:100%;overflow-x:clip}main{width:100%;max-width:10
 button[aria-label*="تعديل"],
 button[title*="تعديل"] {
   color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
 }
 
 .candidate-contact-roster li button :is(span, p, small, strong, label, i, svg),
 button[aria-label*="تعديل"] :is(span, p, small, strong, label, i, svg),
 button[title*="تعديل"] :is(span, p, small, strong, label, i, svg) {
   color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
   fill: currentColor !important;
+}
+
+/* الخطوة 2: إبراز العناوين، الفواصل الذهبية، وشريط عداد الانتخابات والروابط التفاعلية */
+.section-heading h2,
+.tour-copy h2,
+.contact-banner h2 {
+  position: relative !important;
+  letter-spacing: -0.02em !important;
+}
+
+.section-heading h2::after {
+  content: "" !important;
+  display: block !important;
+  width: 64px !important;
+  height: 3px !important;
+  margin-top: 12px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, var(--gold, #bd9140), var(--gold-light, #e4c577)) !important;
+}
+
+.kicker {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  background: rgba(189, 145, 64, 0.14) !important;
+  border: 1px solid rgba(189, 145, 64, 0.35) !important;
+}
+
+.committee-heading .kicker,
+.tour-copy .kicker,
+.contact-banner .kicker {
+  background: rgba(228, 197, 119, 0.16) !important;
+  border-color: rgba(228, 197, 119, 0.45) !important;
+}
+
+.election-countdown-bar {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 26px rgba(20, 45, 75, 0.18) !important;
+}
+
+.election-box {
+  border-radius: 10px !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18) !important;
+  transition: transform 0.2s ease, border-color 0.2s ease !important;
+}
+
+.election-box:hover {
+  transform: translateY(-2px) !important;
+  border-color: var(--gold-light, #e4c577) !important;
+}
+
+.contact-channels a {
+  border-radius: 10px !important;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
+}
+
+.contact-channels a:hover {
+  transform: translateX(-3px) !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: var(--gold-light, #e4c577) !important;
+}
+
+:is(.theme-dark, .dark) .section-heading h2::after {
+  background: linear-gradient(90deg, var(--gold-light, #e4c577), var(--gold, #bd9140)) !important;
 }
