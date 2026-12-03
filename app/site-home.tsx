@@ -161,7 +161,7 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           <h1>معاً...<br /><span>لنادٍ أقوى</span></h1>
           <p className="hero-slogan">خدمة تليق بالأعضاء...<br />وتطوير يليق بالنادي</p>
           <p className="hero-desc">نؤمن أن النادي القوي يبدأ بعضوٍ شريك، وإدارةٍ تسمع، وخطةٍ تعمل من أجل الجميع.</p>
-          <div className="hero-actions"><a href="#program" className="button button-gold">اكتشف البرنامج <ArrowLeft size={18} /></a><a href="#suggestions" className="text-link">شاركنا فكرتك <ArrowDown size={16} /></a></div>
+          <div className="hero-actions"><a href="#program" className="button button-gold">اكتشف البرنامج <ArrowLeft size={18} /></a><a href="#suggestions" className="text-link">شاركنا فكرتك <ArrowDown size={16} /></a><a href="/candidate/sign-in" className="text-link">دخول أعضاء القائمة <ShieldCheck size={16} /></a></div>
           <div className="hero-stats"><div><strong>١٩</strong><span>لجنة لمشاركة الأعضاء</span></div><i /><div><strong>صوتك</strong><span>يصنع فرقاً</span></div></div>
         </div>
         <div className="hero-art">
