@@ -22,9 +22,12 @@ export function ProgramSection() {
             <em>أولويات الأعضاء أولاً.</em>
           </h2>
         </div>
-        <p>
-          محاور عملية تلامس حياة عضو النادي وأسرته يومياً؛ من جودة الخدمات والرياضة إلى الحوكمة وتنمية الموارد والتحول الرقمي.
-        </p>
+        <div>
+          <span className="kicker">{`${electionProgram.length.toLocaleString('ar-EG')} محوراً`}</span>
+          <p>
+            محاور عملية تلامس حياة عضو النادي وأسرته يومياً؛ من جودة الخدمات والرياضة إلى الحوكمة وتنمية الموارد والتحول الرقمي.
+          </p>
+        </div>
       </div>
 
       <div className="program-list">
@@ -53,12 +56,22 @@ export function ProgramSection() {
 
               {isOpen && (
                 <div className="program-body">
+                  {axis.slogan && <p className="program-slogan">{axis.slogan}</p>}
                   <p className="program-goal">{axis.goal}</p>
                   <ul className="program-bullets">
                     {axis.bullets.map((bullet) => (
                       <li key={bullet}>{bullet}</li>
                     ))}
                   </ul>
+                  {axis.tags.length > 0 && (
+                    <div className="program-tags">
+                      {axis.tags.map((tag) => (
+                        <span key={tag} className="program-tag">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
             </article>
