@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, type FormEvent, type KeyboardEvent } from 'react'
-import { ArrowDown, ArrowLeft, Menu, Moon, Search, ShieldCheck, Sparkles, Sun, X } from 'lucide-react'
+import { ArrowDown, ArrowLeft, Menu, Moon, Search, ShieldCheck, Sparkles, Sun, Zap, X } from 'lucide-react'
 import { electionProgram } from './program-data'
 import { ProgramSection } from './program-section'
 import { MemberFeedback } from './member-feedback'
@@ -41,6 +41,13 @@ const navItems = [
   ['تواصل مع مرشحك', '#candidate-contact'],
   ['تواصل معنا', '#contact'],
 ]
+const quickAccessItems = [
+  ['البرنامج الانتخابي', '#program'],
+  ['مقترحات الأعضاء', '#suggestions'],
+  ['قاعدة بيانات الأعضاء', '#members-database'],
+  ['تواصل مع مرشحك', '#candidate-contact'],
+  ['تواصل معنا', '#contact'],
+] as const
 
 export default function SiteHome({ initialSubmissions, candidates }: { initialSubmissions: PublicSubmission[]; candidates: CandidateSummary[] }) {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -130,6 +137,68 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           flex-shrink: 0 !important;
           opacity: 1 !important;
         }
+        .quick-access-bar {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding: 8px 16px;
+          background-color: #f8fafc;
+          border-bottom: 1px solid rgba(15, 35, 60, 0.12);
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+        .quick-access-bar::-webkit-scrollbar {
+          display: none;
+        }
+        .theme-dark .quick-access-bar {
+          background-color: #132337;
+          border-bottom-color: rgba(243, 208, 120, 0.2);
+        }
+        .quick-access-label {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          flex-shrink: 0;
+          font-size: 0.82rem;
+          font-weight: 800;
+          color: #0f233c;
+          background-color: #f3d078;
+          padding: 4px 11px;
+          border-radius: 999px;
+        }
+        .quick-access-links {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: nowrap;
+        }
+        .quick-access-link {
+          flex-shrink: 0;
+          font-size: 0.84rem;
+          font-weight: 700;
+          text-decoration: none;
+          color: #0f233c;
+          background-color: #ffffff;
+          border: 1px solid rgba(15, 35, 60, 0.18);
+          padding: 5px 12px;
+          border-radius: 999px;
+          white-space: nowrap;
+          transition: all 0.18s ease;
+        }
+        .quick-access-link:hover {
+          background-color: #0f233c;
+          color: #f3d078;
+          border-color: #0f233c;
+        }
+        .theme-dark .quick-access-link {
+          background-color: #1b304b;
+          color: #f8fafc;
+          border-color: rgba(243, 208, 120, 0.28);
+        }
+        .theme-dark .quick-access-link:hover {
+          background-color: #f3d078;
+          color: #0f233c;
+        }
       `}</style>
       <div className="topline">
         <span className="topline-center">قائمة التغيير والتطوير</span>
@@ -146,6 +215,19 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           {navItems.map(([label, href], index) => <a key={href} className={index === 0 ? 'nav-home' : ''} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
         </nav>
       </header>
+      <div className="quick-access-bar" role="navigation" aria-label="وصول سريع">
+        <span className="quick-access-label">
+          <Zap size={14} aria-hidden="true" />
+          وصول سريع
+        </span>
+        <div className="quick-access-links">
+          {quickAccessItems.map(([label, href]) => (
+            <a key={href} href={href} className="quick-access-link">
+              {label}
+            </a>
+          ))}
+        </div>
+      </div>
       <div className="search-ribbon">
         <form className="site-search" role="search" onSubmit={submitSearch}>
           <Search className="search-icon" size={20} aria-hidden="true" />
