@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useRef, useState } from 'react'
-import { CalendarCheck, Compass, Database, FileText, MessageSquare, Phone, User } from 'lucide-react'
+import { Database, Phone, User } from 'lucide-react'
 
 export type MemberRecord = {
   serial: string
@@ -136,13 +136,6 @@ const INITIAL_MEMBERS: MemberRecord[] = [
     notes: '',
   },
 ]
-
-const QUICK_LINKS = [
-  { href: '#program', label: 'البرنامج الانتخابي (المحور 03)', icon: FileText },
-  { href: '#my-bookings', label: 'حجوزاتي التفاعلية', icon: CalendarCheck },
-  { href: '#candidate-contact', label: 'تواصل مع مرشحك', icon: Phone },
-  { href: '#suggestions', label: 'مقترحات الأعضاء لتطوير النادى', icon: MessageSquare },
-] as const
 
 function normalizeArabic(text: string): string {
   return text
@@ -291,45 +284,6 @@ export default function MembersDatabaseSection() {
         .active-status-dot {
           animation: activePulse 1.8s ease-in-out infinite;
         }
-        .members-quick-bar {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 8px;
-          margin-bottom: 18px;
-          padding: 10px 12px;
-          border-radius: 14px;
-          background: rgba(15, 35, 60, 0.04);
-          border: 1px solid rgba(15, 35, 60, 0.1);
-        }
-        .members-quick-label {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          font-size: 0.8rem;
-          font-weight: 700;
-          color: #0f233c;
-          margin-left: 4px;
-        }
-        .members-quick-link {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          padding: 6px 12px;
-          border-radius: 999px;
-          font-size: 0.8rem;
-          font-weight: 600;
-          text-decoration: none;
-          color: #0f233c;
-          background: #ffffff;
-          border: 1px solid rgba(15, 35, 60, 0.14);
-          transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-        }
-        .members-quick-link:hover {
-          transform: translateY(-1px);
-          border-color: #8b1e2b;
-          background: #fff8f8;
-        }
       `}</style>
 
       <div className="section-heading">
@@ -346,19 +300,6 @@ export default function MembersDatabaseSection() {
           اختر القطاع لعرض الأعضاء التابعين له والبحث السريع بالاسم أو رقم الهاتف.
         </p>
       </div>
-
-      <nav className="members-quick-bar" aria-label="وصول سريع للأقسام التنظيمية">
-        <span className="members-quick-label">
-          <Compass size={14} />
-          وصول سريع:
-        </span>
-        {QUICK_LINKS.map(({ href, label, icon: Icon }) => (
-          <a key={href} href={href} className="members-quick-link">
-            <Icon size={13} />
-            {label}
-          </a>
-        ))}
-      </nav>
 
       <div className="members-db-tabs" role="tablist" aria-label="تبويبات القطاعات">
         {SECTORS.map((sector) => {
