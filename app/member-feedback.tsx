@@ -228,7 +228,7 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
   function handleSelectCandidate(memberFullName: string, accountUserId?: string) {
     setSelectedRosterName(memberFullName)
     setCandidateUserId(accountUserId ?? '')
-    const formElement = document.getElementById('suggestion-form-anchor')
+    const formElement = document.getElementById('suggestions')
     if (formElement) {
       formElement.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
@@ -237,7 +237,7 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
   function handleSelectGeneral() {
     setSelectedRosterName('')
     setCandidateUserId('')
-    const formElement = document.getElementById('suggestion-form-anchor')
+    const formElement = document.getElementById('suggestions')
     if (formElement) {
       formElement.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
@@ -292,7 +292,7 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
 
   return (
     <>
-      <section className="section suggestions-section" id="suggestions">
+      <section className="section suggestions-section">
         <style>{`
           .theme-dark #suggestions p,
           .dark #suggestions p,
@@ -337,7 +337,7 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
           }
         `}</style>
 
-        <div className="candidate-contact-block" id="candidate-contact">
+        <div className="candidate-contact-block" id="candidate-contact" style={{ scrollMarginTop: '24px' }}>
           <div className="candidate-contact-heading">
             <div><span className="kicker">أعضاء قائمة التغيير والتطوير</span><h2>تواصل مع مرشحك</h2></div>
             <p style={{ fontSize: '0.95rem', lineHeight: 1.6 }}>اختر عضواً لتوجيه سؤالك أو مقترحك إليه مباشرة، أو أرسل رسالة عامة للقائمة. تُعرض الإجابات باسم صاحب الحساب وصفته.</p>
@@ -611,7 +611,6 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
                     </div>
                   )}
 
-                  {/* قسم الأسئلة والتفاعل الخاص بكل عضو */}
                   <div
                     style={{
                       marginTop: 4,
@@ -718,11 +717,13 @@ export function MemberFeedback({ committees, initialSubmissions, candidates }: M
           </button>
           {candidates.length === 0 && <p className="candidate-roster-note">يجري تفعيل حسابات المرشحين من لوحة منسق القائمة. بعد إضافة البريد والصفة وواتساب لكل عضو وتفعيل حسابه، سيظهر خيار توجيه الرسالة إليه هنا.</p>}
         </div>
-        <div className="section-heading" id="suggestion-form-anchor">
+
+        <div className="section-heading" id="suggestions" style={{ scrollMarginTop: '24px' }}>
           <div><span className="kicker">مساحة مفتوحة للأفكار</span><h2>مقترحاتكم هي<br /><em>بداية التطوير.</em></h2></div>
           <p style={{ fontSize: '0.95rem', lineHeight: 1.65 }}>مرحباً بأعضاء النادي. شاركونا مقترح تطوير أو طلب عضو، وستتابع القائمة حالته وترد عليه. بيانات تواصلك لا تظهر في القائمة العامة.</p>
         </div>
-        <div className="suggestion-layout">
+
+        <div className="suggestion-layout" id="suggestion-form-anchor">
           <form className="suggestion-form" onSubmit={submit}>
             <fieldset className="submission-kind">
               <legend>نوع المشاركة</legend>
