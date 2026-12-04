@@ -5,6 +5,7 @@ import { ArrowDown, ArrowLeft, Menu, Moon, Search, ShieldCheck, Sparkles, Sun, Z
 import { electionProgram } from './program-data'
 import { ProgramSection } from './program-section'
 import { MemberFeedback } from './member-feedback'
+import { CandidateContactSection } from './candidate-contact-section'
 import { CommitteesSection } from './committees-section'
 import ElectionCountdown from './ElectionCountdown'
 import MembersDatabaseSection from './members-database'
@@ -19,10 +20,10 @@ const searchIndex = [
   { title: 'بطاقة العضوية الرقمية', detail: 'مقترح بالبرنامج الانتخابي: تحويل كارنيه النادي البلاستيكي إلى كارنيه رقمي موثق على الموبايل يظهر به صورة العضو ورقم عضويته وحالة الاشتراك (سارية / عضو عامل) بشكل بارز لتسهيل الدخول وتلقي الخدمات ومواكبة التحول الرقمي.', href: '#program' },
   { title: 'البرنامج الانتخابي', detail: 'الخدمات اليومية والرياضة والحوكمة وصوت العضو والأسرة والتطوير. النظافة والصيانة والمرافق والاستجابة لملاحظات الأعضاء، الفرق والأكاديميات والناشئين، الرقابة المالية وترشيد الإنفاق، المقترحات والشكاوى، الأسرة والمرأة والطفل وكبار السن وذوي الهمم وتنمية موارد النادي وبطاقة العضوية الرقمية.', href: '#program' },
   { title: 'الجولة الانتخابية', detail: 'الحوار المباشر وأولويات الأعضاء وخطة التغيير والتطوير. نلتقي بكم ونسمع منكم ونتعرف على الأسئلة والاحتياجات.', href: '#tour' },
+  { title: 'تواصل مع مرشحك', detail: 'تعرّف على أعضاء القائمة التسعة ووجّه سؤالك أو مقترحك إلى مرشح بعينه أو إلى القائمة عموماً.', href: '#candidate-contact' },
   { title: 'مقترحات للتطوير', detail: 'شارك فكرة أو طلباً مع إحدى اللجان، وتابع الحالة ورد القائمة عبر الموقع أو واتساب.', href: '#suggestions' },
   { title: 'طلبات الأعضاء', detail: 'متابعة حالة الطلبات وردود القائمة بعد مراجعتها.', href: '#requests' },
   { title: 'قاعدة بيانات أعضاء', detail: 'قاعدة بيانات أعضاء النادي وقطاعات الهيئة الوطنية للإعلام بدءاً من قطاع التليفزيون.', href: '#members-database' },
-  { title: 'تواصل مع مرشحك', detail: 'تعرّف على أعضاء القائمة التسعة ووجّه سؤالك أو مقترحك إلى مرشح بعينه أو إلى القائمة عموماً.', href: '#candidate-contact' },
   { title: 'تواصل معنا', detail: 'التواصل مع قائمة التغيير والتطوير وصوتك مهم ومشاركتك تصنع الفرق.', href: '#contact' },
   ...committees.map((title) => ({ title, detail: 'لجان مشاركة الأعضاء', href: '#committees' })),
   ...electionProgram.map((axis) => ({ title: `${axis.number} · ${axis.title}`, detail: `${axis.summary}. ${axis.goal} ${axis.bullets.join(' ')}`, href: `#program-${axis.number}` })),
@@ -33,19 +34,19 @@ const navItems = [
   ['الرؤية والرسالة', '#vision'],
   ['البرنامج الانتخابي', '#program'],
   ['الجولات الانتخابية', '#tour'],
+  ['تواصل مع مرشحك', '#candidate-contact'],
   ['مقترحات الأعضاء لتطوير النادي', '#suggestions'],
   ['طلبات الأعضاء', '#requests'],
   ['لجان الأعضاء', '#committees'],
   ['قاعدة بيانات أعضاء', '#members-database'],
   ['لوحة القائمة للمراجعة والرد', '/candidate/sign-in'],
-  ['تواصل مع مرشحك', '#candidate-contact'],
   ['تواصل معنا', '#contact'],
 ]
 const quickAccessItems = [
   ['البرنامج الانتخابي', '#program'],
+  ['تواصل مع مرشحك', '#candidate-contact'],
   ['مقترحات الأعضاء', '#suggestions'],
   ['قاعدة بيانات الأعضاء', '#members-database'],
-  ['تواصل مع مرشحك', '#candidate-contact'],
   ['تواصل معنا', '#contact'],
 ] as const
 
@@ -276,7 +277,10 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
         <div className="tour-copy"><span className="kicker">على أرض النادي</span><h2>نلتقي بكم،<br /><em>ونسمع منكم.</em></h2><p>الجولة الانتخابية فرصة للحوار المباشر، والتعرف على أولويات الأعضاء، والإجابة عن أسئلتكم حول خطة التغيير والتطوير.</p><a className="button button-light" href="#contact">تواصل معنا <ArrowLeft size={17} /></a></div>
       </section>
 
+      <CandidateContactSection candidates={candidates} initialSubmissions={initialSubmissions} />
+
       <MemberFeedback committees={committees} initialSubmissions={initialSubmissions} candidates={candidates} />
+
       <footer className="site-footer"><a href="#home" className="footer-brand"><img src={logoUrl} alt="شعار قائمة التغيير والتطوير" /><span>قائمة التغيير والتطوير<small>نادي الإعلاميين الرياضي · ٦ أكتوبر</small></span></a><p>خدمة تليق بالأعضاء... وتطوير يليق بالنادي</p><a href="#home" className="back-top">العودة للأعلى ↑</a></footer>
     </main>
   )
