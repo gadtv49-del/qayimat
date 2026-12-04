@@ -31,6 +31,7 @@ const searchIndex = [
 const normalizeSearchText = (value: string) => value.toLocaleLowerCase('ar').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').trim()
 const navItems = [
   ['الرئيسية', '#home'],
+  ['وصول سريع', '#quick-access'],
   ['الرؤية والرسالة', '#vision'],
   ['البرنامج الانتخابي', '#program'],
   ['الجولات الانتخابية', '#tour'],
@@ -147,6 +148,7 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           border-bottom: 1px solid rgba(15, 35, 60, 0.12);
           overflow-x: auto;
           scrollbar-width: none;
+          scroll-margin-top: 24px;
         }
         .quick-access-bar::-webkit-scrollbar {
           display: none;
@@ -216,7 +218,7 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           {navItems.map(([label, href], index) => <a key={href} className={index === 0 ? 'nav-home' : ''} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
         </nav>
       </header>
-      <div className="quick-access-bar" role="navigation" aria-label="وصول سريع">
+      <div className="quick-access-bar" id="quick-access" role="navigation" aria-label="وصول سريع">
         <span className="quick-access-label">
           <Zap size={14} aria-hidden="true" />
           وصول سريع
