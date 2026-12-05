@@ -15,6 +15,43 @@ import type { CandidateSummary, PublicSubmission } from '@/lib/submission-types'
 
 const logoUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG-20261113-WA0094-cI1T7SN28xna7B1I8xYzM2KAmUm1Rx.jpg'
 const groupUrl = '/group-new.png'
+
+const extraAxisTopics: Record<string, string[]> = {
+  'التكنولوجيا والذكاء الاصطناعي والأمن السيبراني': [
+    'منصة إلكترونية موحدة للنادي فيها: عضويات رقمية، حجز الملاعب والقاعات أونلاين، بوابة دفع إلكتروني',
+    'نظام أمن سيبراني لحماية بيانات الأعضاء وقواعد البيانات',
+    'تطبيق موبايل للنادي يسهل كل الخدمات دي',
+  ],
+  'الشباب والتدريب الإعلامي والمهني': [
+    'منصة تدريب إلكتروني (e-learning) للشباب على المهارات الإعلامية',
+    'جدولة ورش العمل والتدريبات عبر الموقع',
+  ],
+  'الأسرة والطفل والمرأة': [
+    'نظام حجز لأنشطة الأطفال والأسرة (مسابح، ألعاب، فعاليات)',
+    'إشعارات مخصصة للأمهات/الأسر بمواعيد الأنشطة',
+  ],
+  'رعاية كبار السن وذوي الهمم': [
+    'واجهة سهلة الاستخدام (accessibility) للمسنين وذوي الهمم على الموقع',
+    'خدمة حجز بمساعدة هاتفية/واتساب لمن لا يستخدمون التطبيق',
+  ],
+  'الاستدامة الثقافية والبيئة': [
+    'أرشيف رقمي للفعاليات الثقافية والمبادرات البيئية (معرض صور/فيديو)',
+  ],
+  'الشراكات والتسويق والاستدامة المالية': [
+    'بوابة للشراكات (عرض عروض الرعاة والشركاء)',
+    'نظام تسويق رقمي (سوشيال ميديا متكامل مع الموقع)',
+  ],
+  'آليات المتابعة والقياس': [
+    'لوحة تحكم (dashboard) لقياس أداء الأنشطة ورضا الأعضاء (استبيانات إلكترونية)',
+    'تقارير شفافة دورية تُنشر على الموقع',
+  ],
+}
+
+const getExtraTopicsForAxis = (axisTitle: string) => {
+  const matchedKey = Object.keys(extraAxisTopics).find((key) => axisTitle.includes(key))
+  return matchedKey ? extraAxisTopics[matchedKey] : []
+}
+
 const searchIndex = [
   { title: 'الرئيسية', detail: 'قائمة التغيير والتطوير — معاً... لنادٍ أقوى', href: '#home' },
   { title: 'الرؤية والرسالة', detail: 'نادٍ أقوى بكل أعضائه. بيئة متطورة وآمنة، تجربة تليق بالأعضاء، فرص المشاركة والإنجاز لكل الأجيال. نعمل بروح الفريق ونضع احتياجات الأعضاء في المقدمة.', href: '#vision' },
@@ -28,7 +65,14 @@ const searchIndex = [
   { title: 'قاعدة بيانات أعضاء', detail: 'قاعدة بيانات أعضاء النادي وقطاعات الهيئة الوطنية للإعلام بدءاً من قطاع التليفزيون.', href: '#members-database' },
   { title: 'تواصل معنا', detail: 'التواصل مع قائمة التغيير والتطوير وصوتك مهم ومشاركتك تصنع الفرق.', href: '#contact' },
   ...committees.map((title) => ({ title, detail: 'لجان مشاركة الأعضاء', href: '#committees' })),
-  ...electionProgram.map((axis) => ({ title: `${axis.number} · ${axis.title}`, detail: `${axis.summary}. ${axis.goal} ${axis.bullets.join(' ')}`, href: `#program-${axis.number}` })),
+  ...electionProgram.map((axis) => {
+    const extraTopics = getExtraTopicsForAxis(axis.title)
+    return {
+      title: `${axis.number} · ${axis.title}`,
+      detail: `${axis.summary}. ${axis.goal} ${axis.bullets.join(' ')} ${extraTopics.join(' ')}`.trim(),
+      href: `#program-${axis.number}`,
+    }
+  }),
 ]
 const normalizeSearchText = (value: string) => value.toLocaleLowerCase('ar').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').trim()
 const navItems = [
