@@ -16,14 +16,27 @@ export function ProgramSection() {
   const selectedAxis = selectedIndex >= 0 ? electionProgram[selectedIndex] : null
 
   function handleSelectAxis(number: string) {
-    setSelectedNumber((current) => (current === number ? null : number))
+    const nextNumber = selectedNumber === number ? null : number
+    setSelectedNumber(nextNumber)
+
+    if (nextNumber) {
+      requestAnimationFrame(() => {
+        const target = document.getElementById(`program-detail-${nextNumber}`)
+        target?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      })
+    }
   }
 
   function handleStepAxis(step: -1 | 1) {
     if (selectedIndex < 0) return
     const nextIndex = selectedIndex + step
     if (nextIndex >= 0 && nextIndex < electionProgram.length) {
-      setSelectedNumber(electionProgram[nextIndex].number)
+      const nextNumber = electionProgram[nextIndex].number
+      setSelectedNumber(nextNumber)
+      requestAnimationFrame(() => {
+        const target = document.getElementById(`program-detail-${nextNumber}`)
+        target?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      })
     }
   }
 
