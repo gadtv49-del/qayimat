@@ -51,7 +51,7 @@ html,body{width:100%;max-width:100%;overflow-x:clip}main{width:100%;max-width:10
   [class*="pill"],
   [class*="alert"],
   [class*="banner"]
-) :is(span, p, small, strong, label, i, svg) {
+) :is(span, p, small, strong, label, i) {
   color: #000000 !important;
   font-weight: 700 !important;
   opacity: 1 !important;
@@ -789,11 +789,32 @@ button[title*="تعديل"] :is(span, p, small, strong, label, i, svg) {
 
 /* توضيح نص وأيقونة زر إرسال الرسالة فوق الخلفية الداكنة */
 button[type="submit"],
-button[type="submit"] :is(span, p, small, strong, label, i, svg),
+button[type="submit"] :is(span, p, small, strong, label, i),
 button.submit-button,
-button.submit-button :is(span, p, small, strong, label, i, svg) {
+button.submit-button :is(span, p, small, strong, label, i) {
   color: #ffffff !important;
-  fill: currentColor !important;
   opacity: 1 !important;
   font-weight: 800 !important;
+}
+
+button[type="submit"] svg,
+button.submit-button svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  opacity: 1 !important;
+}
+
+/* حماية عدسة البحث وأيقونة البحث من القاعدة العامة للأزرار */
+.site-search > button,
+.site-search > button :is(span, svg, path, circle, line) {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.search-icon,
+.search-icon :is(path, circle, line) {
+  color: var(--gold, #bd9140) !important;
+  stroke: var(--gold, #bd9140) !important;
+  opacity: 1 !important;
 }
