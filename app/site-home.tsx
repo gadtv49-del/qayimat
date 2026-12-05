@@ -21,7 +21,7 @@ interface BeforeInstallPromptEvent extends Event {
 const logoUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG-20261113-WA0094-cI1T7SN28xna7B1I8xYzM2KAmUm1Rx.jpg'
 const groupUrl = '/group-new.png'
 const TELEGRAM_BOT_URL = 'https://t.me/ahmed_gad_alerts_bot'
-const TELEGRAM_BOT_TOKEN = '9261434783:AAFgxQnkAYOE38AzyPftFZsb5IzqkC2NFbI'
+const TELEGRAM_BOT_TOKEN = '9261434783:AAFGwKthUKuZTxtre-QNN7Fz4aHMh31-aKA'
 const TELEGRAM_GROUP_CHAT_ID = '-5543863788'
 
 async function notifyTelegramGroupOnVisit() {
