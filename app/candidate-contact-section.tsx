@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { MessageCircle, Phone, Send, Users } from 'lucide-react'
+import { Mail, MessageCircle, Phone, Send, Users } from 'lucide-react'
 import type { CandidateSummary, PublicSubmission } from '@/lib/submission-types'
 
 type LegacyCandidate = {
@@ -124,10 +124,13 @@ export function CandidateContactSection({
     const dynamicImage =
       (matched as { image?: string; avatar?: string } | undefined)?.image ??
       (matched as { image?: string; avatar?: string } | undefined)?.avatar
+    const dynamicEmail =
+      (matched as { email?: string } | undefined)?.email?.trim() || legacy.email
 
     return {
       ...legacy,
       id: matched?.id ?? matched?.userId ?? legacy.id,
+      email: dynamicEmail,
       image: legacy.image ?? dynamicImage,
     }
   })
@@ -206,7 +209,10 @@ export function CandidateContactSection({
             تواصل مع <em>مرشحك</em>
           </h2>
         </div>
-        <p>اختر عضواً لتوجيه سؤالك أو مقترحك إليه مباشرة، أو أرسل رسالة عامة للقائمة. تُعرض الإجابات باسم صاحب الحساب وصفته.</p>
+        <p>
+          اختر عضواً لتوجيه سؤالك أو مقترحك إليه مباشرة، أو أرسل رسالة عامة للقائمة. تُعرض الإجابات باسم صاحب
+          الحساب وصفته.
+        </p>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -280,13 +286,30 @@ export function CandidateContactSection({
                 </div>
               </div>
 
-              {candidate.email && (
-                <div style={{ fontSize: '0.9rem', color: '#334155', direction: 'ltr', textAlign: 'left' }}>
-                  {candidate.email}
-                </div>
-              )}
-
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {candidate.email && (
+                  <a
+                    href={`mailto:${candidate.email}`}
+                    aria-label={`مراسلة ${candidate.name} عبر البريد الإلكتروني ${candidate.email}`}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 8,
+                      backgroundColor: '#860f1b',
+                      color: '#ffffff',
+                      padding: '9px 14px',
+                      borderRadius: 999,
+                      fontWeight: 700,
+                      fontSize: '0.9rem',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    <Mail size={15} color="#ffffff" />
+                    <span dir="ltr">{candidate.email}</span>
+                  </a>
+                )}
+
                 {candidate.phones.map((phone, idx) => {
                   const wa = normalizePhoneForWhatsApp(phone)
                   const multi = candidate.phones.length > 1
@@ -311,7 +334,7 @@ export function CandidateContactSection({
                           textDecoration: 'none',
                         }}
                       >
-                        <Phone size={15} />
+                        <Phone size={15} color="#ffffff" />
                         <span dir="ltr">{callLabel}</span>
                       </a>
                       <a
@@ -332,7 +355,7 @@ export function CandidateContactSection({
                           textDecoration: 'none',
                         }}
                       >
-                        <MessageCircle size={15} />
+                        <MessageCircle size={15} color="#ffffff" />
                         <span dir="ltr">{waLabel}</span>
                       </a>
                     </div>
