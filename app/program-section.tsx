@@ -129,7 +129,7 @@ export function ProgramSection() {
           <div className="program-explanation">
             <div className="program-explanation-label">
               <Sparkles size={16} />
-              <span>أبرز التحركات والخطوات التنفيذية</span>
+              <span>الشرح</span>
             </div>
             <ul>
               {selectedAxis.bullets.map((bullet) => (
