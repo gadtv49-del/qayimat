@@ -331,17 +331,17 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           font-weight: 800;
           text-decoration: none;
           color: #ffffff;
-          background-color: #0f233c;
-          border: 1px solid rgba(243, 208, 120, 0.45);
+          background-color: #229ED9;
+          border: 1px solid #1b8ac7;
           padding: 5px 13px;
           border-radius: 999px;
           white-space: nowrap;
           transition: all 0.18s ease;
         }
         .telegram-bot-btn:hover {
-          background-color: #f3d078;
-          color: #0f233c;
-          border-color: #f3d078;
+          background-color: #1b8ac7;
+          color: #ffffff;
+          border-color: #1573a8;
         }
         .pwa-install-btn {
           display: inline-flex;
