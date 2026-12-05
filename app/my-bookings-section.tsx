@@ -8,14 +8,24 @@ import {
   Coffee,
   CreditCard,
   Mail,
+  MessageCircle,
+  Phone,
   ShieldCheck,
   Sparkles,
   Trophy,
   Upload,
+  UserCheck,
   Waves,
 } from 'lucide-react'
 
 type FacilityCategory = 'الكل' | 'الألعاب الرياضية' | 'حمامات السباحة' | 'الكافتيريات'
+
+type TimeSlot = {
+  id: string
+  label: string
+  status: 'متاح' | 'مشغول'
+  note?: string
+}
 
 type FacilityItem = {
   id: string
@@ -24,6 +34,14 @@ type FacilityItem = {
   subtitle: string
   schedule: string
   status: 'مؤكد' | 'متاح للحجز' | 'قيد المراجعة'
+  slots: TimeSlot[]
+}
+
+const BOOKING_MANAGER = {
+  name: 'مسؤول منظومة الحجوزات',
+  role: 'متابعة وتنسيق حجوزات الأعضاء والمواعيد',
+  phone: '01000000000',
+  whatsapp: '201000000000',
 }
 
 const FACILITIES: FacilityItem[] = [
@@ -34,6 +52,14 @@ const FACILITIES: FacilityItem[] = [
     subtitle: 'تنظيم فترات التدريب والمباريات الودية للأعضاء وأسرهم بأولوية واضحة.',
     schedule: 'يومياً: 08:00 ص – 11:30 م',
     status: 'متاح للحجز',
+    slots: [
+      { id: 's1', label: '08:00 ص – 10:00 ص', status: 'متاح' },
+      { id: 's2', label: '10:00 ص – 12:00 م', status: 'مشغول', note: 'أكاديمية الناشئين' },
+      { id: 's3', label: '04:00 م – 06:00 م', status: 'متاح' },
+      { id: 's4', label: '06:00 م – 08:00 م', status: 'مشغول', note: 'مباريات مجدولة' },
+      { id: 's5', label: '08:00 م – 10:00 م', status: 'متاح' },
+      { id: 's6', label: '10:00 م – 11:30 م', status: 'متاح' },
+    ],
   },
   {
     id: 'sports-hall',
@@ -42,6 +68,13 @@ const FACILITIES: FacilityItem[] = [
     subtitle: 'جدولة المواعيد الأسبوعية للفرق والأكاديميات لتقليل التزاحم والانتظار.',
     schedule: 'يومياً: 09:00 ص – 10:30 م',
     status: 'مؤكد',
+    slots: [
+      { id: 's1', label: '09:00 ص – 11:30 ص', status: 'متاح' },
+      { id: 's2', label: '12:00 م – 03:00 م', status: 'متاح' },
+      { id: 's3', label: '03:00 م – 06:00 م', status: 'مشغول', note: 'تدريب الفرق' },
+      { id: 's4', label: '06:00 م – 08:30 م', status: 'مشغول', note: 'الأكاديمية الرياضية' },
+      { id: 's5', label: '08:30 م – 10:30 م', status: 'متاح' },
+    ],
   },
   {
     id: 'olympic-pool',
@@ -50,6 +83,13 @@ const FACILITIES: FacilityItem[] = [
     subtitle: 'تقسيم فترات السباحة الحرة والتمارين المنظمة حسب الفئات العمرية.',
     schedule: 'فترات صباحية ومسائية منظمة',
     status: 'مؤكد',
+    slots: [
+      { id: 's1', label: '08:00 ص – 10:00 ص', status: 'متاح', note: 'سباحة حرة' },
+      { id: 's2', label: '10:00 ص – 12:00 م', status: 'مشغول', note: 'تدريب السباحة' },
+      { id: 's3', label: '01:00 م – 04:00 م', status: 'متاح' },
+      { id: 's4', label: '04:00 م – 07:00 م', status: 'مشغول', note: 'فترة ذروة وتدريب' },
+      { id: 's5', label: '07:00 م – 10:00 م', status: 'متاح' },
+    ],
   },
   {
     id: 'kids-pool',
@@ -58,6 +98,12 @@ const FACILITIES: FacilityItem[] = [
     subtitle: 'مواعيد مخصصة للأسر والأطفال بإشراف ومتابعة واضحة للحجوزات.',
     schedule: 'يومياً: 10:00 ص – 08:00 م',
     status: 'متاح للحجز',
+    slots: [
+      { id: 's1', label: '10:00 ص – 12:30 م', status: 'متاح' },
+      { id: 's2', label: '12:30 م – 03:00 م', status: 'مشغول', note: 'صيانة وتعقيم دوري' },
+      { id: 's3', label: '03:00 م – 05:30 م', status: 'متاح' },
+      { id: 's4', label: '05:30 م – 08:00 م', status: 'مشغول', note: 'مكتمل العدد' },
+    ],
   },
   {
     id: 'main-cafe',
@@ -66,6 +112,12 @@ const FACILITIES: FacilityItem[] = [
     subtitle: 'تنسيق الجلسات العائلية واللقاءات والفعاليات الصغيرة للأعضاء.',
     schedule: 'يومياً: 07:30 ص – 12:00 ص',
     status: 'متاح للحجز',
+    slots: [
+      { id: 's1', label: '07:30 ص – 11:00 ص', status: 'متاح', note: 'إفطار عائلي' },
+      { id: 's2', label: '11:00 ص – 03:00 م', status: 'متاح' },
+      { id: 's3', label: '05:00 م – 08:30 م', status: 'مشغول', note: 'حجوزات مسائية مرتفعة' },
+      { id: 's4', label: '08:30 م – 12:00 ص', status: 'متاح' },
+    ],
   },
   {
     id: 'pool-lounge',
@@ -74,6 +126,12 @@ const FACILITIES: FacilityItem[] = [
     subtitle: 'تقديم خدمات خفيفة ومريحة للأسرة والضيوف في أوقات الذروة.',
     schedule: 'يومياً: 09:00 ص – 11:00 م',
     status: 'قيد المراجعة',
+    slots: [
+      { id: 's1', label: '09:00 ص – 01:00 م', status: 'متاح' },
+      { id: 's2', label: '01:00 م – 05:00 م', status: 'متاح' },
+      { id: 's3', label: '05:00 م – 09:00 م', status: 'مشغول', note: 'أوقات الذروة' },
+      { id: 's4', label: '09:00 م – 11:00 م', status: 'متاح' },
+    ],
   },
 ]
 
@@ -92,12 +150,36 @@ export default function MyBookingsSection() {
   const [cardFileName, setCardFileName] = useState('')
   const [cardPreviewUrl, setCardPreviewUrl] = useState<string | null>(null)
   const [selectedFacilityId, setSelectedFacilityId] = useState<string>(FACILITIES[0].id)
+  const [selectedSlotId, setSelectedSlotId] = useState<string>(FACILITIES[0].slots[0].id)
   const [submittedNote, setSubmittedNote] = useState<string | null>(null)
 
   const visibleFacilities = useMemo(() => {
     if (selectedCategory === 'الكل') return FACILITIES
     return FACILITIES.filter((item) => item.category === selectedCategory)
   }, [selectedCategory])
+
+  const activeFacility = useMemo(
+    () => FACILITIES.find((f) => f.id === selectedFacilityId) ?? FACILITIES[0],
+    [selectedFacilityId]
+  )
+
+  const availableCount = useMemo(
+    () => activeFacility.slots.filter((slot) => slot.status === 'متاح').length,
+    [activeFacility]
+  )
+
+  const busyCount = useMemo(
+    () => activeFacility.slots.filter((slot) => slot.status === 'مشغول').length,
+    [activeFacility]
+  )
+
+  function handleSelectFacility(facility: FacilityItem) {
+    setSelectedFacilityId(facility.id)
+    const firstAvailable = facility.slots.find((slot) => slot.status === 'متاح') ?? facility.slots[0]
+    if (firstAvailable) {
+      setSelectedSlotId(firstAvailable.id)
+    }
+  }
 
   function handleCardUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
@@ -114,9 +196,10 @@ export default function MyBookingsSection() {
 
   function handleSubmitRequest(e: React.FormEvent) {
     e.preventDefault()
-    const chosen = FACILITIES.find((f) => f.id === selectedFacilityId) ?? FACILITIES[0]
+    const chosenSlot = activeFacility.slots.find((s) => s.id === selectedSlotId)
+    const slotText = chosenSlot ? `${chosenSlot.label} (${chosenSlot.status})` : activeFacility.schedule
     setSubmittedNote(
-      `تم تسجيل طلب المعاينة التجريبي لـ «${chosen.title}» بالبريد (${email || 'غير محدد'}) ورقم العضوية (${membershipNo || 'غير محدد'})${
+      `تم تسجيل طلب المعاينة التجريبي لـ «${activeFacility.title}» في الفترة «${slotText}» بالبريد (${email || 'غير محدد'}) ورقم العضوية (${membershipNo || 'غير محدد'})${
         cardFileName ? ` مع إرفاق صورة الكارنيه (${cardFileName})` : ''
       }.`
     )
@@ -143,7 +226,7 @@ export default function MyBookingsSection() {
           justifyContent: 'space-between',
           alignItems: 'flex-end',
           gap: '16px',
-          marginBottom: '22px',
+          marginBottom: '20px',
         }}
       >
         <div>
@@ -168,8 +251,8 @@ export default function MyBookingsSection() {
           <h2 id="my-bookings-heading" style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800 }}>
             منظومة <span style={{ color: '#f3d27a' }}>«حجوزاتي»</span> التفاعلية للأعضاء
           </h2>
-          <p style={{ margin: '8px 0 0', color: 'rgba(255,255,255,0.84)', maxWidth: '700px', lineHeight: 1.65 }}>
-            رؤية عملية وتجريبية تجمع مواعيد الألعاب الرياضية وحمامات السباحة والكافتيريات في واجهة واحدة، مع إثبات العضوية بالبريد الإلكتروني وصورة كارنيه العضوية لتقليل التكدس وتنظيم المواعيد.
+          <p style={{ margin: '8px 0 0', color: 'rgba(255,255,255,0.84)', maxWidth: '720px', lineHeight: 1.65 }}>
+            رؤية عملية وتجريبية تجمع مواعيد الألعاب الرياضية وحمامات السباحة والكافتيريات في واجهة واحدة، مع توضيح الأوقات المتاحة والمشغولة وإثبات العضوية بالبريد الإلكتروني وصورة كارنيه العضوية.
           </p>
         </div>
 
@@ -187,6 +270,92 @@ export default function MyBookingsSection() {
         >
           <CalendarCheck size={16} color="#f3d27a" />
           <span>مقترح تطويري ضمن البرنامج الانتخابي</span>
+        </div>
+      </div>
+
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '12px',
+          padding: '14px 16px',
+          borderRadius: '16px',
+          backgroundColor: 'rgba(255, 255, 255, 0.08)',
+          border: '1px solid rgba(243, 210, 122, 0.3)',
+          marginBottom: '20px',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div
+            style={{
+              width: '38px',
+              height: '38px',
+              borderRadius: '12px',
+              backgroundColor: 'rgba(243, 210, 122, 0.18)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#f3d27a',
+            }}
+          >
+            <UserCheck size={20} />
+          </div>
+          <div>
+            <div style={{ fontSize: '0.75rem', color: '#f3d27a', fontWeight: 700 }}>المسؤول عن الحجوزات</div>
+            <div style={{ fontSize: '0.98rem', fontWeight: 800 }}>
+              {BOOKING_MANAGER.name}{' '}
+              <span style={{ fontSize: '0.78rem', fontWeight: 500, color: 'rgba(255,255,255,0.75)' }}>
+                — {BOOKING_MANAGER.role}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+          <a
+            href={`tel:${BOOKING_MANAGER.phone}`}
+            dir="ltr"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '7px',
+              padding: '8px 14px',
+              borderRadius: '12px',
+              backgroundColor: 'rgba(255, 255, 255, 0.12)',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              color: '#ffffff',
+              textDecoration: 'none',
+              fontSize: '0.84rem',
+              fontWeight: 700,
+            }}
+          >
+            <Phone size={15} color="#f3d27a" />
+            <span>{BOOKING_MANAGER.phone}</span>
+          </a>
+
+          <a
+            href={`https://wa.me/${BOOKING_MANAGER.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '7px',
+              padding: '8px 14px',
+              borderRadius: '12px',
+              backgroundColor: '#16a34a',
+              color: '#ffffff',
+              textDecoration: 'none',
+              fontSize: '0.84rem',
+              fontWeight: 700,
+            }}
+          >
+            <MessageCircle size={15} />
+            <span dir="ltr">+{BOOKING_MANAGER.whatsapp}</span>
+            <span>واتساب</span>
+          </a>
         </div>
       </div>
 
@@ -218,18 +387,21 @@ export default function MyBookingsSection() {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))',
           gap: '14px',
-          marginBottom: '26px',
+          marginBottom: '22px',
         }}
       >
         {visibleFacilities.map((item) => {
           const Icon = getCategoryIcon(item.category)
           const isSelected = selectedFacilityId === item.id
+          const itemAvailable = item.slots.filter((s) => s.status === 'متاح').length
+          const itemBusy = item.slots.filter((s) => s.status === 'مشغول').length
+
           return (
             <div
               key={item.id}
-              onClick={() => setSelectedFacilityId(item.id)}
+              onClick={() => handleSelectFacility(item)}
               style={{
                 cursor: 'pointer',
                 padding: '16px',
@@ -283,18 +455,141 @@ export default function MyBookingsSection() {
                   paddingTop: '10px',
                   borderTop: '1px solid rgba(255,255,255,0.12)',
                   display: 'flex',
+                  flexWrap: 'wrap',
+                  justifyContent: 'space-between',
                   alignItems: 'center',
                   gap: '6px',
                   fontSize: '0.78rem',
-                  color: 'rgba(255,255,255,0.75)',
+                  color: 'rgba(255,255,255,0.82)',
                 }}
               >
-                <Clock size={13} color="#f3d27a" />
-                <span>{item.schedule}</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                  <Clock size={13} color="#f3d27a" />
+                  {item.schedule}
+                </span>
+                <span style={{ fontWeight: 700 }}>
+                  <strong style={{ color: '#86efac' }}>{itemAvailable} متاح</strong> ·{' '}
+                  <strong style={{ color: '#fca5a5' }}>{itemBusy} مشغول</strong>
+                </span>
               </div>
             </div>
           )
         })}
+      </div>
+
+      <div
+        style={{
+          padding: '18px',
+          borderRadius: '18px',
+          backgroundColor: 'rgba(10, 22, 38, 0.55)',
+          border: '1px solid rgba(243, 210, 122, 0.28)',
+          marginBottom: '22px',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '10px',
+            marginBottom: '14px',
+          }}
+        >
+          <div>
+            <span style={{ fontSize: '0.76rem', color: '#f3d27a', fontWeight: 700 }}>جدول الفترات اليومية</span>
+            <h3 style={{ margin: '2px 0 0', fontSize: '1.05rem', fontWeight: 800 }}>
+              الأوقات المتاحة والمشغولة — {activeFacility.title}
+            </h3>
+          </div>
+          <div style={{ display: 'flex', gap: '8px', fontSize: '0.78rem', fontWeight: 700 }}>
+            <span
+              style={{
+                padding: '4px 10px',
+                borderRadius: '999px',
+                backgroundColor: 'rgba(22, 163, 74, 0.2)',
+                color: '#86efac',
+                border: '1px solid rgba(134, 239, 172, 0.35)',
+              }}
+            >
+              متاح: {availableCount}
+            </span>
+            <span
+              style={{
+                padding: '4px 10px',
+                borderRadius: '999px',
+                backgroundColor: 'rgba(220, 38, 38, 0.2)',
+                color: '#fca5a5',
+                border: '1px solid rgba(252, 165, 165, 0.35)',
+              }}
+            >
+              مشغول: {busyCount}
+            </span>
+          </div>
+        </div>
+
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+            gap: '10px',
+          }}
+        >
+          {activeFacility.slots.map((slot) => {
+            const isBusy = slot.status === 'مشغول'
+            const isChosen = selectedSlotId === slot.id
+
+            return (
+              <button
+                key={slot.id}
+                type="button"
+                disabled={isBusy}
+                onClick={() => !isBusy && setSelectedSlotId(slot.id)}
+                style={{
+                  textAlign: 'right',
+                  padding: '12px',
+                  borderRadius: '14px',
+                  border: isChosen && !isBusy
+                    ? '1.5px solid #f3d27a'
+                    : isBusy
+                      ? '1px solid rgba(252, 165, 165, 0.25)'
+                      : '1px solid rgba(134, 239, 172, 0.3)',
+                  backgroundColor: isBusy
+                    ? 'rgba(127, 29, 29, 0.24)'
+                    : isChosen
+                      ? 'rgba(243, 210, 122, 0.18)'
+                      : 'rgba(20, 83, 45, 0.24)',
+                  color: '#ffffff',
+                  cursor: isBusy ? 'not-allowed' : 'pointer',
+                  opacity: isBusy ? 0.85 : 1,
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
+                  <span style={{ fontSize: '0.84rem', fontWeight: 700 }}>{slot.label}</span>
+                  <span
+                    style={{
+                      padding: '2px 8px',
+                      borderRadius: '999px',
+                      fontSize: '0.7rem',
+                      fontWeight: 800,
+                      backgroundColor: isBusy ? 'rgba(239, 68, 68, 0.28)' : 'rgba(34, 197, 94, 0.28)',
+                      color: isBusy ? '#fecaca' : '#bbf7d0',
+                    }}
+                  >
+                    {slot.status}
+                  </span>
+                </div>
+                <div style={{ marginTop: '6px', fontSize: '0.75rem', color: 'rgba(255,255,255,0.78)' }}>
+                  {isBusy
+                    ? slot.note || 'الفترة مشغولة حالياً'
+                    : isChosen
+                      ? 'محددة للمعاينة التجريبية'
+                      : slot.note || 'اضغط لتحديد هذه الفترة المتاحة'}
+                </div>
+              </button>
+            )
+          })}
+        </div>
       </div>
 
       <form
