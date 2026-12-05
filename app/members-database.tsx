@@ -505,7 +505,7 @@ export default function MembersDatabaseSection() {
               alignItems: 'center',
             }}
           >
-            <X size={15} />
+            <X size={15} color="#ffffff" />
           </button>
         </div>
 
@@ -591,7 +591,6 @@ export default function MembersDatabaseSection() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '12px' }}>
           <button
             type="button"
-            onClick={() => handleCopyDigitalCard(member)}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -605,6 +604,7 @@ export default function MembersDatabaseSection() {
               fontWeight: 700,
               cursor: 'pointer',
             }}
+            onClick={() => handleCopyDigitalCard(member)}
           >
             {isCopied ? <Check size={14} color="#ffffff" /> : <Copy size={14} color="#ffffff" />}
             <span style={{ color: '#ffffff' }}>{isCopied ? 'تم النسخ' : 'نسخ بيانات البطاقة'}</span>
@@ -612,7 +612,6 @@ export default function MembersDatabaseSection() {
 
           <button
             type="button"
-            onClick={() => window.print()}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -626,6 +625,7 @@ export default function MembersDatabaseSection() {
               fontWeight: 700,
               cursor: 'pointer',
             }}
+            onClick={() => window.print()}
           >
             <Printer size={14} color="#ffffff" />
             <span style={{ color: '#ffffff' }}>طباعة البطاقة</span>
@@ -633,7 +633,6 @@ export default function MembersDatabaseSection() {
 
           <button
             type="button"
-            onClick={() => setScanOpenKey(isScanOpen ? null : key)}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -647,6 +646,7 @@ export default function MembersDatabaseSection() {
               fontWeight: 700,
               cursor: 'pointer',
             }}
+            onClick={() => setScanOpenKey(isScanOpen ? null : key)}
           >
             <ScanLine size={14} color="#ffffff" />
             <span style={{ color: '#ffffff' }}>{isScanOpen ? 'إخفاء بيانات المسح' : 'معاينة بيانات QR والأسرة'}</span>
@@ -830,12 +830,12 @@ export default function MembersDatabaseSection() {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          padding: 7px 13px;
+          padding: 8px 15px;
           border-radius: 999px;
           border: 1.5px solid #d4ae52;
           background-color: #0f233c;
           color: #ffffff !important;
-          font-size: 0.8rem;
+          font-size: 0.82rem;
           font-weight: 700;
           cursor: pointer;
           transition: all 0.18s ease;
@@ -846,13 +846,8 @@ export default function MembersDatabaseSection() {
           stroke: #ffffff !important;
         }
         .digital-card-trigger-btn:hover {
-          background-color: #f3d078;
-          color: #0f233c !important;
-        }
-        .digital-card-trigger-btn:hover span,
-        .digital-card-trigger-btn:hover svg {
-          color: #0f233c !important;
-          stroke: #0f233c !important;
+          background-color: #1c3d66;
+          color: #ffffff !important;
         }
       `}</style>
 
@@ -964,10 +959,11 @@ export default function MembersDatabaseSection() {
                           <button
                             type="button"
                             className="digital-card-trigger-btn"
+                            style={{ color: '#ffffff' }}
                             onClick={() => setOpenCardKey(isOpen ? null : key)}
                           >
-                            <IdCard size={14} aria-hidden="true" />
-                            <span>{isOpen ? 'إغلاق البطاقة' : 'بطاقة العضوية الرقمية'}</span>
+                            <IdCard size={14} color="#ffffff" aria-hidden="true" />
+                            <span style={{ color: '#ffffff' }}>{isOpen ? 'إغلاق البطاقة' : 'بطاقة العضوية الرقمية'}</span>
                           </button>
                         </td>
                       </tr>
@@ -1055,10 +1051,11 @@ export default function MembersDatabaseSection() {
                       <button
                         type="button"
                         className="digital-card-trigger-btn"
+                        style={{ color: '#ffffff' }}
                         onClick={() => setOpenCardKey(isOpen ? null : key)}
                       >
-                        <IdCard size={14} aria-hidden="true" />
-                        <span>{isOpen ? 'إغلاق البطاقة الرقمية' : 'بطاقة العضوية الرقمية'}</span>
+                        <IdCard size={14} color="#ffffff" aria-hidden="true" />
+                        <span style={{ color: '#ffffff' }}>{isOpen ? 'إغلاق البطاقة الرقمية' : 'بطاقة العضوية الرقمية'}</span>
                       </button>
                     </div>
 
