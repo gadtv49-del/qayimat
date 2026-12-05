@@ -233,32 +233,42 @@ export function CandidateContactSection({
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, justifyContent: 'space-between' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  {candidate.image && (
-                    <img
-                      src={candidate.image}
-                      alt={candidate.name}
-                      style={{
-                        width: 56,
-                        height: 56,
-                        borderRadius: '50%',
-                        objectFit: 'cover',
-                        flexShrink: 0,
-                      }}
-                    />
-                  )}
-                  <span
+                  <div
                     style={{
-                      backgroundColor: '#0f2942',
-                      color: '#ffffff',
-                      fontWeight: 800,
-                      fontSize: '0.85rem',
-                      padding: '6px 10px',
-                      borderRadius: 6,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      gap: 6,
                       flexShrink: 0,
                     }}
                   >
-                    {candidate.number}
-                  </span>
+                    {candidate.image && (
+                      <img
+                        src={candidate.image}
+                        alt={candidate.name}
+                        style={{
+                          width: 56,
+                          height: 56,
+                          borderRadius: '50%',
+                          objectFit: 'cover',
+                          flexShrink: 0,
+                        }}
+                      />
+                    )}
+                    <span
+                      style={{
+                        backgroundColor: '#0f2942',
+                        color: '#ffffff',
+                        fontWeight: 800,
+                        fontSize: '0.82rem',
+                        padding: '3px 9px',
+                        borderRadius: 6,
+                        lineHeight: 1.2,
+                      }}
+                    >
+                      {candidate.number}
+                    </span>
+                  </div>
                   <div>
                     <h3 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 800, color: '#0f172a' }}>
                       {candidate.name}
