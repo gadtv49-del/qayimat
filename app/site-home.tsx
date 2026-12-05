@@ -1,7 +1,7 @@
 'use client'
 
-import { useState, type FormEvent, type KeyboardEvent } from 'react'
-import { ArrowDown, ArrowLeft, Menu, Moon, Search, ShieldCheck, Sparkles, Sun, Zap, X } from 'lucide-react'
+import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react'
+import { ArrowDown, ArrowLeft, Download, Menu, Moon, Search, ShieldCheck, Sparkles, Sun, Zap, X } from 'lucide-react'
 import { electionProgram } from './program-data'
 import { ProgramSection } from './program-section'
 import { MemberFeedback } from './member-feedback'
@@ -12,6 +12,11 @@ import MembersDatabaseSection from './members-database'
 import MyBookingsSection from './my-bookings-section'
 import { committees } from '@/lib/committees'
 import type { CandidateSummary, PublicSubmission } from '@/lib/submission-types'
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>
+}
 
 const logoUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG-20261113-WA0094-cI1T7SN28xna7B1I8xYzM2KAmUm1Rx.jpg'
 const groupUrl = '/group-new.png'
@@ -103,6 +108,73 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
   const [darkMode, setDarkMode] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null)
+  const [isInstalled, setIsInstalled] = useState(false)
+  const [installNotice, setInstallNotice] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch((error) => {
+        console.error('Service worker registration failed:', error)
+      })
+    }
+
+    const checkStandalone = () => {
+      const standaloneMatch = window.matchMedia('(display-mode: standalone)').matches
+      const iosStandalone = Boolean((window.navigator as Navigator & { standalone?: boolean }).standalone)
+      if (standaloneMatch || iosStandalone) {
+        setIsInstalled(true)
+        setDeferredPrompt(null)
+      }
+    }
+
+    checkStandalone()
+
+    const handleBeforeInstallPrompt = (event: Event) => {
+      event.preventDefault()
+      setDeferredPrompt(event as BeforeInstallPromptEvent)
+    }
+
+    const handleAppInstalled = () => {
+      setIsInstalled(true)
+      setDeferredPrompt(null)
+      setInstallNotice('تم تثبيت التطبيق بنجاح على جهازك.')
+    }
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+    window.addEventListener('appinstalled', handleAppInstalled)
+
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
+      window.removeEventListener('appinstalled', handleAppInstalled)
+    }
+  }, [])
+
+  async function handleInstallClick() {
+    if (isInstalled) {
+      setInstallNotice('التطبيق مثبت بالفعل على جهازك.')
+      return
+    }
+
+    if (deferredPrompt) {
+      await deferredPrompt.prompt()
+      const choice = await deferredPrompt.userChoice
+      if (choice.outcome === 'accepted') {
+        setInstallNotice('جاري تثبيت التطبيق على جهازك...')
+      }
+      setDeferredPrompt(null)
+      return
+    }
+
+    const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent)
+    if (isIos) {
+      setInstallNotice('لتثبيت التطبيق على آيفون: اضغط زر المشاركة (Share) في المتصفح ثم اختر "إضافة إلى الشاشة الرئيسية" (Add to Home Screen).')
+    } else {
+      setInstallNotice('لتثبيت التطبيق: افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".')
+    }
+  }
 
   const searchResults = searchQuery.trim()
     ? searchIndex.filter((item) => normalizeSearchText(`${item.title} ${item.detail}`).includes(normalizeSearchText(searchQuery)))
@@ -249,6 +321,50 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           background-color: #f3d078;
           color: #0f233c;
         }
+        .pwa-install-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          flex-shrink: 0;
+          font-size: 0.84rem;
+          font-weight: 800;
+          color: #0f233c;
+          background-color: #f3d078;
+          border: 1px solid rgba(15, 35, 60, 0.22);
+          padding: 5px 13px;
+          border-radius: 999px;
+          white-space: nowrap;
+          cursor: pointer;
+          transition: all 0.18s ease;
+        }
+        .pwa-install-btn:hover {
+          background-color: #0f233c;
+          color: #f3d078;
+          border-color: #0f233c;
+        }
+        .pwa-install-notice {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          padding: 10px 16px;
+          background-color: #0f233c;
+          color: #ffffff;
+          border-bottom: 1px solid rgba(243, 208, 120, 0.35);
+          font-size: 0.88rem;
+          line-height: 1.5;
+        }
+        .pwa-install-notice button {
+          flex-shrink: 0;
+          background: transparent;
+          color: #f3d078;
+          border: 1px solid rgba(243, 208, 120, 0.5);
+          border-radius: 999px;
+          padding: 3px 10px;
+          font-size: 0.8rem;
+          font-weight: 700;
+          cursor: pointer;
+        }
       `}</style>
       <div className="topline">
         <span className="topline-center">قائمة التغيير والتطوير</span>
@@ -276,8 +392,18 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
               {label}
             </a>
           ))}
+          <button type="button" onClick={handleInstallClick} className="pwa-install-btn" aria-label="تثبيت التطبيق">
+            <Download size={14} aria-hidden="true" />
+            <span>{isInstalled ? 'التطبيق مثبت' : 'تثبيت التطبيق'}</span>
+          </button>
         </div>
       </div>
+      {installNotice && (
+        <div className="pwa-install-notice" role="status" aria-live="polite">
+          <span>{installNotice}</span>
+          <button type="button" onClick={() => setInstallNotice(null)}>إغلاق</button>
+        </div>
+      )}
       <div className="search-ribbon">
         <form className="site-search" role="search" onSubmit={submitSearch}>
           <Search className="search-icon" size={20} aria-hidden="true" />
