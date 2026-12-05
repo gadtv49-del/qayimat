@@ -199,6 +199,25 @@ export function CandidateContactSection({
 
   return (
     <section className="section" id="candidate-contact" aria-labelledby="candidate-contact-heading">
+      <style>{`
+        #candidate-contact .send-message-btn,
+        #candidate-contact .send-message-btn *,
+        #candidate-contact .send-message-btn span,
+        #candidate-contact .send-message-btn svg {
+          color: #ffffff !important;
+          -webkit-text-fill-color: #ffffff !important;
+          opacity: 1 !important;
+        }
+        #candidate-contact .member-email-pill,
+        #candidate-contact .member-email-pill *,
+        #candidate-contact .member-email-pill span,
+        #candidate-contact .member-email-pill svg {
+          color: #ffffff !important;
+          -webkit-text-fill-color: #ffffff !important;
+          opacity: 1 !important;
+        }
+      `}</style>
+
       <div className="section-heading">
         <div>
           <span className="kicker">
@@ -290,6 +309,7 @@ export function CandidateContactSection({
                 {candidate.email && (
                   <a
                     href={`mailto:${candidate.email}`}
+                    className="member-email-pill"
                     aria-label={`مراسلة ${candidate.name} عبر البريد الإلكتروني ${candidate.email}`}
                     style={{
                       display: 'inline-flex',
@@ -523,27 +543,41 @@ export function CandidateContactSection({
 
         <button
           type="submit"
-          className="btn btn-primary"
+          className="btn btn-primary send-message-btn"
           disabled={submitting}
           style={{
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: 8,
+            gap: 10,
             width: '100%',
+            minHeight: 50,
             backgroundColor: '#0f2942',
             color: '#ffffff',
-            border: 'none',
+            WebkitTextFillColor: '#ffffff',
+            border: '2px solid #bd9140',
             borderRadius: 12,
-            padding: '12px 16px',
-            fontWeight: 800,
-            fontSize: '0.96rem',
+            padding: '13px 18px',
+            fontWeight: 900,
+            fontSize: '1.05rem',
+            letterSpacing: '0.01em',
             cursor: submitting ? 'not-allowed' : 'pointer',
-            opacity: submitting ? 0.7 : 1,
+            opacity: submitting ? 0.75 : 1,
+            boxShadow: '0 8px 20px rgba(15, 41, 66, 0.24)',
           }}
         >
-          <Send size={16} color="#ffffff" />
-          <span>{submitting ? 'جاري الإرسال...' : 'إرسال الرسالة'}</span>
+          <Send size={18} color="#ffffff" style={{ color: '#ffffff', flexShrink: 0 }} />
+          <span
+            style={{
+              color: '#ffffff',
+              WebkitTextFillColor: '#ffffff',
+              fontWeight: 900,
+              fontSize: '1.05rem',
+              opacity: 1,
+            }}
+          >
+            {submitting ? 'جاري الإرسال...' : 'إرسال الرسالة'}
+          </span>
         </button>
       </form>
     </section>
