@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, type FormEvent, type KeyboardEvent } from 'react'
-import { ArrowDown, ArrowLeft, Menu, Moon, Search, ShieldCheck, Sparkles, Sun, Zap, X } from 'lucide-react'
+import { ArrowDown, ArrowLeft, Check, Copy, IdCard, Menu, Moon, Printer, QrCode, Search, ShieldCheck, Sparkles, Sun, Zap, X } from 'lucide-react'
 import { electionProgram } from './program-data'
 import { ProgramSection } from './program-section'
 import { MemberFeedback } from './member-feedback'
@@ -15,6 +15,165 @@ import type { CandidateSummary, PublicSubmission } from '@/lib/submission-types'
 
 const logoUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG-20261113-WA0094-cI1T7SN28xna7B1I8xYzM2KAmUm1Rx.jpg'
 const groupUrl = '/group-new.png'
+
+type DigitalMemberCard = {
+  id: string
+  memberNumber: string
+  name: string
+  role: string
+  sector: string
+  status: string
+  image: string
+}
+
+const slateMembers: DigitalMemberCard[] = [
+  {
+    id: 'ahmed-gad',
+    memberNumber: 'MSC-2026-001',
+    name: 'أحمد جاد',
+    role: 'عضو قائمة التغيير والتطوير',
+    sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
+    status: 'عضوية سارية · عضو عامل',
+    image: '/ahmed-gad.jpg',
+  },
+  {
+    id: 'ahmed-heba',
+    memberNumber: 'MSC-2026-002',
+    name: 'أحمد هبة',
+    role: 'عضو قائمة التغيير والتطوير',
+    sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
+    status: 'عضوية سارية · عضو عامل',
+    image: '/ahmed-heba.jpg',
+  },
+  {
+    id: 'hossam-samir',
+    memberNumber: 'MSC-2026-003',
+    name: 'حسام سمير',
+    role: 'عضو قائمة التغيير والتطوير',
+    sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
+    status: 'عضوية سارية · عضو عامل',
+    image: '/hossam-samir.jpg',
+  },
+  {
+    id: 'hassan-bahy',
+    memberNumber: 'MSC-2026-004',
+    name: 'حسن بهي',
+    role: 'عضو قائمة التغيير والتطوير',
+    sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
+    status: 'عضوية سارية · عضو عامل',
+    image: '/hassan-bahy.jpg',
+  },
+  {
+    id: 'mohamed-elhoby',
+    memberNumber: 'MSC-2026-005',
+    name: 'محمد الحبشي',
+    role: 'عضو قائمة التغيير والتطوير',
+    sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
+    status: 'عضوية سارية · عضو عامل',
+    image: '/mohamed-elhoby.jpg',
+  },
+  {
+    id: 'mohamed-farouk',
+    memberNumber: 'MSC-2026-006',
+    name: 'محمد فاروق',
+    role: 'عضو قائمة التغيير والتطوير',
+    sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
+    status: 'عضوية سارية · عضو عامل',
+    image: '/mohamed-farouk.jpg',
+  },
+  {
+    id: 'mohamed-tarek',
+    memberNumber: 'MSC-2026-007',
+    name: 'محمد طارق',
+    role: 'عضو قائمة التغيير والتطوير',
+    sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
+    status: 'عضوية سارية · عضو عامل',
+    image: '/mohamed-tarek.jpg',
+  },
+  {
+    id: 'sayed-diab',
+    memberNumber: 'MSC-2026-008',
+    name: 'سيد دياب',
+    role: 'عضو قائمة التغيير والتطوير',
+    sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
+    status: 'عضوية سارية · عضو عامل',
+    image: '/sayed-diab.jpg',
+  },
+  {
+    id: 'yassin-elfeky',
+    memberNumber: 'MSC-2026-009',
+    name: 'ياسين الفقي',
+    role: 'عضو قائمة التغيير والتطوير',
+    sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
+    status: 'عضوية سارية · عضو عامل',
+    image: '/yassin-elfeky.jpg',
+  },
+]
+
+function buildQrMatrix(seed: string, size = 15): boolean[][] {
+  let hash = 2166136261
+  for (let i = 0; i < seed.length; i += 1) {
+    hash ^= seed.charCodeAt(i)
+    hash = Math.imul(hash, 16777619)
+  }
+
+  const matrix: boolean[][] = Array.from({ length: size }, () => Array(size).fill(false))
+
+  const placeFinder = (top: number, left: number) => {
+    for (let r = -1; r <= 7; r += 1) {
+      for (let c = -1; c <= 7; c += 1) {
+        const rr = top + r
+        const cc = left + c
+        if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue
+        const onOuter = r === 0 || r === 6 || c === 0 || c === 6
+        const onInner = r >= 2 && r <= 4 && c >= 2 && c <= 4
+        const isBorder = r === -1 || r === 7 || c === -1 || c === 7
+        matrix[rr][cc] = !isBorder && (onOuter || onInner)
+      }
+    }
+  }
+
+  placeFinder(0, 0)
+  placeFinder(0, size - 7)
+  placeFinder(size - 7, 0)
+
+  let state = hash >>> 0
+  for (let r = 0; r < size; r += 1) {
+    for (let c = 0; c < size; c += 1) {
+      const inTopLeft = r < 8 && c < 8
+      const inTopRight = r < 8 && c >= size - 8
+      const inBottomLeft = r >= size - 8 && c < 8
+      if (inTopLeft || inTopRight || inBottomLeft) continue
+      state = (Math.imul(1664525, state) + 1013904223) >>> 0
+      matrix[r][c] = ((state >>> 24) & 1) === 1
+    }
+  }
+
+  return matrix
+}
+
+function MemberQrCode({ payload, label }: { payload: string; label: string }) {
+  const size = 15
+  const matrix = buildQrMatrix(payload, size)
+
+  return (
+    <svg
+      viewBox={`0 0 ${size} ${size}`}
+      width="124"
+      height="124"
+      role="img"
+      aria-label={`رمز QR لبطاقة ${label}`}
+      className="digital-id-qr-svg"
+    >
+      <rect width={size} height={size} fill="#ffffff" />
+      {matrix.map((row, rIdx) =>
+        row.map((cell, cIdx) =>
+          cell ? <rect key={`${rIdx}-${cIdx}`} x={cIdx} y={rIdx} width={1} height={1} fill="#0f233c" /> : null,
+        ),
+      )}
+    </svg>
+  )
+}
 
 const extraAxisTopics: Record<string, string[]> = {
   'التكنولوجيا والذكاء الاصطناعي والأمن السيبراني': [
@@ -55,7 +214,7 @@ const getExtraTopicsForAxis = (axisTitle: string) => {
 const searchIndex = [
   { title: 'الرئيسية', detail: 'قائمة التغيير والتطوير — معاً... لنادٍ أقوى', href: '#home' },
   { title: 'الرؤية والرسالة', detail: 'نادٍ أقوى بكل أعضائه. بيئة متطورة وآمنة، تجربة تليق بالأعضاء، فرص المشاركة والإنجاز لكل الأجيال. نعمل بروح الفريق ونضع احتياجات الأعضاء في المقدمة.', href: '#vision' },
-  { title: 'بطاقة العضوية الرقمية', detail: 'مقترح بالبرنامج الانتخابي: تحويل كارنيه النادي البلاستيكي إلى كارنيه رقمي موثق على الموبايل يظهر به صورة العضو ورقم عضويته وحالة الاشتراك (سارية / عضو عامل) بشكل بارز لتسهيل الدخول وتلقي الخدمات ومواكبة التحول الرقمي.', href: '#program' },
+  { title: 'بطاقة العضوية الرقمية', detail: 'بطاقة عضوية رقمية تفاعلية (QR Code) لأعضاء قائمة التغيير والتطوير الـ 9 بنادي الإعلاميين الرياضي (٦ أكتوبر).', href: '#digital-id' },
   { title: 'البرنامج الانتخابي', detail: 'الخدمات اليومية والرياضة والحوكمة وصوت العضو والأسرة والتطوير. النظافة والصيانة والمرافق والاستجابة لملاحظات الأعضاء، الفرق والأكاديميات والناشئين، الرقابة المالية وترشيد الإنفاق، المقترحات والشكاوى، الأسرة والمرأة والطفل وكبار السن وذوي الهمم وتنمية موارد النادي وبطاقة العضوية الرقمية.', href: '#program' },
   { title: 'منظومة حجوزاتي', detail: 'منظومة حجوزاتي التفاعلية للأعضاء: مواعيد الألعاب الرياضية وحمامات السباحة والكافتيريات مع إثبات العضوية بالبريد الإلكتروني وصورة كارنيه العضوية.', href: '#my-bookings' },
   { title: 'الجولة الانتخابية', detail: 'الحوار المباشر وأولويات الأعضاء وخطة التغيير والتطوير. نلتقي بكم ونسمع منكم ونتعرف على الأسئلة والاحتياجات.', href: '#tour' },
@@ -79,6 +238,7 @@ const navItems = [
   ['الرئيسية', '#home'],
   ['وصول سريع', '#quick-access'],
   ['الرؤية والرسالة', '#vision'],
+  ['بطاقة العضوية الرقمية', '#digital-id'],
   ['البرنامج الانتخابي', '#program'],
   ['منظومة حجوزاتي', '#my-bookings'],
   ['الجولات الانتخابية', '#tour'],
@@ -91,6 +251,7 @@ const navItems = [
   ['تواصل معنا', '#contact'],
 ]
 const quickAccessItems = [
+  ['بطاقة العضوية الرقمية', '#digital-id'],
   ['البرنامج الانتخابي', '#program'],
   ['منظومة حجوزاتي', '#my-bookings'],
   ['تواصل مع مرشحك', '#candidate-contact'],
@@ -104,6 +265,20 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
   const [darkMode, setDarkMode] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
+  const [selectedMemberId, setSelectedMemberId] = useState<string>(slateMembers[0].id)
+  const [copiedCard, setCopiedCard] = useState(false)
+
+  const activeMember = slateMembers.find((m) => m.id === selectedMemberId) ?? slateMembers[0]
+  const qrPayload = `QAYIMAT|${activeMember.memberNumber}|${activeMember.name}|MSC-6OCT`
+
+  function handleCopyCardInfo() {
+    const text = `بطاقة عضوية رقمية — قائمة التغيير والتطوير\nالاسم: ${activeMember.name}\nرقم العضوية: ${activeMember.memberNumber}\nالحالة: ${activeMember.status}\nالجهة: ${activeMember.sector}`
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(text).catch(() => {})
+    }
+    setCopiedCard(true)
+    setTimeout(() => setCopiedCard(false), 2000)
+  }
 
   const searchResults = searchQuery.trim()
     ? searchIndex.filter((item) => normalizeSearchText(`${item.title} ${item.detail}`).includes(normalizeSearchText(searchQuery)))
@@ -250,6 +425,163 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           background-color: #f3d078;
           color: #0f233c;
         }
+        .digital-id-section {
+          scroll-margin-top: 24px;
+        }
+        .digital-id-selector {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-bottom: 20px;
+        }
+        .digital-id-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 7px 12px;
+          border-radius: 999px;
+          border: 1px solid rgba(15, 35, 60, 0.2);
+          background-color: #ffffff;
+          color: #0f233c;
+          font-size: 0.85rem;
+          font-weight: 700;
+          cursor: pointer;
+          transition: all 0.18s ease;
+        }
+        .digital-id-pill img {
+          width: 24px;
+          height: 24px;
+          border-radius: 50%;
+          object-fit: cover;
+        }
+        .digital-id-pill.is-active {
+          background-color: #0f233c;
+          color: #f3d078;
+          border-color: #0f233c;
+        }
+        .theme-dark .digital-id-pill {
+          background-color: #162940;
+          color: #f8fafc;
+          border-color: rgba(243, 208, 120, 0.25);
+        }
+        .theme-dark .digital-id-pill.is-active {
+          background-color: #f3d078;
+          color: #0f233c;
+          border-color: #f3d078;
+        }
+        .digital-id-card {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          gap: 20px;
+          align-items: center;
+          padding: 22px;
+          border-radius: 20px;
+          background: linear-gradient(135deg, #0f233c 0%, #19375c 100%);
+          color: #ffffff;
+          border: 1.5px solid rgba(243, 208, 120, 0.45);
+        }
+        @media (max-width: 680px) {
+          .digital-id-card {
+            grid-template-columns: 1fr;
+            text-align: center;
+          }
+          .digital-id-profile,
+          .digital-id-actions {
+            justify-content: center;
+          }
+        }
+        .digital-id-profile {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          flex-wrap: wrap;
+        }
+        .digital-id-avatar {
+          width: 84px;
+          height: 84px;
+          border-radius: 16px;
+          object-fit: cover;
+          border: 2px solid #f3d078;
+          flex-shrink: 0;
+        }
+        .digital-id-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 0.78rem;
+          font-weight: 800;
+          color: #f3d078;
+          background-color: rgba(243, 208, 120, 0.14);
+          padding: 4px 10px;
+          border-radius: 999px;
+          margin-bottom: 6px;
+        }
+        .digital-id-name {
+          margin: 0 0 4px;
+          font-size: 1.25rem;
+          font-weight: 800;
+          color: #ffffff;
+        }
+        .digital-id-meta {
+          margin: 0;
+          font-size: 0.88rem;
+          color: #e2e8f0;
+          line-height: 1.55;
+        }
+        .digital-id-qr-box {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 8px;
+          background-color: #ffffff;
+          color: #0f233c;
+          padding: 12px;
+          border-radius: 16px;
+        }
+        .digital-id-qr-svg {
+          display: block;
+          border-radius: 8px;
+        }
+        .digital-id-qr-code {
+          font-size: 0.78rem;
+          font-weight: 800;
+          letter-spacing: 0.02em;
+        }
+        .digital-id-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          margin-top: 14px;
+        }
+        .digital-id-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 8px 14px;
+          border-radius: 999px;
+          border: 1px solid rgba(243, 208, 120, 0.55);
+          background-color: rgba(255, 255, 255, 0.08);
+          color: #ffffff;
+          font-size: 0.84rem;
+          font-weight: 700;
+          cursor: pointer;
+          transition: all 0.18s ease;
+        }
+        .digital-id-btn:hover {
+          background-color: #f3d078;
+          color: #0f233c;
+        }
+        @media print {
+          .topline,
+          .site-header,
+          .quick-access-bar,
+          .search-ribbon,
+          .digital-id-selector,
+          .digital-id-actions,
+          .site-footer {
+            display: none !important;
+          }
+        }
       `}</style>
       <div className="topline">
         <span className="topline-center">قائمة التغيير والتطوير</span>
@@ -314,6 +646,74 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
       <section className="section vision-section" id="vision">
         <div className="section-heading"><div><span className="kicker">ما نؤمن به</span><h2>رؤية تبدأ منكم،<br /><em>وتكبر معاً.</em></h2></div><p>النادي ليس مكاناً للرياضة فقط؛ إنه مجتمع يجمعنا. نعمل على أن تكون خدماته أقرب، وقراراته أوضح، وفرص المشاركة فيه أوسع.</p></div>
         <div className="vision-grid"><article className="vision-card vision-primary"><span className="card-index">01 / الرؤية</span><Sparkles /><h3>نادٍ أقوى بكل أعضائه</h3><p>أن يكون نادي الإعلاميين الرياضي بيئة متطورة وآمنة، تقدم تجربة تليق بأعضائها وتفتح المجال لكل الأجيال للمشاركة والإنجاز.</p></article><article className="vision-card"><span className="card-index">02 / الرسالة</span><ShieldCheck /><h3>خدمة تليق بالأعضاء...<br />وتطوير يليق بالنادي</h3><p>نعمل بروح الفريق، ونضع احتياجات الأعضاء في مقدمة الأولويات، ونحوّل الأفكار إلى مبادرات واقعية يلمس أثرها الجميع.</p></article></div>
+      </section>
+
+      <section className="section digital-id-section" id="digital-id" aria-label="بطاقة العضوية الرقمية">
+        <div className="section-heading">
+          <div>
+            <span className="kicker"><IdCard size={15} aria-hidden="true" /> التحول الرقمي</span>
+            <h2>بطاقة العضوية الرقمية <em>(QR Code)</em></h2>
+          </div>
+          <p>نموذج تفاعلي لبطاقة العضوية الرقمية لأعضاء قائمة التغيير والتطوير الـ ٩ بنادي الإعلاميين الرياضي — ٦ أكتوبر.</p>
+        </div>
+
+        <div className="digital-id-selector" role="tablist" aria-label="اختيار عضو القائمة لعرض بطاقته الرقمية">
+          {slateMembers.map((member) => {
+            const isSelected = member.id === activeMember.id
+            return (
+              <button
+                key={member.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                className={isSelected ? 'digital-id-pill is-active' : 'digital-id-pill'}
+                onClick={() => {
+                  setSelectedMemberId(member.id)
+                  setCopiedCard(false)
+                }}
+              >
+                <img src={member.image} alt={member.name} />
+                <span>{member.name}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        <article className="digital-id-card">
+          <div>
+            <div className="digital-id-profile">
+              <img src={activeMember.image} alt={activeMember.name} className="digital-id-avatar" />
+              <div>
+                <span className="digital-id-badge">
+                  <QrCode size={14} aria-hidden="true" />
+                  بطاقة عضوية رقمية موثقة
+                </span>
+                <h3 className="digital-id-name">{activeMember.name}</h3>
+                <p className="digital-id-meta">
+                  {activeMember.role} · {activeMember.sector}
+                  <br />
+                  رقم العضوية: <strong>{activeMember.memberNumber}</strong> · {activeMember.status}
+                </p>
+              </div>
+            </div>
+
+            <div className="digital-id-actions">
+              <button type="button" className="digital-id-btn" onClick={handleCopyCardInfo}>
+                {copiedCard ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+                <span>{copiedCard ? 'تم نسخ بيانات البطاقة' : 'نسخ بيانات العضوية'}</span>
+              </button>
+              <button type="button" className="digital-id-btn" onClick={() => window.print()}>
+                <Printer size={15} aria-hidden="true" />
+                <span>طباعة البطاقة</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="digital-id-qr-box">
+            <MemberQrCode payload={qrPayload} label={activeMember.name} />
+            <span className="digital-id-qr-code">{activeMember.memberNumber}</span>
+          </div>
+        </article>
       </section>
 
       <ProgramSection />
