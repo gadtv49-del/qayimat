@@ -1,8 +1,86 @@
 'use client'
 
 import { useState } from 'react'
-import { MessageCircle, Phone, Send, UserCheck, Users } from 'lucide-react'
+import { MessageCircle, Phone, Send, Users } from 'lucide-react'
 import type { CandidateSummary, PublicSubmission } from '@/lib/submission-types'
+
+type LegacyCandidate = {
+  id: string
+  number: string
+  name: string
+  role: string
+  email?: string
+  phones: string[]
+  image?: string
+}
+
+const LEGACY_CANDIDATES: LegacyCandidate[] = [
+  {
+    id: 'cand-1',
+    number: '01',
+    name: 'محمد الهوبي',
+    role: 'رئيس مجلس الإدارة',
+    phones: ['01013943473', '01222911783'],
+  },
+  {
+    id: 'cand-2',
+    number: '02',
+    name: 'أحمد هيبة',
+    role: 'نائب رئيس مجلس الإدارة',
+    phones: ['01118881744'],
+  },
+  {
+    id: 'cand-3',
+    number: '03',
+    name: 'سيد دياب',
+    role: 'أمين الصندوق',
+    phones: ['01002719978'],
+  },
+  {
+    id: 'cand-4',
+    number: '04',
+    name: 'محمد طارق',
+    role: 'عضو',
+    phones: ['01050755572', '01205745684'],
+  },
+  {
+    id: 'cand-5',
+    number: '05',
+    name: 'حسام سمير',
+    role: 'عضو',
+    phones: ['01002453592'],
+  },
+  {
+    id: 'cand-6',
+    number: '06',
+    name: 'ياسين الفقي',
+    role: 'عضو',
+    email: 'yasso.elfeky@gmail.com',
+    phones: ['01006044199'],
+  },
+  {
+    id: 'cand-7',
+    number: '07',
+    name: 'احمد جاد',
+    role: 'عضو',
+    email: 'gadtv49@gmail.com',
+    phones: ['01005111050', '01029955635', '01157060640'],
+  },
+  {
+    id: 'cand-8',
+    number: '08',
+    name: 'حسن بهي',
+    role: 'عضو',
+    phones: ['01091112368'],
+  },
+  {
+    id: 'cand-9',
+    number: '09',
+    name: 'محمد فاروق',
+    role: 'عضو',
+    phones: ['01007818579'],
+  },
+]
 
 function normalizePhoneForWhatsApp(raw: string): string {
   const digits = raw.replace(/\D/g, '')
@@ -19,9 +97,8 @@ export function CandidateContactSection({
   candidates: CandidateSummary[]
   initialSubmissions: PublicSubmission[]
 }) {
-  const [selectedCandidateId, setSelectedCandidateId] = useState<string>(
-    candidates[0]?.id ?? ''
-  )
+  const [submissions, setSubmissions] = useState<PublicSubmission[]>(initialSubmissions)
+  const [selectedCandidateName, setSelectedCandidateName] = useState<string>('محمد الهوبي')
   const [senderName, setSenderName] = useState('')
   const [senderPhone, setSenderPhone] = useState('')
   const [messageText, setMessageText] = useState('')
@@ -30,19 +107,17 @@ export function CandidateContactSection({
     type: 'success' | 'error'
     text: string
   } | null>(null)
-  const [submissions, setSubmissions] = useState<PublicSubmission[]>(initialSubmissions)
 
-  const selectedCandidate =
-    candidates.find((c) => c.id === selectedCandidateId) ?? candidates[0]
-
-  const activeCandidateName = selectedCandidate?.name?.trim() || 'مرشح بالقائمة'
-
-  const candidateQuestions = submissions.filter((item) => {
-    if (!selectedCandidate) return false
-    return (
-      item.targetCandidateId === selectedCandidate.id ||
-      item.targetCandidateName === selectedCandidate.name
+  const displayCandidates: LegacyCandidate[] = LEGACY_CANDIDATES.map((legacy) => {
+    const matched = candidates.find(
+      (c) => c.name?.trim() === legacy.name || c.fullName?.trim() === legacy.name
     )
+    return {
+      ...legacy,
+      id: matched?.id ?? matched?.userId ?? legacy.id,
+      image: (matched as { image?: string; avatar?: string } | undefined)?.image ??
+        (matched as { image?: string; avatar?: string } | undefined)?.avatar,
+    }
   })
 
   async function handleSendMessage(event: React.FormEvent<HTMLFormElement>) {
@@ -50,7 +125,7 @@ export function CandidateContactSection({
     if (!messageText.trim()) {
       setFeedbackMessage({
         type: 'error',
-        text: 'من فضلك اختر المرشح واكتب رسالتك أو سؤالك أولاً.',
+        text: 'من فضلك اكتب رسالتك أو سؤالك أولاً.',
       })
       return
     }
@@ -59,6 +134,7 @@ export function CandidateContactSection({
     setFeedbackMessage(null)
 
     try {
+      const target = displayCandidates.find((c) => c.name === selectedCandidateName)
       const response = await fetch('/api/submissions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -66,9 +142,9 @@ export function CandidateContactSection({
           type: 'candidate_question',
           authorName: senderName.trim() || 'عضو بالنادي',
           authorPhone: senderPhone.trim(),
-          targetCandidateId: selectedCandidate?.id ?? '',
-          targetCandidateName: activeCandidateName,
-          title: `رسالة إلى ${activeCandidateName}`,
+          targetCandidateId: target?.id ?? '',
+          targetCandidateName: selectedCandidateName,
+          title: `رسالة إلى ${selectedCandidateName}`,
           details: messageText.trim(),
         }),
       })
@@ -94,7 +170,7 @@ export function CandidateContactSection({
       setMessageText('')
       setFeedbackMessage({
         type: 'success',
-        text: `تم إرسال رسالتك إلى ${activeCandidateName} بنجاح.`,
+        text: `تم إرسال رسالتك إلى ${selectedCandidateName} بنجاح.`,
       })
     } catch {
       setFeedbackMessage({
@@ -106,147 +182,234 @@ export function CandidateContactSection({
     }
   }
 
-  const whatsAppNumber = normalizePhoneForWhatsApp(selectedCandidate?.phone ?? '')
-
   return (
     <section className="section" id="candidate-contact" aria-labelledby="candidate-contact-heading">
       <div className="section-heading">
         <div>
           <span className="kicker">
             <Users size={15} style={{ display: 'inline', verticalAlign: 'middle', marginLeft: '6px' }} />
-            التواصل المباشر مع أعضاء القائمة
+            أعضاء قائمة التغيير والتطوير
           </span>
           <h2 id="candidate-contact-heading">
             تواصل مع <em>مرشحك</em>
           </h2>
         </div>
-        <p>اختر المرشح للتواصل المباشر عبر الهاتف أو واتساب أو إرسال سؤال أو رسالة.</p>
+        <p>اختر عضواً لتوجيه سؤالك أو مقترحك إليه مباشرة، أو أرسل رسالة عامة للقائمة. تُعرض الإجابات باسم صاحب الحساب وصفته.</p>
       </div>
 
-      <div className="candidate-selector-grid" role="tablist" aria-label="قائمة المرشحين">
-        {candidates.map((candidate) => {
-          const isSelected = selectedCandidate?.id === candidate.id
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        {displayCandidates.map((candidate) => {
+          const memberQuestions = submissions.filter(
+            (item) =>
+              item.targetCandidateId === candidate.id ||
+              item.targetCandidateName === candidate.name ||
+              item.candidateName === candidate.name
+          )
+
           return (
-            <button
+            <article
               key={candidate.id}
-              type="button"
-              role="tab"
-              aria-selected={isSelected}
-              className={isSelected ? 'candidate-chip is-active' : 'candidate-chip'}
-              onClick={() => {
-                setSelectedCandidateId(candidate.id)
-                setFeedbackMessage(null)
+              style={{
+                backgroundColor: '#ffffff',
+                border: '1px solid rgba(15, 23, 42, 0.14)',
+                borderRadius: 16,
+                padding: 16,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 14,
               }}
             >
-              <UserCheck size={16} />
-              <span>{candidate.name || 'مرشح بالقائمة'}</span>
-            </button>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, justifyContent: 'space-between' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  {candidate.image && (
+                    <img
+                      src={candidate.image}
+                      alt={candidate.name}
+                      style={{
+                        width: 56,
+                        height: 56,
+                        borderRadius: '50%',
+                        objectFit: 'cover',
+                        flexShrink: 0,
+                      }}
+                    />
+                  )}
+                  <span
+                    style={{
+                      backgroundColor: '#0f2942',
+                      color: '#ffffff',
+                      fontWeight: 800,
+                      fontSize: '0.85rem',
+                      padding: '6px 10px',
+                      borderRadius: 6,
+                      flexShrink: 0,
+                    }}
+                  >
+                    {candidate.number}
+                  </span>
+                  <div>
+                    <h3 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 800, color: '#0f172a' }}>
+                      {candidate.name}
+                    </h3>
+                    <p style={{ margin: '2px 0 0', fontSize: '0.92rem', color: '#475569', fontWeight: 600 }}>
+                      {candidate.role}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {candidate.email && (
+                <div style={{ fontSize: '0.9rem', color: '#334155', direction: 'ltr', textAlign: 'left' }}>
+                  {candidate.email}
+                </div>
+              )}
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {candidate.phones.map((phone, idx) => {
+                  const wa = normalizePhoneForWhatsApp(phone)
+                  const multi = candidate.phones.length > 1
+                  const callLabel = multi ? `اتصال ${idx + 1}: ${phone}` : `اتصال: ${phone}`
+                  const waLabel = multi ? `واتساب ${idx + 1}: +${wa}` : `واتساب: +${wa}`
+
+                  return (
+                    <div key={phone} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                      <a
+                        href={`tel:${phone}`}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: 8,
+                          backgroundColor: '#1e3a8a',
+                          color: '#ffffff',
+                          padding: '9px 14px',
+                          borderRadius: 999,
+                          fontWeight: 700,
+                          fontSize: '0.9rem',
+                          textDecoration: 'none',
+                        }}
+                      >
+                        <Phone size={15} />
+                        <span dir="ltr">{callLabel}</span>
+                      </a>
+                      <a
+                        href={`https://wa.me/${wa}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: 8,
+                          backgroundColor: '#16a34a',
+                          color: '#ffffff',
+                          padding: '9px 14px',
+                          borderRadius: 999,
+                          fontWeight: 700,
+                          fontSize: '0.9rem',
+                          textDecoration: 'none',
+                        }}
+                      >
+                        <MessageCircle size={15} />
+                        <span dir="ltr">{waLabel}</span>
+                      </a>
+                    </div>
+                  )
+                })}
+              </div>
+
+              <div style={{ borderTop: '1px solid rgba(15, 23, 42, 0.1)', paddingTop: 12 }}>
+                <h4 style={{ margin: '0 0 8px', fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>
+                  الأسئلة الموجهة للعضو ({memberQuestions.length.toLocaleString('ar-EG')})
+                </h4>
+                {memberQuestions.length === 0 ? (
+                  <p style={{ margin: 0, fontSize: '0.9rem', color: '#64748b' }}>
+                    لا توجد أسئلة منشورة موجهة إلى {candidate.name} حتى الآن.
+                  </p>
+                ) : (
+                  <ul style={{ margin: 0, paddingRight: 18, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    {memberQuestions.map((item) => (
+                      <li key={item.id} style={{ fontSize: '0.92rem', color: '#1e293b' }}>
+                        <strong>{item.authorName || 'عضو بالنادي'}: </strong>
+                        <span>{item.details}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </article>
           )
         })}
       </div>
 
-      <div className="candidate-contact-panel">
-        {selectedCandidate && (
-          <div className="candidate-profile-card">
-            <div>
-              <span className="candidate-role-badge">
-                {selectedCandidate.role || 'مرشح بالقائمة'}
-              </span>
-              <h3>{activeCandidateName}</h3>
-              {selectedCandidate.bio && <p>{selectedCandidate.bio}</p>}
-            </div>
+      <form className="contact-message-form" onSubmit={handleSendMessage} style={{ marginTop: 20 }}>
+        <h4>إرسال رسالة أو سؤال</h4>
 
-            <div className="candidate-direct-actions">
-              {selectedCandidate.phone && (
-                <a href={`tel:${selectedCandidate.phone}`} className="btn btn-secondary">
-                  <Phone size={16} />
-                  <span>اتصال هاتفي</span>
-                </a>
-              )}
-              {whatsAppNumber && (
-                <a
-                  href={`https://wa.me/${whatsAppNumber}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-primary"
-                >
-                  <MessageCircle size={16} />
-                  <span>واتساب</span>
-                </a>
-              )}
-            </div>
-          </div>
-        )}
+        <label>
+          <span>اختر العضو</span>
+          <select
+            value={selectedCandidateName}
+            onChange={(e) => setSelectedCandidateName(e.target.value)}
+          >
+            {displayCandidates.map((c) => (
+              <option key={c.id} value={c.name}>
+                {c.number} - {c.name} ({c.role})
+              </option>
+            ))}
+          </select>
+        </label>
 
-        <form className="contact-message-form" onSubmit={handleSendMessage}>
-          <h4>إرسال رسالة أو سؤال إلى {activeCandidateName}</h4>
-
-          <div className="form-row">
-            <label>
-              <span>الاسم</span>
-              <input
-                type="text"
-                value={senderName}
-                onChange={(e) => setSenderName(e.target.value)}
-                placeholder="اكتب اسمك (اختياري)"
-              />
-            </label>
-
-            <label>
-              <span>رقم الهاتف</span>
-              <input
-                type="tel"
-                value={senderPhone}
-                onChange={(e) => setSenderPhone(e.target.value)}
-                placeholder="رقم الهاتف للتواصل"
-              />
-            </label>
-          </div>
-
+        <div className="form-row">
           <label>
-            <span>الرسالة أو السؤال</span>
-            <textarea
-              rows={4}
-              required
-              value={messageText}
-              onChange={(e) => setMessageText(e.target.value)}
-              placeholder={`اكتب رسالتك أو استفسارك إلى ${activeCandidateName}...`}
+            <span>الاسم</span>
+            <input
+              type="text"
+              value={senderName}
+              onChange={(e) => setSenderName(e.target.value)}
+              placeholder="اكتب اسمك (اختياري)"
             />
           </label>
 
-          {feedbackMessage && (
-            <div
-              role="status"
-              className={
-                feedbackMessage.type === 'success'
-                  ? 'form-feedback is-success'
-                  : 'form-feedback is-error'
-              }
-            >
-              {feedbackMessage.text}
-            </div>
-          )}
+          <label>
+            <span>رقم الهاتف</span>
+            <input
+              type="tel"
+              value={senderPhone}
+              onChange={(e) => setSenderPhone(e.target.value)}
+              placeholder="رقم الهاتف للتواصل"
+            />
+          </label>
+        </div>
 
-          <button type="submit" className="btn btn-primary" disabled={submitting}>
-            <Send size={16} />
-            <span>{submitting ? 'جاري الإرسال...' : 'إرسال الرسالة'}</span>
-          </button>
-        </form>
+        <label>
+          <span>الرسالة أو السؤال</span>
+          <textarea
+            rows={4}
+            required
+            value={messageText}
+            onChange={(e) => setMessageText(e.target.value)}
+            placeholder={`اكتب رسالتك أو استفسارك إلى ${selectedCandidateName}...`}
+          />
+        </label>
 
-        {candidateQuestions.length > 0 && (
-          <div className="candidate-questions-list">
-            <h4>الأسئلة والرسائل المنشورة ({candidateQuestions.length})</h4>
-            <ul>
-              {candidateQuestions.map((item) => (
-                <li key={item.id}>
-                  <strong>{item.authorName || 'عضو بالنادي'}</strong>
-                  <p>{item.details}</p>
-                </li>
-              ))}
-            </ul>
+        {feedbackMessage && (
+          <div
+            role="status"
+            className={
+              feedbackMessage.type === 'success'
+                ? 'form-feedback is-success'
+                : 'form-feedback is-error'
+            }
+          >
+            {feedbackMessage.text}
           </div>
         )}
-      </div>
+
+        <button type="submit" className="btn btn-primary" disabled={submitting}>
+          <Send size={16} />
+          <span>{submitting ? 'جاري الإرسال...' : 'إرسال الرسالة'}</span>
+        </button>
+      </form>
     </section>
   )
 }
