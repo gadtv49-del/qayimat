@@ -208,6 +208,7 @@ function CommitteeGroup({
                     style={{
                       fontWeight: 800,
                       color: '#ffffff',
+                      WebkitTextFillColor: '#ffffff',
                       backgroundColor: badgeBg,
                       padding: '4px 9px',
                       borderRadius: 6,
@@ -408,6 +409,12 @@ export function CommitteesSection() {
           gap: 10px !important;
           min-width: 0 !important;
           flex: 1 1 auto !important;
+        }
+        #committees .committee-card-num,
+        #committees .committee-card-num * {
+          color: #ffffff !important;
+          -webkit-text-fill-color: #ffffff !important;
+          opacity: 1 !important;
         }
         #committees .committee-card-title {
           color: #ffffff !important;
