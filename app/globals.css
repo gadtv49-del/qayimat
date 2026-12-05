@@ -786,3 +786,14 @@ button[title*="تعديل"] :is(span, p, small, strong, label, i, svg) {
   background: #332c25;
   color: var(--gold-light, #e4c577);
 }
+
+/* توضيح نص وأيقونة زر إرسال الرسالة فوق الخلفية الداكنة */
+button[type="submit"],
+button[type="submit"] :is(span, p, small, strong, label, i, svg),
+button.submit-button,
+button.submit-button :is(span, p, small, strong, label, i, svg) {
+  color: #ffffff !important;
+  fill: currentColor !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+}
