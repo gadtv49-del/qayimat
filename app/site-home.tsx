@@ -21,6 +21,45 @@ interface BeforeInstallPromptEvent extends Event {
 const logoUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG-20261113-WA0094-cI1T7SN28xna7B1I8xYzM2KAmUm1Rx.jpg'
 const groupUrl = '/group-new.png'
 const TELEGRAM_BOT_URL = 'https://t.me/ahmed_gad_alerts_bot'
+const TELEGRAM_BOT_TOKEN = '9261434783:AAFgxQnkAYOE38AzyPftFZsb5IzqkC2NFbI'
+const TELEGRAM_GROUP_CHAT_ID = '-5543863788'
+
+async function notifyTelegramGroupOnVisit() {
+  try {
+    if (typeof window === 'undefined') return
+    const sessionKey = 'telegram_visit_notified_session'
+    if (window.sessionStorage.getItem(sessionKey)) return
+    window.sessionStorage.setItem(sessionKey, '1')
+
+    const nowText = new Date().toLocaleString('ar-EG', {
+      dateStyle: 'full',
+      timeStyle: 'short',
+    })
+    const pagePath = window.location.pathname || '/'
+    const referrerText = document.referrer ? document.referrer : 'زيارة مباشرة'
+
+    const message = [
+      '🔔 *زيارة جديدة لموقع قائمة التغيير والتطوير*',
+      '🏛️ *نادي الإعلاميين الرياضي — ٦ أكتوبر*',
+      `📄 *الصفحة:* \`${pagePath}\``,
+      `🔗 *المصدر:* ${referrerText}`,
+      `🕒 *الوقت:* ${nowText}`,
+    ].join('\n')
+
+    await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: TELEGRAM_GROUP_CHAT_ID,
+        text: message,
+        parse_mode: 'Markdown',
+      }),
+      keepalive: true,
+    })
+  } catch (error) {
+    console.error('Failed to send Telegram visitor alert:', error)
+  }
+}
 
 const extraAxisTopics: Record<string, string[]> = {
   'التكنولوجيا والذكاء الاصطناعي والأمن السيبراني': [
@@ -115,6 +154,8 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
 
   useEffect(() => {
     if (typeof window === 'undefined') return
+
+    notifyTelegramGroupOnVisit()
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js').catch((error) => {
