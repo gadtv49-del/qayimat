@@ -167,7 +167,7 @@ function normalizeArabic(text: string): string {
 }
 
 function getMemberKey(member: MemberRecord): string {
-  return `${member.sector}::${member.name}`
+  return `${member.sector}::${member.name}::${member.membershipNumber || ''}`
 }
 
 function buildQrMatrix(seed: string, size = 15): boolean[][] {
@@ -319,7 +319,6 @@ export default function MembersDatabaseSection() {
   const [familyName, setFamilyName] = useState('')
   const [familyRelation, setFamilyRelation] = useState('زوجة')
   const [familyMemberNumber, setFamilyMemberNumber] = useState('')
-  const [familyPhoto, setFamilyPhoto] = useState('')
   const [familyPhone, setFamilyPhone] = useState('')
 
   const sectorContentRef = useRef<HTMLDivElement | null>(null)
@@ -367,27 +366,27 @@ export default function MembersDatabaseSection() {
     })
   }, [activeTab, query])
 
-  function handleAddFamily(event: FormEvent<HTMLFormElement>, memberKey: string) {
+  function handleAddFamily(event: FormEvent<HTMLFormElement>, member: MemberRecord) {
     event.preventDefault()
     if (!familyName.trim()) return
 
+    const key = getMemberKey(member)
     const item: FamilyMemberRecord = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       name: familyName.trim(),
       relation: familyRelation.trim() || 'فرد أسرة',
       memberNumber: familyMemberNumber.trim() || 'غير محدد',
-      photo: familyPhoto.trim() || '/logo.png',
+      photo: member.photo || '/logo.png',
       phone: familyPhone.trim() || undefined,
     }
 
     setFamilyByMember((prev) => ({
       ...prev,
-      [memberKey]: [...(prev[memberKey] ?? []), item],
+      [key]: [...(prev[key] ?? []), item],
     }))
 
     setFamilyName('')
     setFamilyMemberNumber('')
-    setFamilyPhoto('')
     setFamilyPhone('')
   }
 
@@ -454,8 +453,23 @@ export default function MembersDatabaseSection() {
       ...(familyQrText ? [`FAMILY:${familyQrText}`] : []),
     ].join(' || ')
 
+    const whiteBtnStyle = {
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: '6px',
+      padding: '8px 14px',
+      borderRadius: '999px',
+      border: '1.5px solid #f3d078',
+      backgroundColor: '#1c3d66',
+      color: '#ffffff',
+      fontSize: '0.82rem',
+      fontWeight: 700,
+      cursor: 'pointer',
+    } as const
+
     return (
       <div
+        className="digital-card-box"
         style={{
           marginTop: '14px',
           padding: '16px',
@@ -591,19 +605,8 @@ export default function MembersDatabaseSection() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '12px' }}>
           <button
             type="button"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '8px 14px',
-              borderRadius: '999px',
-              border: '1.5px solid #f3d078',
-              backgroundColor: '#1c3d66',
-              color: '#ffffff',
-              fontSize: '0.82rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-            }}
+            className="digital-card-white-btn"
+            style={whiteBtnStyle}
             onClick={() => handleCopyDigitalCard(member)}
           >
             {isCopied ? <Check size={14} color="#ffffff" /> : <Copy size={14} color="#ffffff" />}
@@ -612,19 +615,8 @@ export default function MembersDatabaseSection() {
 
           <button
             type="button"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '8px 14px',
-              borderRadius: '999px',
-              border: '1.5px solid #f3d078',
-              backgroundColor: '#1c3d66',
-              color: '#ffffff',
-              fontSize: '0.82rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-            }}
+            className="digital-card-white-btn"
+            style={whiteBtnStyle}
             onClick={() => window.print()}
           >
             <Printer size={14} color="#ffffff" />
@@ -633,19 +625,8 @@ export default function MembersDatabaseSection() {
 
           <button
             type="button"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              padding: '8px 14px',
-              borderRadius: '999px',
-              border: '1.5px solid #f3d078',
-              backgroundColor: '#1c3d66',
-              color: '#ffffff',
-              fontSize: '0.82rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-            }}
+            className="digital-card-white-btn"
+            style={whiteBtnStyle}
             onClick={() => setScanOpenKey(isScanOpen ? null : key)}
           >
             <ScanLine size={14} color="#ffffff" />
@@ -671,6 +652,16 @@ export default function MembersDatabaseSection() {
             <div>رقم العضوية: {member.membershipNumber || 'غير مسجل'}</div>
             <div>رقم التليفون (اختياري): {phoneVal || 'غير مضاف (اختياري)'}</div>
             <div>عدد أفراد الأسرة: {familyList.length}</div>
+            {familyList.length > 0 && (
+              <div style={{ marginTop: '6px' }}>
+                {familyList.map((f, i) => (
+                  <div key={f.id}>
+                    {i + 1}. {f.name} ({f.relation}) — رقم العضوية: {f.memberNumber}
+                    {f.phone ? ` — تليفون (اختياري): ${f.phone}` : ''}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
@@ -689,7 +680,7 @@ export default function MembersDatabaseSection() {
           </div>
 
           <form
-            onSubmit={(e) => handleAddFamily(e, key)}
+            onSubmit={(e) => handleAddFamily(e, member)}
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))',
@@ -721,13 +712,6 @@ export default function MembersDatabaseSection() {
               value={familyMemberNumber}
               onChange={(e) => setFamilyMemberNumber(e.target.value)}
               placeholder="رقم عضوية الفرد"
-              style={{ padding: '7px 10px', borderRadius: '9px', border: '1px solid rgba(15,35,60,0.2)', backgroundColor: '#ffffff', color: '#0f233c', fontSize: '0.82rem' }}
-            />
-            <input
-              type="text"
-              value={familyPhoto}
-              onChange={(e) => setFamilyPhoto(e.target.value)}
-              placeholder="مسار صورة العضوية (/...)"
               style={{ padding: '7px 10px', borderRadius: '9px', border: '1px solid rgba(15,35,60,0.2)', backgroundColor: '#ffffff', color: '#0f233c', fontSize: '0.82rem' }}
             />
             <input
@@ -800,7 +784,7 @@ export default function MembersDatabaseSection() {
             </div>
           ) : (
             <p style={{ margin: 0, fontSize: '0.8rem', color: '#e2e8f0' }}>
-              أضف أفراد الأسرة وأرقام وصور عضوياتهم لتظهر في البطاقة وعند مسح رمز QR.
+              أضف أفراد الأسرة وأرقام عضوياتهم لتظهر في البطاقة وعند مسح رمز QR.
             </p>
           )}
         </div>
@@ -826,6 +810,17 @@ export default function MembersDatabaseSection() {
         .active-status-dot {
           animation: activePulse 1.8s ease-in-out infinite;
         }
+        .digital-card-trigger-btn,
+        .digital-card-box .digital-card-white-btn {
+          color: #ffffff !important;
+        }
+        .digital-card-trigger-btn span,
+        .digital-card-trigger-btn svg,
+        .digital-card-box .digital-card-white-btn span,
+        .digital-card-box .digital-card-white-btn svg {
+          color: #ffffff !important;
+          stroke: #ffffff !important;
+        }
         .digital-card-trigger-btn {
           display: inline-flex;
           align-items: center;
@@ -834,20 +829,13 @@ export default function MembersDatabaseSection() {
           border-radius: 999px;
           border: 1.5px solid #d4ae52;
           background-color: #0f233c;
-          color: #ffffff !important;
           font-size: 0.82rem;
           font-weight: 700;
           cursor: pointer;
           transition: all 0.18s ease;
         }
-        .digital-card-trigger-btn span,
-        .digital-card-trigger-btn svg {
-          color: #ffffff !important;
-          stroke: #ffffff !important;
-        }
         .digital-card-trigger-btn:hover {
           background-color: #1c3d66;
-          color: #ffffff !important;
         }
       `}</style>
 
@@ -862,7 +850,7 @@ export default function MembersDatabaseSection() {
           </h2>
         </div>
         <p>
-          اختر القطاع لعرض الأعضاء التابعين له، وافتح البطاقة الرقمية لأي عضو بجوار عضويته وفي قطاعه مع بيانات الأسرة.
+          اختر القطاع لعرض العضوية العادية أولاً ثم البطاقة العضوية الرقمية بجوار العضو وبيانات الأسرة.
         </p>
       </div>
 
@@ -921,7 +909,7 @@ export default function MembersDatabaseSection() {
                     <th>القطاع</th>
                     <th>رقم العضوية</th>
                     <th>الهاتف</th>
-                    <th>بطاقة العضوية الرقمية</th>
+                    <th>البطاقة العضوية الرقمية</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -929,7 +917,7 @@ export default function MembersDatabaseSection() {
                     const key = getMemberKey(member)
                     const isOpen = openCardKey === key
                     return (
-                      <tr key={`${member.serial}-${member.name}-${idx}`}>
+                      <tr key={`row-${key}-${idx}`}>
                         <td>{member.serial}</td>
                         <td>
                           <MemberAvatar photo={member.photo} name={member.name} />
@@ -963,7 +951,7 @@ export default function MembersDatabaseSection() {
                             onClick={() => setOpenCardKey(isOpen ? null : key)}
                           >
                             <IdCard size={14} color="#ffffff" aria-hidden="true" />
-                            <span style={{ color: '#ffffff' }}>{isOpen ? 'إغلاق البطاقة' : 'بطاقة العضوية الرقمية'}</span>
+                            <span style={{ color: '#ffffff' }}>{isOpen ? 'إغلاق البطاقة' : 'البطاقة العضوية الرقمية'}</span>
                           </button>
                         </td>
                       </tr>
@@ -978,7 +966,7 @@ export default function MembersDatabaseSection() {
                 {filteredMembers
                   .filter((m) => getMemberKey(m) === openCardKey)
                   .map((m) => (
-                    <div key={`table-card-${getMemberKey(m)}`}>{renderDigitalCardInline(m)}</div>
+                    <div key={`desktop-card-${getMemberKey(m)}`}>{renderDigitalCardInline(m)}</div>
                   ))}
               </div>
             )}
@@ -988,7 +976,8 @@ export default function MembersDatabaseSection() {
                 const key = getMemberKey(member)
                 const isOpen = openCardKey === key
                 return (
-                  <article className="members-db-card" key={`card-${member.serial}-${member.name}-${idx}`}>
+                  <article className="members-db-card" key={`mobile-card-${key}-${idx}`}>
+                    {/* 1. العضوية العادية أولاً */}
                     <div className="members-db-card-top">
                       <span className="members-db-sector-badge">• {member.sector}</span>
                       <span className="members-db-serial">#{member.serial}</span>
@@ -1047,6 +1036,7 @@ export default function MembersDatabaseSection() {
                       )}
                     </dl>
 
+                    {/* 2. البطاقة العضوية الرقمية بعدها مباشرة بدون تكرار */}
                     <div style={{ marginTop: '12px' }}>
                       <button
                         type="button"
@@ -1055,11 +1045,11 @@ export default function MembersDatabaseSection() {
                         onClick={() => setOpenCardKey(isOpen ? null : key)}
                       >
                         <IdCard size={14} color="#ffffff" aria-hidden="true" />
-                        <span style={{ color: '#ffffff' }}>{isOpen ? 'إغلاق البطاقة الرقمية' : 'بطاقة العضوية الرقمية'}</span>
+                        <span style={{ color: '#ffffff' }}>{isOpen ? 'إغلاق البطاقة العضوية الرقمية' : 'البطاقة العضوية الرقمية'}</span>
                       </button>
                     </div>
 
-                    {renderDigitalCardInline(member)}
+                    {isOpen && renderDigitalCardInline(member)}
                   </article>
                 )
               })}
