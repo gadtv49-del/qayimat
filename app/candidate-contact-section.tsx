@@ -354,14 +354,39 @@ export function CandidateContactSection({
         })}
       </div>
 
-      <form className="contact-message-form" onSubmit={handleSendMessage} style={{ marginTop: 20 }}>
-        <h4>إرسال رسالة أو سؤال</h4>
+      <form
+        className="contact-message-form"
+        onSubmit={handleSendMessage}
+        style={{
+          marginTop: 20,
+          backgroundColor: '#ffffff',
+          border: '1px solid rgba(15, 23, 42, 0.14)',
+          borderRadius: 16,
+          padding: 18,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 14,
+        }}
+      >
+        <h4 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 800, color: '#0f2942' }}>
+          إرسال رسالة أو سؤال
+        </h4>
 
-        <label>
-          <span>اختر العضو</span>
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#1e293b' }}>اختر العضو</span>
           <select
             value={selectedCandidateName}
             onChange={(e) => setSelectedCandidateName(e.target.value)}
+            style={{
+              width: '100%',
+              boxSizing: 'border-box',
+              padding: '10px 12px',
+              borderRadius: 10,
+              border: '1px solid rgba(15, 23, 42, 0.2)',
+              backgroundColor: '#f8fafc',
+              color: '#0f172a',
+              fontSize: '0.95rem',
+            }}
           >
             {displayCandidates.map((c) => (
               <option key={c.id} value={c.name}>
@@ -371,36 +396,74 @@ export function CandidateContactSection({
           </select>
         </label>
 
-        <div className="form-row">
-          <label>
-            <span>الاسم</span>
+        <div
+          className="form-row"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: 12,
+          }}
+        >
+          <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#1e293b' }}>الاسم</span>
             <input
               type="text"
               value={senderName}
               onChange={(e) => setSenderName(e.target.value)}
               placeholder="اكتب اسمك (اختياري)"
+              style={{
+                width: '100%',
+                boxSizing: 'border-box',
+                padding: '10px 12px',
+                borderRadius: 10,
+                border: '1px solid rgba(15, 23, 42, 0.2)',
+                backgroundColor: '#f8fafc',
+                color: '#0f172a',
+                fontSize: '0.95rem',
+              }}
             />
           </label>
 
-          <label>
-            <span>رقم الهاتف</span>
+          <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#1e293b' }}>رقم الهاتف</span>
             <input
               type="tel"
               value={senderPhone}
               onChange={(e) => setSenderPhone(e.target.value)}
               placeholder="رقم الهاتف للتواصل"
+              style={{
+                width: '100%',
+                boxSizing: 'border-box',
+                padding: '10px 12px',
+                borderRadius: 10,
+                border: '1px solid rgba(15, 23, 42, 0.2)',
+                backgroundColor: '#f8fafc',
+                color: '#0f172a',
+                fontSize: '0.95rem',
+              }}
             />
           </label>
         </div>
 
-        <label>
-          <span>الرسالة أو السؤال</span>
+        <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#1e293b' }}>الرسالة أو السؤال</span>
           <textarea
             rows={4}
             required
             value={messageText}
             onChange={(e) => setMessageText(e.target.value)}
             placeholder={`اكتب رسالتك أو استفسارك إلى ${selectedCandidateName}...`}
+            style={{
+              width: '100%',
+              boxSizing: 'border-box',
+              padding: '10px 12px',
+              borderRadius: 10,
+              border: '1px solid rgba(15, 23, 42, 0.2)',
+              backgroundColor: '#f8fafc',
+              color: '#0f172a',
+              fontSize: '0.95rem',
+              resize: 'vertical',
+            }}
           />
         </label>
 
@@ -412,13 +475,41 @@ export function CandidateContactSection({
                 ? 'form-feedback is-success'
                 : 'form-feedback is-error'
             }
+            style={{
+              padding: '10px 12px',
+              borderRadius: 10,
+              fontSize: '0.9rem',
+              fontWeight: 700,
+              backgroundColor: feedbackMessage.type === 'success' ? '#dcfce7' : '#fee2e2',
+              color: feedbackMessage.type === 'success' ? '#166534' : '#991b1b',
+            }}
           >
             {feedbackMessage.text}
           </div>
         )}
 
-        <button type="submit" className="btn btn-primary" disabled={submitting}>
-          <Send size={16} />
+        <button
+          type="submit"
+          className="btn btn-primary"
+          disabled={submitting}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 8,
+            width: '100%',
+            backgroundColor: '#0f2942',
+            color: '#ffffff',
+            border: 'none',
+            borderRadius: 12,
+            padding: '12px 16px',
+            fontWeight: 800,
+            fontSize: '0.96rem',
+            cursor: submitting ? 'not-allowed' : 'pointer',
+            opacity: submitting ? 0.7 : 1,
+          }}
+        >
+          <Send size={16} color="#ffffff" />
           <span>{submitting ? 'جاري الإرسال...' : 'إرسال الرسالة'}</span>
         </button>
       </form>
