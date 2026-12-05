@@ -469,7 +469,7 @@ export default function MembersDatabaseSection() {
     setTimeout(() => setCopiedKey(null), 2000)
   }
 
-  function renderDigitalCardBelowMember(member: MemberRecord) {
+  function renderSingleDigitalCardBelow(member: MemberRecord) {
     const key = getMemberKey(member)
     if (openCardKey !== key) return null
 
@@ -495,6 +495,7 @@ export default function MembersDatabaseSection() {
 
     return (
       <div
+        data-single-digital-card="true"
         className="qayimat-digital-card-panel"
         style={{
           marginTop: '14px',
@@ -842,6 +843,11 @@ export default function MembersDatabaseSection() {
             gap: 14px !important;
           }
         }
+        /* منع أي بطاقة رقمية من الظهور قبل كارت العضوية العادية */
+        .members-db-section .members-db-card > .qayimat-digital-card-panel ~ .qayimat-digital-card-panel,
+        .members-db-section .qayimat-digital-card-panel:not([data-single-digital-card="true"]) {
+          display: none !important;
+        }
         .members-db-section .digital-card-trigger-btn,
         .members-db-section .qayimat-digital-card-panel .qayimat-white-action-btn,
         .theme-dark .members-db-section .digital-card-trigger-btn,
@@ -1090,7 +1096,7 @@ export default function MembersDatabaseSection() {
                       </button>
                     </div>
 
-                    {isOpen && renderDigitalCardBelowMember(member)}
+                    {isOpen && renderSingleDigitalCardBelow(member)}
                   </article>
                 )
               })}
