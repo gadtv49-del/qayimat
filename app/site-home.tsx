@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, type FormEvent, type KeyboardEvent } from 'react'
-import { ArrowDown, ArrowLeft, Check, Copy, IdCard, Menu, Moon, Printer, QrCode, Search, ShieldCheck, Sparkles, Sun, Zap, X } from 'lucide-react'
+import { ArrowDown, ArrowLeft, Check, Copy, IdCard, Menu, Moon, Phone, Plus, Printer, QrCode, ScanLine, Search, ShieldCheck, Sparkles, Sun, Trash2, Users, Zap, X } from 'lucide-react'
 import { electionProgram } from './program-data'
 import { ProgramSection } from './program-section'
 import { MemberFeedback } from './member-feedback'
@@ -16,97 +16,130 @@ import type { CandidateSummary, PublicSubmission } from '@/lib/submission-types'
 const logoUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG-20261113-WA0094-cI1T7SN28xna7B1I8xYzM2KAmUm1Rx.jpg'
 const groupUrl = '/group-new.png'
 
+type FamilyMemberCard = {
+  id: string
+  name: string
+  relation: string
+  memberNumber: string
+  image: string
+  phone?: string
+}
+
 type DigitalMemberCard = {
   id: string
   memberNumber: string
+  fullName: string
+  nickname?: string
   name: string
   role: string
   sector: string
   status: string
   image: string
+  defaultPhone?: string
+  family?: FamilyMemberCard[]
 }
 
 const slateMembers: DigitalMemberCard[] = [
   {
     id: 'mohamed-elhoby',
     memberNumber: 'MSC-2026-001',
+    fullName: 'محمد الهوبي',
     name: 'محمد الهوبي',
     role: 'رئيس مجلس الإدارة · قائمة التغيير والتطوير',
-    sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
+    sector: 'قطاع الهندسة الإذاعية · نادي الإعلاميين الرياضي — ٦ أكتوبر',
     status: 'عضوية سارية · عضو عامل',
     image: '/mohamed-elhoby.jpg',
+    family: [],
   },
   {
     id: 'ahmed-heba',
     memberNumber: 'MSC-2026-002',
+    fullName: 'أحمد هيبة',
     name: 'أحمد هيبة',
     role: 'عضو قائمة التغيير والتطوير',
-    sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
+    sector: 'نادي الإعلاميين الرياضي — ٦ أكتوبر',
     status: 'عضوية سارية · عضو عامل',
     image: '/ahmed-heba.jpg',
+    family: [],
   },
   {
     id: 'sayed-diab',
     memberNumber: 'MSC-2026-003',
+    fullName: 'سيد دياب',
     name: 'سيد دياب',
     role: 'عضو قائمة التغيير والتطوير',
-    sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
+    sector: 'نادي الإعلاميين الرياضي — ٦ أكتوبر',
     status: 'عضوية سارية · عضو عامل',
     image: '/sayed-diab.jpg',
+    family: [],
   },
   {
     id: 'ahmed-gad',
-    memberNumber: 'MSC-2026-004',
+    memberNumber: '١٧٧٤٤',
+    fullName: 'احمد محمد جاد احمد',
+    nickname: 'احمد جاد',
     name: 'أحمد جاد',
-    role: 'عضو قائمة التغيير والتطوير',
-    sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
+    role: 'عضو عامل · قائمة التغيير والتطوير',
+    sector: 'قطاع التليفزيون · نادي الإعلاميين الرياضي — ٦ أكتوبر',
     status: 'عضوية سارية · عضو عامل',
     image: '/ahmed-gad.jpg',
+    defaultPhone: '',
+    family: [],
   },
   {
     id: 'yassin-elfeky',
     memberNumber: 'MSC-2026-005',
+    fullName: 'ياسين الفقي',
     name: 'ياسين الفقي',
     role: 'عضو قائمة التغيير والتطوير',
-    sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
+    sector: 'نادي الإعلاميين الرياضي — ٦ أكتوبر',
     status: 'عضوية سارية · عضو عامل',
     image: '/yassin-elfeky.jpg',
+    family: [],
   },
   {
     id: 'mohamed-tarek',
     memberNumber: 'MSC-2026-006',
+    fullName: 'محمد طارق',
     name: 'محمد طارق',
     role: 'عضو قائمة التغيير والتطوير',
-    sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
+    sector: 'نادي الإعلاميين الرياضي — ٦ أكتوبر',
     status: 'عضوية سارية · عضو عامل',
     image: '/mohamed-tarek.jpg',
+    family: [],
   },
   {
     id: 'hossam-samir',
     memberNumber: 'MSC-2026-007',
+    fullName: 'حسام سمير',
     name: 'حسام سمير',
     role: 'عضو قائمة التغيير والتطوير',
-    sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
+    sector: 'نادي الإعلاميين الرياضي — ٦ أكتوبر',
     status: 'عضوية سارية · عضو عامل',
     image: '/hossam-samir.jpg',
+    family: [],
   },
   {
     id: 'mohamed-farouk',
     memberNumber: 'MSC-2026-008',
+    fullName: 'محمد فاروق',
     name: 'محمد فاروق',
     role: 'عضو قائمة التغيير والتطوير',
-    sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
+    sector: 'نادي الإعلاميين الرياضي — ٦ أكتوبر',
     status: 'عضوية سارية · عضو عامل',
     image: '/mohamed-farouk.jpg',
+    family: [],
   },
   {
     id: 'hassan-bahy',
     memberNumber: 'MSC-2026-009',
+    fullName: 'حسن بهي',
     name: 'حسن بهي',
     role: 'عضو قائمة التغيير والتطوير',
-    sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
+    sector: 'نادي الإعلاميين الرياضي — ٦ أكتوبر',
     status: 'عضوية سارية · عضو عامل',
     image: '/hassan-bahy.jpg',
+    family: [],
   },
 ]
 
@@ -159,8 +192,8 @@ function MemberQrCode({ payload, label }: { payload: string; label: string }) {
   return (
     <svg
       viewBox={`0 0 ${size} ${size}`}
-      width="124"
-      height="124"
+      width="128"
+      height="128"
       role="img"
       aria-label={`رمز QR لبطاقة ${label}`}
       className="digital-id-qr-svg"
@@ -265,14 +298,88 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
   const [darkMode, setDarkMode] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
-  const [selectedMemberId, setSelectedMemberId] = useState<string>(slateMembers[0].id)
+  const [selectedMemberId, setSelectedMemberId] = useState<string>('ahmed-gad')
   const [copiedCard, setCopiedCard] = useState(false)
+  const [scanOpen, setScanOpen] = useState(false)
+
+  const [memberPhones, setMemberPhones] = useState<Record<string, string>>({
+    'ahmed-gad': '',
+  })
+  const [familyByMember, setFamilyByMember] = useState<Record<string, FamilyMemberCard[]>>({})
+  const [familyName, setFamilyName] = useState('')
+  const [familyRelation, setFamilyRelation] = useState('زوجة')
+  const [familyMemberNumber, setFamilyMemberNumber] = useState('')
+  const [familyImage, setFamilyImage] = useState('')
+  const [familyPhone, setFamilyPhone] = useState('')
 
   const activeMember = slateMembers.find((m) => m.id === selectedMemberId) ?? slateMembers[0]
-  const qrPayload = `QAYIMAT|${activeMember.memberNumber}|${activeMember.name}|MSC-6OCT`
+  const currentPhone = (memberPhones[activeMember.id] ?? activeMember.defaultPhone ?? '').trim()
+  const currentFamily = familyByMember[activeMember.id] ?? activeMember.family ?? []
+
+  const familyQrSummary = currentFamily
+    .map((f) => `${f.name} (${f.relation}) #${f.memberNumber || '-'}${f.phone ? ` [ت:${f.phone}]` : ''}`)
+    .join(' | ')
+
+  const qrPayload = [
+    'QAYIMAT_CARD',
+    `NAME:${activeMember.fullName}`,
+    `SECTOR:${activeMember.sector}`,
+    `MEMBER_NO:${activeMember.memberNumber}`,
+    `STATUS:${activeMember.status}`,
+    ...(currentPhone ? [`PHONE:${currentPhone}`] : []),
+    `FAMILY_COUNT:${currentFamily.length}`,
+    ...(familyQrSummary ? [`FAMILY:${familyQrSummary}`] : []),
+  ].join(' || ')
+
+  function handleAddFamilyMember(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!familyName.trim()) return
+    const newEntry: FamilyMemberCard = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      name: familyName.trim(),
+      relation: familyRelation.trim() || 'فرد أسرة',
+      memberNumber: familyMemberNumber.trim() || 'غير محدد',
+      image: familyImage.trim() || logoUrl,
+      phone: familyPhone.trim() || undefined,
+    }
+    setFamilyByMember((prev) => ({
+      ...prev,
+      [activeMember.id]: [...(prev[activeMember.id] ?? activeMember.family ?? []), newEntry],
+    }))
+    setFamilyName('')
+    setFamilyMemberNumber('')
+    setFamilyImage('')
+    setFamilyPhone('')
+  }
+
+  function handleRemoveFamilyMember(entryId: string) {
+    setFamilyByMember((prev) => ({
+      ...prev,
+      [activeMember.id]: (prev[activeMember.id] ?? activeMember.family ?? []).filter((item) => item.id !== entryId),
+    }))
+  }
 
   function handleCopyCardInfo() {
-    const text = `بطاقة عضوية رقمية — قائمة التغيير والتطوير\nالاسم: ${activeMember.name}\nرقم العضوية: ${activeMember.memberNumber}\nالحالة: ${activeMember.status}\nالجهة: ${activeMember.sector}`
+    const familyLines = currentFamily.length
+      ? `\nبيانات الأسرة (${currentFamily.length}):\n` +
+        currentFamily
+          .map(
+            (f, idx) =>
+              `${idx + 1}. ${f.name} (${f.relation}) — رقم العضوية: ${f.memberNumber}${f.phone ? ` — تليفون (اختياري): ${f.phone}` : ''}`,
+          )
+          .join('\n')
+      : '\nبيانات الأسرة: لا يوجد أفراد مضافون حالياً'
+
+    const text = [
+      'بطاقة عضوية رقمية — قائمة التغيير والتطوير',
+      `الاسم: ${activeMember.fullName}${activeMember.nickname ? ` (${activeMember.nickname})` : ''}`,
+      `القطاع: ${activeMember.sector}`,
+      `رقم العضوية: ${activeMember.memberNumber}`,
+      `الحالة: ${activeMember.status}`,
+      ...(currentPhone ? [`رقم التليفون (اختياري): ${currentPhone}`] : []),
+      familyLines,
+    ].join('\n')
+
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       navigator.clipboard.writeText(text).catch(() => {})
     }
@@ -476,7 +583,7 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           display: grid;
           grid-template-columns: 1fr auto;
           gap: 20px;
-          align-items: center;
+          align-items: start;
           padding: 22px;
           border-radius: 20px;
           background: linear-gradient(135deg, #0f233c 0%, #19375c 100%);
@@ -489,8 +596,10 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
             text-align: center;
           }
           .digital-id-profile,
-          .digital-id-actions {
+          .digital-id-actions,
+          .digital-id-qr-box {
             justify-content: center;
+            margin-inline: auto;
           }
         }
         .digital-id-profile {
@@ -529,7 +638,32 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           margin: 0;
           font-size: 0.88rem;
           color: #f1f5f9 !important;
-          line-height: 1.55;
+          line-height: 1.6;
+        }
+        .digital-id-phone-row {
+          margin-top: 12px;
+          display: flex;
+          flex-direction: column;
+          gap: 5px;
+          max-width: 340px;
+        }
+        .digital-id-phone-label {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 0.8rem;
+          font-weight: 700;
+          color: #f3d078 !important;
+        }
+        .digital-id-phone-input {
+          width: 100%;
+          padding: 8px 12px;
+          border-radius: 10px;
+          border: 1px solid rgba(243, 208, 120, 0.45);
+          background-color: rgba(255, 255, 255, 0.96);
+          color: #0f233c;
+          font-size: 0.86rem;
+          font-weight: 600;
         }
         .digital-id-qr-box {
           display: flex;
@@ -591,6 +725,112 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           color: #0f233c !important;
           stroke: #0f233c !important;
         }
+        .digital-id-scan-preview {
+          margin-top: 14px;
+          padding: 14px;
+          border-radius: 14px;
+          background-color: rgba(255, 255, 255, 0.08);
+          border: 1px dashed rgba(243, 208, 120, 0.55);
+          font-size: 0.84rem;
+          color: #f8fafc;
+          line-height: 1.65;
+        }
+        .digital-id-family-panel {
+          margin-top: 18px;
+          padding: 18px;
+          border-radius: 18px;
+          background-color: #f8fafc;
+          border: 1px solid rgba(15, 35, 60, 0.14);
+        }
+        .theme-dark .digital-id-family-panel {
+          background-color: #132337;
+          border-color: rgba(243, 208, 120, 0.24);
+        }
+        .digital-id-family-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-bottom: 12px;
+        }
+        .digital-id-family-title {
+          margin: 0;
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          font-size: 1rem;
+          font-weight: 800;
+        }
+        .digital-id-family-form {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+          gap: 10px;
+          margin-bottom: 14px;
+        }
+        .digital-id-family-input {
+          padding: 8px 11px;
+          border-radius: 10px;
+          border: 1px solid rgba(15, 35, 60, 0.22);
+          background-color: #ffffff;
+          color: #0f233c;
+          font-size: 0.84rem;
+        }
+        .digital-id-family-submit {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          padding: 8px 14px;
+          border-radius: 10px;
+          border: none;
+          background-color: #0f233c;
+          color: #f3d078;
+          font-size: 0.84rem;
+          font-weight: 800;
+          cursor: pointer;
+        }
+        .digital-id-family-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+          gap: 12px;
+        }
+        .digital-id-family-card {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          padding: 10px 12px;
+          border-radius: 14px;
+          background-color: #ffffff;
+          border: 1px solid rgba(15, 35, 60, 0.14);
+          color: #0f233c;
+        }
+        .theme-dark .digital-id-family-card {
+          background-color: #1b304b;
+          color: #f8fafc;
+          border-color: rgba(243, 208, 120, 0.24);
+        }
+        .digital-id-family-info {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          min-width: 0;
+        }
+        .digital-id-family-avatar {
+          width: 44px;
+          height: 44px;
+          border-radius: 10px;
+          object-fit: cover;
+          flex-shrink: 0;
+        }
+        .digital-id-family-remove {
+          border: none;
+          background: transparent;
+          color: #b91c1c;
+          cursor: pointer;
+          padding: 4px;
+        }
         @media print {
           .topline,
           .site-header,
@@ -598,6 +838,9 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           .search-ribbon,
           .digital-id-selector,
           .digital-id-actions,
+          .digital-id-phone-row,
+          .digital-id-family-form,
+          .digital-id-family-remove,
           .site-footer {
             display: none !important;
           }
@@ -674,7 +917,7 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
             <span className="kicker"><IdCard size={15} aria-hidden="true" /> التحول الرقمي</span>
             <h2>بطاقة العضوية الرقمية <em>(QR Code)</em></h2>
           </div>
-          <p>نموذج تفاعلي لبطاقة العضوية الرقمية لأعضاء قائمة التغيير والتطوير الـ ٩ بنادي الإعلاميين الرياضي — ٦ أكتوبر.</p>
+          <p>نموذج تفاعلي لبطاقة العضوية الرقمية لأعضاء قائمة التغيير والتطوير الـ ٩ وربطها بالعضوية والأسرة في نادي الإعلاميين الرياضي — ٦ أكتوبر.</p>
         </div>
 
         <div className="digital-id-selector" role="tablist" aria-label="اختيار عضو القائمة لعرض بطاقته الرقمية">
@@ -702,19 +945,45 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
         <article className="digital-id-card">
           <div>
             <div className="digital-id-profile">
-              <img src={activeMember.image} alt={activeMember.name} className="digital-id-avatar" />
+              <img src={activeMember.image} alt={activeMember.fullName} className="digital-id-avatar" />
               <div>
                 <span className="digital-id-badge">
                   <QrCode size={14} aria-hidden="true" />
                   بطاقة عضوية رقمية موثقة
                 </span>
-                <h3 className="digital-id-name">{activeMember.name}</h3>
+                <h3 className="digital-id-name">{activeMember.fullName}</h3>
                 <p className="digital-id-meta">
                   {activeMember.role} · {activeMember.sector}
                   <br />
                   رقم العضوية: <strong>{activeMember.memberNumber}</strong> · {activeMember.status}
+                  {currentPhone ? (
+                    <>
+                      <br />
+                      رقم التليفون (اختياري): <strong>{currentPhone}</strong>
+                    </>
+                  ) : null}
                 </p>
               </div>
+            </div>
+
+            <div className="digital-id-phone-row">
+              <label htmlFor="member-optional-phone" className="digital-id-phone-label">
+                <Phone size={13} aria-hidden="true" />
+                رقم التليفون (اختياري)
+              </label>
+              <input
+                id="member-optional-phone"
+                type="tel"
+                value={currentPhone}
+                onChange={(e) =>
+                  setMemberPhones((prev) => ({
+                    ...prev,
+                    [activeMember.id]: e.target.value,
+                  }))
+                }
+                placeholder="اختياري — اتركه فارغاً أو أدخل رقم التليفون"
+                className="digital-id-phone-input"
+              />
             </div>
 
             <div className="digital-id-actions">
@@ -726,14 +995,120 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
                 <Printer size={15} color="#ffffff" aria-hidden="true" />
                 <span style={{ color: '#ffffff' }}>طباعة البطاقة</span>
               </button>
+              <button type="button" className="digital-id-btn" style={{ color: '#ffffff' }} onClick={() => setScanOpen((prev) => !prev)}>
+                <ScanLine size={15} color="#ffffff" aria-hidden="true" />
+                <span style={{ color: '#ffffff' }}>{scanOpen ? 'إخفاء معاينة QR' : 'معاينة بيانات QR والأسرة'}</span>
+              </button>
             </div>
+
+            {scanOpen && (
+              <div className="digital-id-scan-preview">
+                <strong>محتوى رمز QR للعضوية والأسرة:</strong>
+                <div>الاسم: {activeMember.fullName}</div>
+                <div>القطاع: {activeMember.sector}</div>
+                <div>رقم العضوية: {activeMember.memberNumber}</div>
+                <div>رقم التليفون (اختياري): {currentPhone || 'غير مضاف (اختياري)'}</div>
+                <div>عدد أفراد الأسرة المرتبطين: {currentFamily.length}</div>
+              </div>
+            )}
           </div>
 
           <div className="digital-id-qr-box">
-            <MemberQrCode payload={qrPayload} label={activeMember.name} />
+            <MemberQrCode payload={qrPayload} label={activeMember.fullName} />
             <span className="digital-id-qr-code">{activeMember.memberNumber}</span>
           </div>
         </article>
+
+        <div className="digital-id-family-panel">
+          <div className="digital-id-family-head">
+            <h4 className="digital-id-family-title">
+              <Users size={17} aria-hidden="true" />
+              بيانات الأسرة وأرقام وصور العضويات ({currentFamily.length})
+            </h4>
+            <a href="#members-database" className="text-link">
+              الذهاب إلى قاعدة بيانات الأعضاء ←
+            </a>
+          </div>
+
+          <form className="digital-id-family-form" onSubmit={handleAddFamilyMember}>
+            <input
+              type="text"
+              value={familyName}
+              onChange={(e) => setFamilyName(e.target.value)}
+              placeholder="اسم فرد الأسرة"
+              className="digital-id-family-input"
+              required
+            />
+            <select
+              value={familyRelation}
+              onChange={(e) => setFamilyRelation(e.target.value)}
+              aria-label="صلة القرابة"
+              className="digital-id-family-input"
+            >
+              <option value="زوجة">زوجة</option>
+              <option value="زوج">زوج</option>
+              <option value="ابن">ابن</option>
+              <option value="ابنة">ابنة</option>
+            </select>
+            <input
+              type="text"
+              value={familyMemberNumber}
+              onChange={(e) => setFamilyMemberNumber(e.target.value)}
+              placeholder="رقم عضوية الفرد"
+              className="digital-id-family-input"
+            />
+            <input
+              type="text"
+              value={familyImage}
+              onChange={(e) => setFamilyImage(e.target.value)}
+              placeholder="مسار صورة العضوية (مثال: /family-1.jpg)"
+              className="digital-id-family-input"
+            />
+            <input
+              type="tel"
+              value={familyPhone}
+              onChange={(e) => setFamilyPhone(e.target.value)}
+              placeholder="رقم التليفون (اختياري)"
+              className="digital-id-family-input"
+            />
+            <button type="submit" className="digital-id-family-submit">
+              <Plus size={15} aria-hidden="true" />
+              <span>إضافة فرد للأسرة</span>
+            </button>
+          </form>
+
+          {currentFamily.length > 0 ? (
+            <div className="digital-id-family-grid">
+              {currentFamily.map((member) => (
+                <div key={member.id} className="digital-id-family-card">
+                  <div className="digital-id-family-info">
+                    <img src={member.image || logoUrl} alt={member.name} className="digital-id-family-avatar" />
+                    <div>
+                      <strong>{member.name}</strong>
+                      <div style={{ fontSize: '0.78rem', opacity: 0.85 }}>{member.relation}</div>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700 }}>رقم العضوية: {member.memberNumber}</div>
+                      {member.phone ? (
+                        <div style={{ fontSize: '0.75rem', opacity: 0.85 }}>تليفون (اختياري): {member.phone}</div>
+                      ) : null}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label={`حذف ${member.name}`}
+                    onClick={() => handleRemoveFamilyMember(member.id)}
+                    className="digital-id-family-remove"
+                  >
+                    <Trash2 size={16} aria-hidden="true" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p style={{ margin: 0, fontSize: '0.84rem', opacity: 0.85 }}>
+              يمكنك إضافة أفراد الأسرة وأرقام وصور عضوياتهم ليظهروا ضمن بيانات العضوية ورمز QR.
+            </p>
+          )}
+        </div>
       </section>
 
       <ProgramSection />
