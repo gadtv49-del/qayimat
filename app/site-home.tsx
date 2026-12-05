@@ -718,13 +718,13 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
             </div>
 
             <div className="digital-id-actions">
-              <button type="button" className="digital-id-btn" onClick={handleCopyCardInfo}>
-                {copiedCard ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
-                <span>{copiedCard ? 'تم نسخ بيانات البطاقة' : 'نسخ بيانات العضوية'}</span>
+              <button type="button" className="digital-id-btn" style={{ color: '#ffffff' }} onClick={handleCopyCardInfo}>
+                {copiedCard ? <Check size={15} color="#ffffff" aria-hidden="true" /> : <Copy size={15} color="#ffffff" aria-hidden="true" />}
+                <span style={{ color: '#ffffff' }}>{copiedCard ? 'تم نسخ بيانات البطاقة' : 'نسخ بيانات العضوية'}</span>
               </button>
-              <button type="button" className="digital-id-btn" onClick={() => window.print()}>
-                <Printer size={15} aria-hidden="true" />
-                <span>طباعة البطاقة</span>
+              <button type="button" className="digital-id-btn" style={{ color: '#ffffff' }} onClick={() => window.print()}>
+                <Printer size={15} color="#ffffff" aria-hidden="true" />
+                <span style={{ color: '#ffffff' }}>طباعة البطاقة</span>
               </button>
             </div>
           </div>
