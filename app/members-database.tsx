@@ -453,23 +453,9 @@ export default function MembersDatabaseSection() {
       ...(familyQrText ? [`FAMILY:${familyQrText}`] : []),
     ].join(' || ')
 
-    const whiteBtnStyle = {
-      display: 'inline-flex',
-      alignItems: 'center',
-      gap: '6px',
-      padding: '8px 14px',
-      borderRadius: '999px',
-      border: '1.5px solid #f3d078',
-      backgroundColor: '#1c3d66',
-      color: '#ffffff',
-      fontSize: '0.82rem',
-      fontWeight: 700,
-      cursor: 'pointer',
-    } as const
-
     return (
       <div
-        className="digital-card-box"
+        className="qayimat-digital-card-panel"
         style={{
           marginTop: '14px',
           padding: '16px',
@@ -605,32 +591,29 @@ export default function MembersDatabaseSection() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '12px' }}>
           <button
             type="button"
-            className="digital-card-white-btn"
-            style={whiteBtnStyle}
+            className="qayimat-white-action-btn"
             onClick={() => handleCopyDigitalCard(member)}
           >
             {isCopied ? <Check size={14} color="#ffffff" /> : <Copy size={14} color="#ffffff" />}
-            <span style={{ color: '#ffffff' }}>{isCopied ? 'تم النسخ' : 'نسخ بيانات البطاقة'}</span>
+            <span>{isCopied ? 'تم النسخ' : 'نسخ بيانات البطاقة'}</span>
           </button>
 
           <button
             type="button"
-            className="digital-card-white-btn"
-            style={whiteBtnStyle}
+            className="qayimat-white-action-btn"
             onClick={() => window.print()}
           >
             <Printer size={14} color="#ffffff" />
-            <span style={{ color: '#ffffff' }}>طباعة البطاقة</span>
+            <span>طباعة البطاقة</span>
           </button>
 
           <button
             type="button"
-            className="digital-card-white-btn"
-            style={whiteBtnStyle}
+            className="qayimat-white-action-btn"
             onClick={() => setScanOpenKey(isScanOpen ? null : key)}
           >
             <ScanLine size={14} color="#ffffff" />
-            <span style={{ color: '#ffffff' }}>{isScanOpen ? 'إخفاء بيانات المسح' : 'معاينة بيانات QR والأسرة'}</span>
+            <span>{isScanOpen ? 'إخفاء بيانات المسح' : 'معاينة بيانات QR والأسرة'}</span>
           </button>
         </div>
 
@@ -810,16 +793,37 @@ export default function MembersDatabaseSection() {
         .active-status-dot {
           animation: activePulse 1.8s ease-in-out infinite;
         }
-        .digital-card-trigger-btn,
-        .digital-card-box .digital-card-white-btn {
+        .members-db-section .digital-card-trigger-btn,
+        .members-db-section .qayimat-digital-card-panel .qayimat-white-action-btn,
+        .theme-dark .members-db-section .digital-card-trigger-btn,
+        .theme-dark .members-db-section .qayimat-digital-card-panel .qayimat-white-action-btn {
           color: #ffffff !important;
+          -webkit-text-fill-color: #ffffff !important;
         }
-        .digital-card-trigger-btn span,
-        .digital-card-trigger-btn svg,
-        .digital-card-box .digital-card-white-btn span,
-        .digital-card-box .digital-card-white-btn svg {
+        .members-db-section .digital-card-trigger-btn *,
+        .members-db-section .qayimat-digital-card-panel .qayimat-white-action-btn *,
+        .theme-dark .members-db-section .digital-card-trigger-btn *,
+        .theme-dark .members-db-section .qayimat-digital-card-panel .qayimat-white-action-btn * {
           color: #ffffff !important;
+          -webkit-text-fill-color: #ffffff !important;
           stroke: #ffffff !important;
+        }
+        .qayimat-white-action-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 8px 14px;
+          border-radius: 999px;
+          border: 1.5px solid #f3d078;
+          background-color: #1c3d66;
+          color: #ffffff;
+          font-size: 0.82rem;
+          font-weight: 700;
+          cursor: pointer;
+          transition: all 0.18s ease;
+        }
+        .qayimat-white-action-btn:hover {
+          background-color: #275287;
         }
         .digital-card-trigger-btn {
           display: inline-flex;
@@ -947,11 +951,10 @@ export default function MembersDatabaseSection() {
                           <button
                             type="button"
                             className="digital-card-trigger-btn"
-                            style={{ color: '#ffffff' }}
                             onClick={() => setOpenCardKey(isOpen ? null : key)}
                           >
                             <IdCard size={14} color="#ffffff" aria-hidden="true" />
-                            <span style={{ color: '#ffffff' }}>{isOpen ? 'إغلاق البطاقة' : 'البطاقة العضوية الرقمية'}</span>
+                            <span>{isOpen ? 'إغلاق البطاقة' : 'البطاقة العضوية الرقمية'}</span>
                           </button>
                         </td>
                       </tr>
@@ -1041,11 +1044,10 @@ export default function MembersDatabaseSection() {
                       <button
                         type="button"
                         className="digital-card-trigger-btn"
-                        style={{ color: '#ffffff' }}
                         onClick={() => setOpenCardKey(isOpen ? null : key)}
                       >
                         <IdCard size={14} color="#ffffff" aria-hidden="true" />
-                        <span style={{ color: '#ffffff' }}>{isOpen ? 'إغلاق البطاقة العضوية الرقمية' : 'البطاقة العضوية الرقمية'}</span>
+                        <span>{isOpen ? 'إغلاق البطاقة العضوية الرقمية' : 'البطاقة العضوية الرقمية'}</span>
                       </button>
                     </div>
 
