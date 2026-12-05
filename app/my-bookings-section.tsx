@@ -219,15 +219,12 @@ export default function MyBookingsSection() {
       }}
     >
       <style>{`
-        #my-bookings .slot-btn,
-        #my-bookings .slot-btn:disabled {
+        #my-bookings .slot-card,
+        #my-bookings .slot-card * {
           color: #ffffff !important;
         }
-        #my-bookings .slot-time {
-          color: #ffffff !important;
-        }
-        #my-bookings .slot-note {
-          color: #e2e8f0 !important;
+        #my-bookings .slot-time-label {
+          color: #fde68a !important;
         }
       `}</style>
 
@@ -539,12 +536,19 @@ export default function MyBookingsSection() {
             const isChosen = selectedSlotId === slot.id
 
             return (
-              <button
+              <div
                 key={slot.id}
-                type="button"
-                className="slot-btn"
-                disabled={isBusy}
+                role="button"
+                tabIndex={isBusy ? -1 : 0}
+                aria-disabled={isBusy}
+                className="slot-card"
                 onClick={() => !isBusy && setSelectedSlotId(slot.id)}
+                onKeyDown={(e) => {
+                  if (!isBusy && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault()
+                    setSelectedSlotId(slot.id)
+                  }
+                }}
                 style={{
                   textAlign: 'right',
                   padding: '12px',
@@ -565,7 +569,15 @@ export default function MyBookingsSection() {
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                  <span className="slot-time" style={{ fontSize: '0.86rem', fontWeight: 800, color: '#ffffff' }}>
+                  <span
+                    className="slot-time-label"
+                    style={{
+                      fontSize: '0.88rem',
+                      fontWeight: 800,
+                      color: '#fde68a',
+                      textShadow: '0 1px 2px rgba(0,0,0,0.6)',
+                    }}
+                  >
                     {slot.label}
                   </span>
                   <span
@@ -581,14 +593,14 @@ export default function MyBookingsSection() {
                     {slot.status}
                   </span>
                 </div>
-                <div className="slot-note" style={{ marginTop: '6px', fontSize: '0.76rem', color: '#e2e8f0' }}>
+                <div style={{ marginTop: '6px', fontSize: '0.76rem', color: '#f1f5f9' }}>
                   {isBusy
                     ? slot.note || 'الفترة مشغولة حالياً'
                     : isChosen
                       ? 'محددة للمعاينة التجريبية'
                       : slot.note || 'اضغط لتحديد هذه الفترة المتاحة'}
                 </div>
-              </button>
+              </div>
             )
           })}
         </div>
