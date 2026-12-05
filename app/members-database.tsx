@@ -407,18 +407,18 @@ export default function MembersDatabaseSection() {
         familyList
           .map(
             (f, idx) =>
-              `${idx + 1}. ${f.name} (${f.relation}) — رقم العضوية: ${f.memberNumber}${f.phone ? ` — تليفون (اختياري): ${f.phone}` : ''}`,
+              `${idx + 1}. ${f.name} (${f.relation}) — رقم عضوية: ${f.memberNumber}${f.phone ? ` — تليفون (اختياري): ${f.phone}` : ''}`,
           )
           .join('\n')
       : '\nبيانات الأسرة: لا يوجد أفراد مضافون حالياً'
 
     const payloadText = [
       'بطاقة عضوية رقمية — نادي الإعلاميين الرياضي (٦ أكتوبر)',
-      `الاسم: ${member.name}${member.nickname ? ` (${member.nickname})` : ''}`,
-      `القطاع: ${member.sector}`,
-      `رقم العضوية: ${member.membershipNumber || 'غير مسجل'}`,
-      `الصفة/الحالة: ${member.membershipStatus || 'عضو'} · سارية`,
-      ...(phoneVal ? [`رقم التليفون (اختياري): ${phoneVal}`] : []),
+      `اسم: ${member.name}${member.nickname ? ` (${member.nickname})` : ''}`,
+      `قطاع: ${member.sector}`,
+      `رقم عضوية: ${member.membershipNumber || 'غير مسجل'}`,
+      `صفة/حالة: ${member.membershipStatus || 'عضو'} · سارية`,
+      ...(phoneVal ? [`رقم تليفون (اختياري): ${phoneVal}`] : []),
       familyText,
     ].join('\n')
 
@@ -525,9 +525,9 @@ export default function MembersDatabaseSection() {
                 {member.name}
               </h4>
               <div style={{ fontSize: '0.84rem', color: '#f1f5f9', lineHeight: 1.55 }}>
-                القطاع: <strong>{member.sector}</strong>
+                قطاع: <strong>{member.sector}</strong>
                 <br />
-                رقم العضوية: <strong>{member.membershipNumber || 'غير مسجل'}</strong> · {member.membershipStatus || 'عضو'} · سارية
+                رقم عضوية: <strong>{member.membershipNumber || 'غير مسجل'}</strong> · {member.membershipStatus || 'عضو'} · سارية
                 {phoneVal ? (
                   <>
                     <br />
@@ -563,7 +563,7 @@ export default function MembersDatabaseSection() {
             style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.78rem', fontWeight: 700, color: '#f3d078', marginBottom: '4px' }}
           >
             <Phone size={12} aria-hidden="true" />
-            رقم التليفون (اختياري)
+            رقم تليفون (اختياري)
           </label>
           <input
             id={`opt-phone-${key}`}
@@ -575,7 +575,7 @@ export default function MembersDatabaseSection() {
                 [key]: e.target.value,
               }))
             }
-            placeholder="اختياري — اتركه فارغاً أو أدخل رقم التليفون"
+            placeholder="اختياري — اتركه فارغاً أو أدخل رقم تليفون"
             style={{
               width: '100%',
               padding: '7px 11px',
@@ -630,7 +630,7 @@ export default function MembersDatabaseSection() {
               color: '#ffffff',
             }}
           >
-            <strong>بيانات عضو والأسرة عند مسح رمز QR:</strong>
+            <strong>بيانات عضو وأسرة عند مسح رمز QR:</strong>
             <div>عضو: {member.name} — {member.sector}</div>
             <div>رقم عضوية: {member.membershipNumber || 'غير مسجل'}</div>
             <div>رقم تليفون (اختياري): {phoneVal || 'غير مضاف (اختياري)'}</div>
@@ -793,6 +793,15 @@ export default function MembersDatabaseSection() {
         .active-status-dot {
           animation: activePulse 1.8s ease-in-out infinite;
         }
+        @media (max-width: 768px) {
+          .members-db-section .members-db-table-wrap {
+            display: none !important;
+          }
+          .members-db-section .members-db-cards {
+            display: grid !important;
+            gap: 14px !important;
+          }
+        }
         .members-db-section .digital-card-trigger-btn,
         .members-db-section .qayimat-digital-card-panel .qayimat-white-action-btn,
         .theme-dark .members-db-section .digital-card-trigger-btn,
@@ -854,7 +863,7 @@ export default function MembersDatabaseSection() {
           </h2>
         </div>
         <p>
-          اختر القطاع لعرض عضوية عادية أولاً ثم بطاقة عضوية رقمية أسفلها مباشرة مع بيانات أسرة.
+          اختر قطاع لعرض عضوية عادية أولاً ثم بطاقة عضوية رقمية أسفلها مباشرة مع بيانات أسرة.
         </p>
       </div>
 
@@ -885,8 +894,8 @@ export default function MembersDatabaseSection() {
               style={{ width: '100%' }}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={`ابحث في ${activeTab} بالاسم أو رقم الهاتف...`}
-              aria-label="ابحث في قاعدة بيانات الأعضاء"
+              placeholder={`ابحث في ${activeTab} بالاسم أو رقم هاتف...`}
+              aria-label="ابحث في قاعدة بيانات أعضاء"
             />
           </div>
           <div className="members-db-count" aria-live="polite">
@@ -897,7 +906,7 @@ export default function MembersDatabaseSection() {
         {filteredMembers.length === 0 ? (
           <div className="members-db-empty">
             <p>لا توجد سجلات مطابقة في «{activeTab}» حالياً.</p>
-            <span>جرّب تعديل كلمة البحث، أو أضف سجلات الأعضاء في قائمة البيانات.</span>
+            <span>جرّب تعديل كلمة بحث، أو أضف سجلات أعضاء في قائمة بيانات.</span>
           </div>
         ) : (
           <>
@@ -964,22 +973,12 @@ export default function MembersDatabaseSection() {
               </table>
             </div>
 
-            {openCardKey && filteredMembers.some((m) => getMemberKey(m) === openCardKey) && (
-              <div style={{ marginTop: '14px' }}>
-                {filteredMembers
-                  .filter((m) => getMemberKey(m) === openCardKey)
-                  .map((m) => (
-                    <div key={`desktop-card-${getMemberKey(m)}`}>{renderDigitalCardBelowMember(m)}</div>
-                  ))}
-              </div>
-            )}
-
             <div className="members-db-cards">
               {filteredMembers.map((member, idx) => {
                 const key = getMemberKey(member)
                 const isOpen = openCardKey === key
                 return (
-                  <article className="members-db-card" key={`mobile-card-${key}-${idx}`}>
+                  <article className="members-db-card" key={`card-${key}-${idx}`}>
                     {/* 1. عضوية عادية أولاً */}
                     <div className="members-db-card-top">
                       <span className="members-db-sector-badge">• {member.sector}</span>
@@ -1039,7 +1038,7 @@ export default function MembersDatabaseSection() {
                       )}
                     </dl>
 
-                    {/* زر فتح بطاقة عضوية رقمية أسفل عضوية عادية */}
+                    {/* 2. زر بطاقة عضوية رقمية ثم بطاقة واحدة أسفلها مباشرة */}
                     <div style={{ marginTop: '12px' }}>
                       <button
                         type="button"
@@ -1051,7 +1050,6 @@ export default function MembersDatabaseSection() {
                       </button>
                     </div>
 
-                    {/* 2. بطاقة عضوية رقمية واحدة أسفل عضوية عادية مباشرة */}
                     {isOpen && renderDigitalCardBelowMember(member)}
                   </article>
                 )
