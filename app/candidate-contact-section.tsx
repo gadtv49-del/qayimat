@@ -35,6 +35,8 @@ export function CandidateContactSection({
   const selectedCandidate =
     candidates.find((c) => c.id === selectedCandidateId) ?? candidates[0]
 
+  const activeCandidateName = selectedCandidate?.name?.trim() || 'مرشح بالقائمة'
+
   const candidateQuestions = submissions.filter((item) => {
     if (!selectedCandidate) return false
     return (
@@ -45,7 +47,7 @@ export function CandidateContactSection({
 
   async function handleSendMessage(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!selectedCandidate || !messageText.trim()) {
+    if (!messageText.trim()) {
       setFeedbackMessage({
         type: 'error',
         text: 'من فضلك اختر المرشح واكتب رسالتك أو سؤالك أولاً.',
@@ -64,9 +66,9 @@ export function CandidateContactSection({
           type: 'candidate_question',
           authorName: senderName.trim() || 'عضو بالنادي',
           authorPhone: senderPhone.trim(),
-          targetCandidateId: selectedCandidate.id,
-          targetCandidateName: selectedCandidate.name,
-          title: `رسالة إلى ${selectedCandidate.name}`,
+          targetCandidateId: selectedCandidate?.id ?? '',
+          targetCandidateName: activeCandidateName,
+          title: `رسالة إلى ${activeCandidateName}`,
           details: messageText.trim(),
         }),
       })
@@ -92,7 +94,7 @@ export function CandidateContactSection({
       setMessageText('')
       setFeedbackMessage({
         type: 'success',
-        text: `تم إرسال رسالتك إلى ${selectedCandidate.name} بنجاح.`,
+        text: `تم إرسال رسالتك إلى ${activeCandidateName} بنجاح.`,
       })
     } catch {
       setFeedbackMessage({
@@ -137,20 +139,20 @@ export function CandidateContactSection({
               }}
             >
               <UserCheck size={16} />
-              <span>{candidate.name}</span>
+              <span>{candidate.name || 'مرشح بالقائمة'}</span>
             </button>
           )
         })}
       </div>
 
-      {selectedCandidate && (
-        <div className="candidate-contact-panel">
+      <div className="candidate-contact-panel">
+        {selectedCandidate && (
           <div className="candidate-profile-card">
             <div>
               <span className="candidate-role-badge">
                 {selectedCandidate.role || 'مرشح بالقائمة'}
               </span>
-              <h3>{selectedCandidate.name}</h3>
+              <h3>{activeCandidateName}</h3>
               {selectedCandidate.bio && <p>{selectedCandidate.bio}</p>}
             </div>
 
@@ -174,77 +176,77 @@ export function CandidateContactSection({
               )}
             </div>
           </div>
+        )}
 
-          <form className="contact-message-form" onSubmit={handleSendMessage}>
-            <h4>إرسال رسالة أو سؤال إلى {selectedCandidate.name}</h4>
+        <form className="contact-message-form" onSubmit={handleSendMessage}>
+          <h4>إرسال رسالة أو سؤال إلى {activeCandidateName}</h4>
 
-            <div className="form-row">
-              <label>
-                <span>الاسم</span>
-                <input
-                  type="text"
-                  value={senderName}
-                  onChange={(e) => setSenderName(e.target.value)}
-                  placeholder="اكتب اسمك (اختياري)"
-                />
-              </label>
-
-              <label>
-                <span>رقم الهاتف</span>
-                <input
-                  type="tel"
-                  value={senderPhone}
-                  onChange={(e) => setSenderPhone(e.target.value)}
-                  placeholder="رقم الهاتف للتواصل"
-                />
-              </label>
-            </div>
-
+          <div className="form-row">
             <label>
-              <span>الرسالة أو السؤال</span>
-              <textarea
-                rows={4}
-                required
-                value={messageText}
-                onChange={(e) => setMessageText(e.target.value)}
-                placeholder={`اكتب رسالتك أو استفسارك إلى ${selectedCandidate.name}...`}
+              <span>الاسم</span>
+              <input
+                type="text"
+                value={senderName}
+                onChange={(e) => setSenderName(e.target.value)}
+                placeholder="اكتب اسمك (اختياري)"
               />
             </label>
 
-            {feedbackMessage && (
-              <div
-                role="status"
-                className={
-                  feedbackMessage.type === 'success'
-                    ? 'form-feedback is-success'
-                    : 'form-feedback is-error'
-                }
-              >
-                {feedbackMessage.text}
-              </div>
-            )}
+            <label>
+              <span>رقم الهاتف</span>
+              <input
+                type="tel"
+                value={senderPhone}
+                onChange={(e) => setSenderPhone(e.target.value)}
+                placeholder="رقم الهاتف للتواصل"
+              />
+            </label>
+          </div>
 
-            <button type="submit" className="btn btn-primary" disabled={submitting}>
-              <Send size={16} />
-              <span>{submitting ? 'جاري الإرسال...' : 'إرسال الرسالة'}</span>
-            </button>
-          </form>
+          <label>
+            <span>الرسالة أو السؤال</span>
+            <textarea
+              rows={4}
+              required
+              value={messageText}
+              onChange={(e) => setMessageText(e.target.value)}
+              placeholder={`اكتب رسالتك أو استفسارك إلى ${activeCandidateName}...`}
+            />
+          </label>
 
-          {candidateQuestions.length > 0 && (
-            <div className="candidate-questions-list">
-              <h4>الأسئلة والرسائل المنشورة ({candidateQuestions.length})</h4>
-              <ul>
-                {candidateQuestions.map((item) => (
-                  <li key={item.id}>
-                    <strong>{item.authorName || 'عضو بالنادي'}</strong>
-                    <p>{item.details}</p>
-                  </li>
-                ))}
-              </ul>
+          {feedbackMessage && (
+            <div
+              role="status"
+              className={
+                feedbackMessage.type === 'success'
+                  ? 'form-feedback is-success'
+                  : 'form-feedback is-error'
+              }
+            >
+              {feedbackMessage.text}
             </div>
           )}
-        </div>
-      )}
+
+          <button type="submit" className="btn btn-primary" disabled={submitting}>
+            <Send size={16} />
+            <span>{submitting ? 'جاري الإرسال...' : 'إرسال الرسالة'}</span>
+          </button>
+        </form>
+
+        {candidateQuestions.length > 0 && (
+          <div className="candidate-questions-list">
+            <h4>الأسئلة والرسائل المنشورة ({candidateQuestions.length})</h4>
+            <ul>
+              {candidateQuestions.map((item) => (
+                <li key={item.id}>
+                  <strong>{item.authorName || 'عضو بالنادي'}</strong>
+                  <p>{item.details}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
     </section>
   )
 }
