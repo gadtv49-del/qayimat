@@ -11,7 +11,6 @@ import {
   MessageCircle,
   Phone,
   ShieldCheck,
-  Sparkles,
   Trophy,
   Upload,
   UserCheck,
@@ -230,24 +229,6 @@ export default function MyBookingsSection() {
         }}
       >
         <div>
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '7px',
-              padding: '5px 12px',
-              borderRadius: '999px',
-              fontSize: '0.78rem',
-              fontWeight: 700,
-              backgroundColor: 'rgba(212, 175, 55, 0.16)',
-              color: '#f3d27a',
-              border: '1px solid rgba(212, 175, 55, 0.35)',
-              marginBottom: '10px',
-            }}
-          >
-            <Sparkles size={14} />
-            المحور 03 — التطوير الخدمي وجودة الحياة
-          </span>
           <h2 id="my-bookings-heading" style={{ margin: 0, fontSize: '1.65rem', fontWeight: 800 }}>
             منظومة <span style={{ color: '#f3d27a' }}>«حجوزاتي»</span> التفاعلية للأعضاء
           </h2>
