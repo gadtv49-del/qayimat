@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Check, Copy, Database, IdCard, Phone, Plus, Printer, QrCode, ScanLine, Trash2, User, Users, X } from 'lucide-react'
 
 export type FamilyMemberRecord = {
@@ -155,6 +155,9 @@ const INITIAL_MEMBERS: MemberRecord[] = [
     family: [],
   },
 ]
+
+const FAMILY_STORAGE_KEY = 'qayimat_digital_card_family_v1'
+const PHONES_STORAGE_KEY = 'qayimat_digital_card_phones_v1'
 
 function normalizeArabic(text: string): string {
   return text
@@ -322,6 +325,43 @@ export default function MembersDatabaseSection() {
   const [familyPhone, setFamilyPhone] = useState('')
 
   const sectorContentRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    try {
+      const savedFamily = window.localStorage.getItem(FAMILY_STORAGE_KEY)
+      if (savedFamily) {
+        const parsedFamily = JSON.parse(savedFamily)
+        if (parsedFamily && typeof parsedFamily === 'object') {
+          setFamilyByMember(parsedFamily)
+        }
+      }
+      const savedPhones = window.localStorage.getItem(PHONES_STORAGE_KEY)
+      if (savedPhones) {
+        const parsedPhones = JSON.parse(savedPhones)
+        if (parsedPhones && typeof parsedPhones === 'object') {
+          setOptionalPhones(parsedPhones)
+        }
+      }
+    } catch {
+      // تجاهل أخطاء التخزين المحلي في المتصفح
+    }
+  }, [])
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(FAMILY_STORAGE_KEY, JSON.stringify(familyByMember))
+    } catch {
+      // تجاهل أخطاء التخزين المحلي في المتصفح
+    }
+  }, [familyByMember])
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(PHONES_STORAGE_KEY, JSON.stringify(optionalPhones))
+    } catch {
+      // تجاهل أخطاء التخزين المحلي في المتصفح
+    }
+  }, [optionalPhones])
 
   function handleSelectSector(sector: string) {
     setActiveTab(sector)
@@ -906,7 +946,7 @@ export default function MembersDatabaseSection() {
         {filteredMembers.length === 0 ? (
           <div className="members-db-empty">
             <p>لا توجد سجلات مطابقة في «{activeTab}» حالياً.</p>
-            <span>جرّب تعديل كلمة بحث، أو أضف سجلات أعضاء في قائمة بيانات.</span>
+            <span>جرّب تعديل كلمة البحث، أو أضف سجلات أعضاء في قائمة بيانات.</span>
           </div>
         ) : (
           <>
