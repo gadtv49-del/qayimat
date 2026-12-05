@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react'
-import { ArrowDown, ArrowLeft, Download, Menu, Moon, Search, ShieldCheck, Sparkles, Sun, Zap, X } from 'lucide-react'
+import { ArrowDown, ArrowLeft, Download, Menu, Moon, Search, Send, ShieldCheck, Sparkles, Sun, Zap, X } from 'lucide-react'
 import { electionProgram } from './program-data'
 import { ProgramSection } from './program-section'
 import { MemberFeedback } from './member-feedback'
@@ -20,6 +20,7 @@ interface BeforeInstallPromptEvent extends Event {
 
 const logoUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG-20261113-WA0094-cI1T7SN28xna7B1I8xYzM2KAmUm1Rx.jpg'
 const groupUrl = '/group-new.png'
+const TELEGRAM_BOT_URL = 'https://t.me/ahmed_gad_alerts_bot'
 
 const extraAxisTopics: Record<string, string[]> = {
   'التكنولوجيا والذكاء الاصطناعي والأمن السيبراني': [
@@ -321,6 +322,27 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           background-color: #f3d078;
           color: #0f233c;
         }
+        .telegram-bot-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          flex-shrink: 0;
+          font-size: 0.84rem;
+          font-weight: 800;
+          text-decoration: none;
+          color: #ffffff;
+          background-color: #0f233c;
+          border: 1px solid rgba(243, 208, 120, 0.45);
+          padding: 5px 13px;
+          border-radius: 999px;
+          white-space: nowrap;
+          transition: all 0.18s ease;
+        }
+        .telegram-bot-btn:hover {
+          background-color: #f3d078;
+          color: #0f233c;
+          border-color: #f3d078;
+        }
         .pwa-install-btn {
           display: inline-flex;
           align-items: center;
@@ -392,6 +414,16 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
               {label}
             </a>
           ))}
+          <a
+            href={TELEGRAM_BOT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="telegram-bot-btn"
+            aria-label="بوت التليجرام"
+          >
+            <Send size={14} aria-hidden="true" />
+            <span>بوت التليجرام</span>
+          </a>
           <button type="button" onClick={handleInstallClick} className="pwa-install-btn" aria-label="تثبيت التطبيق">
             <Download size={14} aria-hidden="true" />
             <span>{isInstalled ? 'التطبيق مثبت' : 'تثبيت التطبيق'}</span>
