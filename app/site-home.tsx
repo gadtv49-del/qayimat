@@ -66,8 +66,8 @@ const slateMembers: DigitalMemberCard[] = [
   {
     id: 'mohamed-elhoby',
     memberNumber: 'MSC-2026-005',
-    name: 'محمد الحبشي',
-    role: 'عضو قائمة التغيير والتطوير',
+    name: 'محمد الهوبي',
+    role: 'رئيس مجلس الإدارة · قائمة التغيير والتطوير',
     sector: 'نادي الإعلاميين الرياضي · ٦ أكتوبر',
     status: 'عضوية سارية · عضو عامل',
     image: '/mohamed-elhoby.jpg',
@@ -434,19 +434,24 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           gap: 8px;
           margin-bottom: 20px;
         }
-        .digital-id-pill {
+        .digital-id-pill,
+        .theme-dark .digital-id-pill {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          padding: 7px 12px;
+          padding: 7px 14px;
           border-radius: 999px;
-          border: 1px solid rgba(15, 35, 60, 0.2);
-          background-color: #ffffff;
-          color: #0f233c;
+          border: 1px solid rgba(15, 35, 60, 0.22);
+          background-color: #ffffff !important;
+          color: #0f233c !important;
           font-size: 0.85rem;
           font-weight: 700;
           cursor: pointer;
           transition: all 0.18s ease;
+        }
+        .digital-id-pill span,
+        .theme-dark .digital-id-pill span {
+          color: #0f233c !important;
         }
         .digital-id-pill img {
           width: 24px;
@@ -454,20 +459,18 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           border-radius: 50%;
           object-fit: cover;
         }
-        .digital-id-pill.is-active {
-          background-color: #0f233c;
-          color: #f3d078;
-          border-color: #0f233c;
+        .digital-id-pill.is-active,
+        .digital-id-pill.is-active:hover,
+        .theme-dark .digital-id-pill.is-active,
+        .theme-dark .digital-id-pill.is-active:hover {
+          background-color: #f3d078 !important;
+          color: #0f233c !important;
+          border-color: #d4ae52 !important;
         }
-        .theme-dark .digital-id-pill {
-          background-color: #162940;
-          color: #f8fafc;
-          border-color: rgba(243, 208, 120, 0.25);
-        }
-        .theme-dark .digital-id-pill.is-active {
-          background-color: #f3d078;
-          color: #0f233c;
-          border-color: #f3d078;
+        .digital-id-pill.is-active span,
+        .theme-dark .digital-id-pill.is-active span {
+          color: #0f233c !important;
+          font-weight: 800;
         }
         .digital-id-card {
           display: grid;
@@ -520,12 +523,12 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           margin: 0 0 4px;
           font-size: 1.25rem;
           font-weight: 800;
-          color: #ffffff;
+          color: #ffffff !important;
         }
         .digital-id-meta {
           margin: 0;
           font-size: 0.88rem;
-          color: #e2e8f0;
+          color: #f1f5f9 !important;
           line-height: 1.55;
         }
         .digital-id-qr-box {
@@ -545,6 +548,7 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
         .digital-id-qr-code {
           font-size: 0.78rem;
           font-weight: 800;
+          color: #0f233c !important;
           letter-spacing: 0.02em;
         }
         .digital-id-actions {
@@ -553,23 +557,39 @@ export default function SiteHome({ initialSubmissions, candidates }: { initialSu
           gap: 10px;
           margin-top: 14px;
         }
-        .digital-id-btn {
+        .digital-id-btn,
+        .theme-dark .digital-id-btn {
           display: inline-flex;
           align-items: center;
-          gap: 6px;
-          padding: 8px 14px;
+          gap: 7px;
+          padding: 9px 16px;
           border-radius: 999px;
-          border: 1px solid rgba(243, 208, 120, 0.55);
-          background-color: rgba(255, 255, 255, 0.08);
-          color: #ffffff;
-          font-size: 0.84rem;
+          border: 1.5px solid #f3d078 !important;
+          background-color: #1c3d66 !important;
+          color: #ffffff !important;
+          font-size: 0.85rem;
           font-weight: 700;
           cursor: pointer;
           transition: all 0.18s ease;
         }
-        .digital-id-btn:hover {
-          background-color: #f3d078;
-          color: #0f233c;
+        .digital-id-btn span,
+        .digital-id-btn svg,
+        .theme-dark .digital-id-btn span,
+        .theme-dark .digital-id-btn svg {
+          color: #ffffff !important;
+          stroke: #ffffff !important;
+        }
+        .digital-id-btn:hover,
+        .theme-dark .digital-id-btn:hover {
+          background-color: #f3d078 !important;
+          color: #0f233c !important;
+        }
+        .digital-id-btn:hover span,
+        .digital-id-btn:hover svg,
+        .theme-dark .digital-id-btn:hover span,
+        .theme-dark .digital-id-btn:hover svg {
+          color: #0f233c !important;
+          stroke: #0f233c !important;
         }
         @media print {
           .topline,
