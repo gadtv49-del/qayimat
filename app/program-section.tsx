@@ -1,14 +1,30 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ArrowUpLeft, ChevronDown, ChevronUp, Sparkles } from 'lucide-react'
 import { electionProgram } from './program-data'
 
 export function ProgramSection() {
-  const [openAxis, setOpenAxis] = useState<string | null>(electionProgram[0]?.number ?? null)
+  const [selectedNumber, setSelectedNumber] = useState<string | null>(
+    electionProgram[0]?.number ?? null
+  )
 
-  function toggleAxis(number: string) {
-    setOpenAxis((current) => (current === number ? null : number))
+  const selectedIndex = selectedNumber
+    ? electionProgram.findIndex((axis) => axis.number === selectedNumber)
+    : -1
+
+  const selectedAxis = selectedIndex >= 0 ? electionProgram[selectedIndex] : null
+
+  function handleSelectAxis(number: string) {
+    setSelectedNumber((current) => (current === number ? null : number))
+  }
+
+  function handleStepAxis(step: -1 | 1) {
+    if (selectedIndex < 0) return
+    const nextIndex = selectedIndex + step
+    if (nextIndex >= 0 && nextIndex < electionProgram.length) {
+      setSelectedNumber(electionProgram[nextIndex].number)
+    }
   }
 
   return (
@@ -22,62 +38,129 @@ export function ProgramSection() {
             <em>أولويات الأعضاء أولاً.</em>
           </h2>
         </div>
-        <div>
-          <span className="kicker">{`${electionProgram.length.toLocaleString('ar-EG')} محوراً`}</span>
-          <p>
-            محاور عملية تلامس حياة عضو النادي وأسرته يومياً؛ من جودة الخدمات والرياضة إلى الحوكمة وتنمية الموارد والتحول الرقمي.
-          </p>
-        </div>
+        <p>
+          محاور عملية تلامس حياة عضو النادي وأسرته يومياً؛ من جودة الخدمات والرياضة إلى الحوكمة وتنمية الموارد والتحول الرقمي.
+        </p>
       </div>
 
-      <div className="program-list">
+      <div className="program-list-heading">
+        <div>
+          <span className="kicker">البرنامج بالتفصيل</span>
+          <h3>اختر أحد المحاور</h3>
+        </div>
+        <span className="program-total">
+          {`${electionProgram.length.toLocaleString('ar-EG')} محوراً`}
+        </span>
+      </div>
+
+      <ul className="program-axis-list">
         {electionProgram.map((axis) => {
-          const isOpen = openAxis === axis.number
+          const isCurrent = selectedNumber === axis.number
 
           return (
-            <article
-              key={axis.number}
-              id={`program-${axis.number}`}
-              className={isOpen ? 'program-card is-open' : 'program-card'}
-            >
-              <button
-                type="button"
-                className="program-trigger"
-                aria-expanded={isOpen}
-                onClick={() => toggleAxis(axis.number)}
+            <li key={axis.number} id={`program-${axis.number}`}>
+              <a
+                href={`#program-detail-${axis.number}`}
+                aria-current={isCurrent ? 'true' : undefined}
+                onClick={(event) => {
+                  event.preventDefault()
+                  handleSelectAxis(axis.number)
+                }}
               >
-                <span className="program-number">{axis.number}</span>
-                <div className="program-title-group">
-                  <h3>{axis.title}</h3>
-                  <p>{axis.summary}</p>
-                </div>
-                <ChevronDown className="program-chevron" size={20} />
-              </button>
-
-              {isOpen && (
-                <div className="program-body">
-                  {axis.slogan && <p className="program-slogan">{axis.slogan}</p>}
-                  <p className="program-goal">{axis.goal}</p>
-                  <ul className="program-bullets">
-                    {axis.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
-                    ))}
-                  </ul>
-                  {axis.tags.length > 0 && (
-                    <div className="program-tags">
-                      {axis.tags.map((tag) => (
-                        <span key={tag} className="program-tag">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
-            </article>
+                <span className="axis-number">{axis.number}</span>
+                <span className="axis-copy">
+                  <strong>{axis.title}</strong>
+                  <small>{axis.summary}</small>
+                </span>
+                <ArrowUpLeft className="axis-open-icon" size={18} />
+              </a>
+            </li>
           )
         })}
-      </div>
+      </ul>
+
+      {selectedAxis && (
+        <div
+          id={`program-detail-${selectedAxis.number}`}
+          className="program-detail"
+        >
+          <div className="program-detail-top">
+            <span className="program-detail-index">
+              {`المحور ${selectedAxis.number} من ${String(electionProgram.length).padStart(2, '0')}`}
+            </span>
+            <button
+              type="button"
+              className="program-back"
+              onClick={() => setSelectedNumber(null)}
+            >
+              إغلاق التفاصيل
+            </button>
+          </div>
+
+          <div className="program-detail-heading">
+            <span className="program-detail-number">{selectedAxis.number}</span>
+            <div>
+              <span className="kicker">{selectedAxis.shortTitle}</span>
+              <h3>{selectedAxis.title}</h3>
+              {selectedAxis.slogan && (
+                <p className="program-slogan">{selectedAxis.slogan}</p>
+              )}
+            </div>
+          </div>
+
+          <div className="program-goal">
+            <span>الهدف</span>
+            <p>{selectedAxis.goal}</p>
+          </div>
+
+          <div className="program-explanation">
+            <div className="program-explanation-label">
+              <Sparkles size={16} />
+              <span>أبرز التحركات والخطوات التنفيذية</span>
+            </div>
+            <ul>
+              {selectedAxis.bullets.map((bullet) => (
+                <li key={bullet}>{bullet}</li>
+              ))}
+            </ul>
+          </div>
+
+          {selectedAxis.tags.length > 0 && (
+            <div className="program-tags">
+              {selectedAxis.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+          )}
+
+          <div className="program-detail-nav">
+            <button
+              type="button"
+              disabled={selectedIndex <= 0}
+              onClick={() => handleStepAxis(-1)}
+            >
+              <ChevronUp size={16} />
+              <span>المحور السابق</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setSelectedNumber(null)}
+            >
+              <span>إخفاء</span>
+            </button>
+
+            <button
+              type="button"
+              disabled={selectedIndex >= electionProgram.length - 1}
+              onClick={() => handleStepAxis(1)}
+            >
+              <span>المحور التالي</span>
+              <ChevronDown size={16} />
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   )
 }
