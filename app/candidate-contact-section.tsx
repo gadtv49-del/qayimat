@@ -21,6 +21,7 @@ const LEGACY_CANDIDATES: LegacyCandidate[] = [
     name: 'محمد الهوبي',
     role: 'رئيس مجلس الإدارة',
     phones: ['01013943473', '01222911783'],
+    image: '/mohamed-elhoby.jpg',
   },
   {
     id: 'cand-2',
@@ -28,6 +29,7 @@ const LEGACY_CANDIDATES: LegacyCandidate[] = [
     name: 'أحمد هيبة',
     role: 'نائب رئيس مجلس الإدارة',
     phones: ['01118881744'],
+    image: '/ahmed-heba.jpg',
   },
   {
     id: 'cand-3',
@@ -35,6 +37,7 @@ const LEGACY_CANDIDATES: LegacyCandidate[] = [
     name: 'سيد دياب',
     role: 'أمين الصندوق',
     phones: ['01002719978'],
+    image: '/sayed-diab.jpg',
   },
   {
     id: 'cand-4',
@@ -42,6 +45,7 @@ const LEGACY_CANDIDATES: LegacyCandidate[] = [
     name: 'محمد طارق',
     role: 'عضو',
     phones: ['01050755572', '01205745684'],
+    image: '/mohamed-tarek.jpg',
   },
   {
     id: 'cand-5',
@@ -49,6 +53,7 @@ const LEGACY_CANDIDATES: LegacyCandidate[] = [
     name: 'حسام سمير',
     role: 'عضو',
     phones: ['01002453592'],
+    image: '/hossam-samir.jpg',
   },
   {
     id: 'cand-6',
@@ -57,6 +62,7 @@ const LEGACY_CANDIDATES: LegacyCandidate[] = [
     role: 'عضو',
     email: 'yasso.elfeky@gmail.com',
     phones: ['01006044199'],
+    image: '/yassin-elfeky.jpg',
   },
   {
     id: 'cand-7',
@@ -65,6 +71,7 @@ const LEGACY_CANDIDATES: LegacyCandidate[] = [
     role: 'عضو',
     email: 'gadtv49@gmail.com',
     phones: ['01005111050', '01029955635', '01157060640'],
+    image: '/ahmed-gad.jpg',
   },
   {
     id: 'cand-8',
@@ -72,6 +79,7 @@ const LEGACY_CANDIDATES: LegacyCandidate[] = [
     name: 'حسن بهي',
     role: 'عضو',
     phones: ['01091112368'],
+    image: '/hassan-bahy.jpg',
   },
   {
     id: 'cand-9',
@@ -79,6 +87,7 @@ const LEGACY_CANDIDATES: LegacyCandidate[] = [
     name: 'محمد فاروق',
     role: 'عضو',
     phones: ['01007818579'],
+    image: '/mohamed-farouk.jpg',
   },
 ]
 
@@ -112,11 +121,14 @@ export function CandidateContactSection({
     const matched = candidates.find(
       (c) => c.name?.trim() === legacy.name || c.fullName?.trim() === legacy.name
     )
+    const dynamicImage =
+      (matched as { image?: string; avatar?: string } | undefined)?.image ??
+      (matched as { image?: string; avatar?: string } | undefined)?.avatar
+
     return {
       ...legacy,
       id: matched?.id ?? matched?.userId ?? legacy.id,
-      image: (matched as { image?: string; avatar?: string } | undefined)?.image ??
-        (matched as { image?: string; avatar?: string } | undefined)?.avatar,
+      image: legacy.image ?? dynamicImage,
     }
   })
 
