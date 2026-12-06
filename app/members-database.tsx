@@ -77,7 +77,7 @@ const INITIAL_MEMBERS: MemberRecord[] = [
     membershipStatus: '',
     membershipNumber: '',
     sector: 'الشركة المصرية لمدينة الإنتاج الإعلامى EMPC',
-    mobiles: [],
+    mobiles: ['01091112368'],
     photo: '/hassan-bahy.jpg',
     notes: '',
     family: [],
